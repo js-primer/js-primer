@@ -6,7 +6,7 @@
         <title>演算子 · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptにおける演算子についてを紹介します。演算子は記号で表現されるため、検索しにくいです。この章では主要な演算子をまとめて紹介しています。知らない演算子が出てきたときに読み直せばよいため、すべてを1つずつ読む必要はありません。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="operator"><a name="operator" class="plugin-anchor" href="#operator"><i class="fa fa-link" aria-hidden="true"></i></a>演算子 </h1>
+                                <html><head></head><body><h1 id="operator"><a name="operator" class="plugin-anchor" href="#operator"><i class="fa fa-link" aria-hidden="true"></i></a>演算子</h1>
 <p>演算子はよく利用する演算処理を記号などで表現したものです。
 たとえば、足し算をする <code>+</code> も演算子の一種です。これ以外にも演算子には多くの種類があります。</p>
 <p>演算子は演算する対象を持ちます。この演算子の対象のことを<strong>被演算子（オペランド）</strong>と呼びます。</p>
@@ -1609,7 +1609,8 @@
 このように、2つのオペランドを取る演算子を<strong>二項演算子</strong>と呼びます。</p>
 <pre><code>// 二項演算子とオペランドの関係
 左オペランド 演算子 右オペランド
-</code></pre><p>また、1つの演算子に対して1つのオペランドだけを取るものもあります。
+</code></pre>
+<p>また、1つの演算子に対して1つのオペランドだけを取るものもあります。
 たとえば、数値をインクリメントする<code>++</code>演算子は、次のように前後どちらか一方にオペランドを置きます。</p>
 <pre><code class="lang-js"><span class="hljs-keyword">let</span> num = <span class="hljs-number">1</span>;
 num++;
@@ -1623,9 +1624,9 @@ num++;
 そのため、演算子をひととおり見た後に、暗黙的な型変換と明示的な型変換について学んでいきます。</p>
 <p>演算子の種類は多いため、すべての演算子の動作をここで覚える必要はありません。
 必要となったタイミングで、改めてその演算子の動作を見るのがよいでしょう。</p>
-<h2 id="binary-operator"><a name="binary-operator" class="plugin-anchor" href="#binary-operator"><i class="fa fa-link" aria-hidden="true"></i></a>二項演算子 </h2>
+<h2 id="binary-operator"><a name="binary-operator" class="plugin-anchor" href="#binary-operator"><i class="fa fa-link" aria-hidden="true"></i></a>二項演算子</h2>
 <p>四則演算など基本的な二項演算子を見ていきます。</p>
-<h3 id="plus-operator"><a name="plus-operator" class="plugin-anchor" href="#plus-operator"><i class="fa fa-link" aria-hidden="true"></i></a>プラス演算子（<code>+</code>） </h3>
+<h3 id="plus-operator"><a name="plus-operator" class="plugin-anchor" href="#plus-operator"><i class="fa fa-link" aria-hidden="true"></i></a>プラス演算子（<code>+</code>）</h3>
 <p>2つの数値を加算する演算子です。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">1</span> + <span class="hljs-number">1</span>); <span class="hljs-comment">// =&gt; 2</span>
@@ -1636,7 +1637,7 @@ num++;
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">10</span> + <span class="hljs-number">0.5</span>); <span class="hljs-comment">// =&gt; 10.5</span>
 </code></pre>
-<h3 id="string-combination-operator"><a name="string-combination-operator" class="plugin-anchor" href="#string-combination-operator"><i class="fa fa-link" aria-hidden="true"></i></a>文字列結合演算子（<code>+</code>） </h3>
+<h3 id="string-combination-operator"><a name="string-combination-operator" class="plugin-anchor" href="#string-combination-operator"><i class="fa fa-link" aria-hidden="true"></i></a>文字列結合演算子（<code>+</code>）</h3>
 <p>数値の加算に利用したプラス演算子（<code>+</code>）は、文字列の結合に利用できます。</p>
 <p>文字列結合演算子（<code>+</code>）は、2つの文字列を結合した文字列を返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1644,13 +1645,13 @@ num++;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(value); <span class="hljs-comment">// =&gt; "文字列結合"</span>
 </code></pre>
 <p>つまり、プラス演算子（<code>+</code>）は数値同士と文字列同士の演算をします。</p>
-<h3 id="minus-operator"><a name="minus-operator" class="plugin-anchor" href="#minus-operator"><i class="fa fa-link" aria-hidden="true"></i></a>マイナス演算子（<code>-</code>） </h3>
+<h3 id="minus-operator"><a name="minus-operator" class="plugin-anchor" href="#minus-operator"><i class="fa fa-link" aria-hidden="true"></i></a>マイナス演算子（<code>-</code>）</h3>
 <p>2つの数値を減算する演算子です。左オペランドから右オペランドを減算した値を返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">1</span> - <span class="hljs-number">1</span>); <span class="hljs-comment">// =&gt; 0</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">10</span> - <span class="hljs-number">0.5</span>); <span class="hljs-comment">// =&gt; 9.5</span>
 </code></pre>
-<h3 id="multiplication-operator"><a name="multiplication-operator" class="plugin-anchor" href="#multiplication-operator"><i class="fa fa-link" aria-hidden="true"></i></a>乗算演算子（<code>*</code>） </h3>
+<h3 id="multiplication-operator"><a name="multiplication-operator" class="plugin-anchor" href="#multiplication-operator"><i class="fa fa-link" aria-hidden="true"></i></a>乗算演算子（<code>*</code>）</h3>
 <p>2つの数値を乗算する演算子です。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">2</span> * <span class="hljs-number">8</span>); <span class="hljs-comment">// =&gt; 16</span>
@@ -1666,7 +1667,7 @@ num++;
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">10</span> / <span class="hljs-number">0</span>); <span class="hljs-comment">// =&gt; Infinity</span>
 </code></pre>
-<h3 id="modulus-operator"><a name="modulus-operator" class="plugin-anchor" href="#modulus-operator"><i class="fa fa-link" aria-hidden="true"></i></a>剰余演算子（<code>%</code>） </h3>
+<h3 id="modulus-operator"><a name="modulus-operator" class="plugin-anchor" href="#modulus-operator"><i class="fa fa-link" aria-hidden="true"></i></a>剰余演算子（<code>%</code>）</h3>
 <p>2つの数値を除算したあまりを求める演算子です。左オペランドを右オペランドで除算したあまりを返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">8</span> % <span class="hljs-number">2</span>); <span class="hljs-comment">// =&gt; 0</span>
@@ -1674,7 +1675,7 @@ num++;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">10</span> % <span class="hljs-number">0.5</span>); <span class="hljs-comment">// =&gt; 0</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">10</span> % <span class="hljs-number">4.5</span>); <span class="hljs-comment">// =&gt; 1</span>
 </code></pre>
-<h3 id="pow-operator"><a name="pow-operator" class="plugin-anchor" href="#pow-operator"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2016] べき乗演算子（<code>**</code>） </h3>
+<h3 id="pow-operator"><a name="pow-operator" class="plugin-anchor" href="#pow-operator"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2016] べき乗演算子（<code>**</code>）</h3>
 <p>2つの数値のべき乗を求める演算子です。
 左オペランドを右オペランドでべき乗した値を返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1687,9 +1688,9 @@ num++;
 </code></pre>
 <p>べき乗演算子はES2016で後から追加された演算子であるため、関数と演算子がそれぞれ存在しています。
 一方、他の二項演算子は演算子が先に存在していたため、<code>Math</code>には対応するメソッドがありません。</p>
-<h2 id="unary-operator"><a name="unary-operator" class="plugin-anchor" href="#unary-operator"><i class="fa fa-link" aria-hidden="true"></i></a>単項演算子（算術） </h2>
+<h2 id="unary-operator"><a name="unary-operator" class="plugin-anchor" href="#unary-operator"><i class="fa fa-link" aria-hidden="true"></i></a>単項演算子（算術）</h2>
 <p>単項演算子は、1つのオペランドを受け取り処理する演算子です。</p>
-<h3 id="unary-plus-operator"><a name="unary-plus-operator" class="plugin-anchor" href="#unary-plus-operator"><i class="fa fa-link" aria-hidden="true"></i></a>単項プラス演算子（<code>+</code>） </h3>
+<h3 id="unary-plus-operator"><a name="unary-plus-operator" class="plugin-anchor" href="#unary-plus-operator"><i class="fa fa-link" aria-hidden="true"></i></a>単項プラス演算子（<code>+</code>）</h3>
 <p>単項演算子の<code>+</code>はオペランドを数値に変換します。</p>
 <p>次のコードでは、数値の<code>1</code>を数値へ変換するため、結果は変わらず数値の<code>1</code>です。
 <code>+数値</code>のように数値に対して、単項プラス演算子をつけるケースはほぼ無いでしょう。</p>
@@ -1719,7 +1720,7 @@ num++;
 <p>しかし、単項プラス演算子は文字列から数値への変換に使うべきではありません。
 なぜなら、<code>Number</code>コンストラクタ関数や<code>parseInt</code>関数などの明示的な変換方法が存在するためです。
 詳しくは「<a href="../implicit-coercion/" title="暗黙的な型変換について解説する章">暗黙的な型変換</a>」の章で解説します。</p>
-<h3 id="unary-minus-operator"><a name="unary-minus-operator" class="plugin-anchor" href="#unary-minus-operator"><i class="fa fa-link" aria-hidden="true"></i></a>単項マイナス演算子（<code>-</code>） </h3>
+<h3 id="unary-minus-operator"><a name="unary-minus-operator" class="plugin-anchor" href="#unary-minus-operator"><i class="fa fa-link" aria-hidden="true"></i></a>単項マイナス演算子（<code>-</code>）</h3>
 <p>単項マイナス演算子はマイナスの数値を記述する場合に利用します。</p>
 <p>たとえば、マイナスの1という数値を <code>-1</code> と書くことができるのは、単項マイナス演算子を利用しているからです。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1739,7 +1740,7 @@ num++;
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(-<span class="hljs-string">"文字列"</span>); <span class="hljs-comment">// =&gt; NaN</span>
 </code></pre>
-<h3 id="increment-operator"><a name="increment-operator" class="plugin-anchor" href="#increment-operator"><i class="fa fa-link" aria-hidden="true"></i></a>インクリメント演算子（<code>++</code>） </h3>
+<h3 id="increment-operator"><a name="increment-operator" class="plugin-anchor" href="#increment-operator"><i class="fa fa-link" aria-hidden="true"></i></a>インクリメント演算子（<code>++</code>）</h3>
 <p>インクリメント演算子（<code>++</code>）は、オペランドの数値を<code>+1</code>する演算子です。
 オペランドの前後どちらかにインクリメント演算子を置くことで、オペランドに対して値を<code>+1</code>した値を返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1774,7 +1775,7 @@ num++;
 </code></pre>
 <p>この2つの使い分けが必要となる場面は多くありません。
 そのため、評価の順番が異なることだけを覚えておけば問題ないと言えます。</p>
-<h3 id="decrement-operator"><a name="decrement-operator" class="plugin-anchor" href="#decrement-operator"><i class="fa fa-link" aria-hidden="true"></i></a>デクリメント演算子（<code>--</code>） </h3>
+<h3 id="decrement-operator"><a name="decrement-operator" class="plugin-anchor" href="#decrement-operator"><i class="fa fa-link" aria-hidden="true"></i></a>デクリメント演算子（<code>--</code>）</h3>
 <p>デクリメント演算子（<code>--</code>）は、オペランドの数値を<code>-1</code>する演算子です。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">let</span> num = <span class="hljs-number">1</span>;
@@ -1795,9 +1796,9 @@ num--;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(--y); <span class="hljs-comment">// =&gt; 0</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(y);   <span class="hljs-comment">// =&gt; 0</span>
 </code></pre>
-<h2 id="comparison-operator"><a name="comparison-operator" class="plugin-anchor" href="#comparison-operator"><i class="fa fa-link" aria-hidden="true"></i></a>比較演算子 </h2>
+<h2 id="comparison-operator"><a name="comparison-operator" class="plugin-anchor" href="#comparison-operator"><i class="fa fa-link" aria-hidden="true"></i></a>比較演算子</h2>
 <p>比較演算子はオペランド同士の値を比較し、真偽値を返す演算子です。</p>
-<h3 id="strict-equal-operator"><a name="strict-equal-operator" class="plugin-anchor" href="#strict-equal-operator"><i class="fa fa-link" aria-hidden="true"></i></a>厳密等価演算子（<code>===</code>） </h3>
+<h3 id="strict-equal-operator"><a name="strict-equal-operator" class="plugin-anchor" href="#strict-equal-operator"><i class="fa fa-link" aria-hidden="true"></i></a>厳密等価演算子（<code>===</code>）</h3>
 <p>厳密等価演算子は、左右の2つのオペランドを比較します。
 同じ型で同じ値である場合に、<code>true</code>を返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1875,7 +1876,7 @@ num--;
 <p>このように等価演算子（<code>==</code>）を使う例外的なケースはありますが、
 等価演算子（<code>==</code>）は<a href="../implicit-coercion/" title="暗黙的な型変換について解説する章">暗黙的な型変換</a>をするため、バグを引き起こしやすいです。
 そのため、仕組みを理解するまでは常に厳密等価演算子（<code>===</code>）を利用することを推奨します。</p>
-<h3 id="not-equal-operator"><a name="not-equal-operator" class="plugin-anchor" href="#not-equal-operator"><i class="fa fa-link" aria-hidden="true"></i></a>不等価演算子（<code>!=</code>） </h3>
+<h3 id="not-equal-operator"><a name="not-equal-operator" class="plugin-anchor" href="#not-equal-operator"><i class="fa fa-link" aria-hidden="true"></i></a>不等価演算子（<code>!=</code>）</h3>
 <p>不等価演算子（<code>!=</code>）は、2つのオペランドを比較し、等しくないなら<code>true</code>を返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">1</span> != <span class="hljs-number">1</span>); <span class="hljs-comment">// =&gt; false</span>
@@ -1897,7 +1898,7 @@ num--;
 </code></pre>
 <p>そのため、不等価演算子（<code>!=</code>）は、利用するべきではありません。
 代わりに暗黙的な型変換をしない厳密不等価演算子（<code>!==</code>）を利用します。</p>
-<h3 id="more-than"><a name="more-than" class="plugin-anchor" href="#more-than"><i class="fa fa-link" aria-hidden="true"></i></a>大なり演算子/より大きい（<code>&gt;</code>） </h3>
+<h3 id="more-than"><a name="more-than" class="plugin-anchor" href="#more-than"><i class="fa fa-link" aria-hidden="true"></i></a>大なり演算子/より大きい（<code>&gt;</code>）</h3>
 <p>大なり演算子は、左オペランドが右オペランドより大きいならば、<code>true</code>を返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">42</span> &gt; <span class="hljs-number">21</span>); <span class="hljs-comment">// =&gt; true</span>
@@ -1910,20 +1911,20 @@ num--;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">42</span> &gt;= <span class="hljs-number">42</span>); <span class="hljs-comment">// =&gt; true</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">42</span> &gt;= <span class="hljs-number">43</span>); <span class="hljs-comment">// =&gt; false</span>
 </code></pre>
-<h3 id="less-than"><a name="less-than" class="plugin-anchor" href="#less-than"><i class="fa fa-link" aria-hidden="true"></i></a>小なり演算子/より小さい（<code>&lt;</code>） </h3>
+<h3 id="less-than"><a name="less-than" class="plugin-anchor" href="#less-than"><i class="fa fa-link" aria-hidden="true"></i></a>小なり演算子/より小さい（<code>&lt;</code>）</h3>
 <p>小なり演算子は、左オペランドが右オペランドより小さいならば、<code>true</code>を返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">21</span> &lt; <span class="hljs-number">42</span>); <span class="hljs-comment">// =&gt; true</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">42</span> &lt; <span class="hljs-number">42</span>); <span class="hljs-comment">// =&gt; false</span>
 </code></pre>
-<h3 id="less-than-equal"><a name="less-than-equal" class="plugin-anchor" href="#less-than-equal"><i class="fa fa-link" aria-hidden="true"></i></a>小なりイコール演算子/以下（<code>&lt;=</code>） </h3>
+<h3 id="less-than-equal"><a name="less-than-equal" class="plugin-anchor" href="#less-than-equal"><i class="fa fa-link" aria-hidden="true"></i></a>小なりイコール演算子/以下（<code>&lt;=</code>）</h3>
 <p>小なりイコール演算子は、左オペランドが右オペランドより小さいまたは等しいならば、<code>true</code>を返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">21</span> &lt;= <span class="hljs-number">42</span>); <span class="hljs-comment">// =&gt; true</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">42</span> &lt;= <span class="hljs-number">42</span>); <span class="hljs-comment">// =&gt; true</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">43</span> &lt;= <span class="hljs-number">42</span>); <span class="hljs-comment">// =&gt; false</span>
 </code></pre>
-<h2 id="bit-operator"><a name="bit-operator" class="plugin-anchor" href="#bit-operator"><i class="fa fa-link" aria-hidden="true"></i></a>ビット演算子 </h2>
+<h2 id="bit-operator"><a name="bit-operator" class="plugin-anchor" href="#bit-operator"><i class="fa fa-link" aria-hidden="true"></i></a>ビット演算子</h2>
 <p>ビット演算子では、オペランドである数値を符号付き32ビット整数（<code>0</code>と<code>1</code>からなる32個のビットの集合）として扱います。</p>
 <p>たとえば、<code>1</code>という数値は符号付き32ビット整数のビットでは、<code>00000000000000000000000000000001</code> として表現されます。
 わかりやすく4ビットごとに区切ると <code>0000_0000_0000_0000_0000_0000_0000_0001</code> のような32ビットの集合となります。
@@ -1939,13 +1940,12 @@ num--;
 </ul>
 <p>これによって、<code>-1</code>の符号付き32ビット整数は <code>1111_1111_1111_1111_1111_1111_1111_1111</code> となります。</p>
 <p><img src="img/1111_1111_1111_1111_1111_1111_1111_1111.png" alt="-1の符号付き32ビット整数での表現"></img></p>
-<!-- textlint-disable ja-technical-writing/sentence-length -->
-<p>符号付き32ビット整数で表現できる数値の範囲は、<code>1000_0000_0000_0000_0000_0000_0000_0000</code>から<code>0111_1111_1111_1111_1111_1111_1111_1111</code>までとなります。
+<!-- textlint-disable ja-technical-writing/sentence-length --><p>符号付き32ビット整数で表現できる数値の範囲は、<code>1000_0000_0000_0000_0000_0000_0000_0000</code>から<code>0111_1111_1111_1111_1111_1111_1111_1111</code>までとなります。
 10進数に直すと<code>-(2^31)</code>（2の31乗の負の数）から <code>(2^31) - 1</code>（2の31乗から1引いた数）までとなります。
 32ビットを超える数値については、32ビットをはみ出るビットが最上位（一番左）から順番に捨てられます。</p>
 <!-- textlint-enable ja-technical-writing/sentence-length -->
 <p>これから見ていくビット演算子はオペランドを符号付き32ビット整数として扱い、その演算結果を10進数の数値として返します。</p>
-<h3 id="bit-and"><a name="bit-and" class="plugin-anchor" href="#bit-and"><i class="fa fa-link" aria-hidden="true"></i></a>ビット論理積（<code>&amp;</code>） </h3>
+<h3 id="bit-and"><a name="bit-and" class="plugin-anchor" href="#bit-and"><i class="fa fa-link" aria-hidden="true"></i></a>ビット論理積（<code>&amp;</code>）</h3>
 <p>ビット論理積演算子（<code>&amp;</code>）はビットごとの<strong>AND</strong>演算した結果を返します。
 AND演算では、オペランドの各ビットがどちらも<code>1</code>の場合は<code>1</code>となり、それ以外の場合は<code>0</code>となります。</p>
 <p>次のコードでは、10進数の<code>15</code>と<code>9</code>をAND演算しています。
@@ -1961,7 +1961,7 @@ AND演算では、オペランドの各ビットがどちらも<code>1</code>の
 <span class="hljs-comment">// 1001</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">0b1111</span> &amp; <span class="hljs-number">0b1001</span>); <span class="hljs-comment">// =&gt; 0b1001</span>
 </code></pre>
-<h3 id="bit-or"><a name="bit-or" class="plugin-anchor" href="#bit-or"><i class="fa fa-link" aria-hidden="true"></i></a>ビット論理和（<code>|</code>） </h3>
+<h3 id="bit-or"><a name="bit-or" class="plugin-anchor" href="#bit-or"><i class="fa fa-link" aria-hidden="true"></i></a>ビット論理和（<code>|</code>）</h3>
 <p>ビット論理和演算子（<code>|</code>）はビットごとの<strong>OR</strong>演算した結果を返します。
 OR演算では、オペランドの各ビットがどちらか片方でも<code>1</code>の場合は<code>1</code>となり、両方とも<code>0</code>の場合は<code>0</code>となります。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1973,7 +1973,7 @@ OR演算では、オペランドの各ビットがどちらか片方でも<code>
 <span class="hljs-comment">// 1111</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">0b1111</span> | <span class="hljs-number">0b1001</span>); <span class="hljs-comment">// =&gt; 0b1111</span>
 </code></pre>
-<h3 id="bit-xor"><a name="bit-xor" class="plugin-anchor" href="#bit-xor"><i class="fa fa-link" aria-hidden="true"></i></a>ビット排他的論理和（<code>^</code>） </h3>
+<h3 id="bit-xor"><a name="bit-xor" class="plugin-anchor" href="#bit-xor"><i class="fa fa-link" aria-hidden="true"></i></a>ビット排他的論理和（<code>^</code>）</h3>
 <p>ビット排他的論理和演算子（<code>^</code>）はビットごとの<strong>XOR</strong>演算した結果を返します。
 XOR演算では、オペランドのビットが異なるなら<code>1</code>、両方とも同じなら<code>0</code>となります。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1985,7 +1985,7 @@ XOR演算では、オペランドのビットが異なるなら<code>1</code>、
 <span class="hljs-comment">// 0110</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">0b1111</span> ^ <span class="hljs-number">0b1001</span>); <span class="hljs-comment">// =&gt; 0b0110</span>
 </code></pre>
-<h3 id="bit-not"><a name="bit-not" class="plugin-anchor" href="#bit-not"><i class="fa fa-link" aria-hidden="true"></i></a>ビット否定（<code>~</code>） </h3>
+<h3 id="bit-not"><a name="bit-not" class="plugin-anchor" href="#bit-not"><i class="fa fa-link" aria-hidden="true"></i></a>ビット否定（<code>~</code>）</h3>
 <p>単項演算子の否定演算子（<code>~</code>）はオペランドの各ビットを反転した値を返します。
 これは1の補数として知られている値と同じものです。</p>
 <p>次のコードでは、10進数で<code>15</code>を否定演算子（<code>~</code>）で各ビットを反転させた値を得ています。
@@ -2035,8 +2035,7 @@ XOR演算では、オペランドのビットが異なるなら<code>1</code>、
 }
 </code></pre>
 <p>そのため、否定演算子（<code>~</code>）と<code>indexOf</code>メソッドを使ったイディオムは、<code>includes</code>メソッドに置き換えられます。</p>
-<!-- textlint-disable eslint -->
-<h3 id="left-shift"><a name="left-shift" class="plugin-anchor" href="#left-shift"><i class="fa fa-link" aria-hidden="true"></i></a>左シフト演算子（<code>&lt;&lt;</code>） </h3>
+<!-- textlint-disable eslint --><h3 id="left-shift"><a name="left-shift" class="plugin-anchor" href="#left-shift"><i class="fa fa-link" aria-hidden="true"></i></a>左シフト演算子（<code>&lt;&lt;</code>）</h3>
 <p>左シフト演算子は、数値である<code>num</code>を<code>bit</code>の数だけ左へシフトします。
 左にあふれたビットは破棄され、<code>0</code>のビットを右から詰めます。</p>
 <!-- doctest:disable -->
@@ -2047,7 +2046,7 @@ XOR演算では、オペランドのビットが異なるなら<code>1</code>、
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(     <span class="hljs-number">9</span> &lt;&lt; <span class="hljs-number">2</span>); <span class="hljs-comment">// =&gt; 36</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">0b1001</span> &lt;&lt; <span class="hljs-number">2</span>); <span class="hljs-comment">// =&gt; 0b10_0100</span>
 </code></pre>
-<h3 id="right-shift"><a name="right-shift" class="plugin-anchor" href="#right-shift"><i class="fa fa-link" aria-hidden="true"></i></a>右シフト演算子（<code>&gt;&gt;</code>） </h3>
+<h3 id="right-shift"><a name="right-shift" class="plugin-anchor" href="#right-shift"><i class="fa fa-link" aria-hidden="true"></i></a>右シフト演算子（<code>&gt;&gt;</code>）</h3>
 <p>右シフト演算子は、数値である<code>num</code>を<code>bit</code>の数だけ右へシフトします。
 右にあふれたビットは破棄され、左端のビットのコピーを左から詰めます。</p>
 <!-- doctest:disable -->
@@ -2060,7 +2059,7 @@ XOR演算では、オペランドのビットが異なるなら<code>1</code>、
 <span class="hljs-comment">//    1111_1111_1111_1111_1111_1111_1111_0111 &gt;&gt; 2</span>
 <span class="hljs-comment">// =&gt; 1111_1111_1111_1111_1111_1111_1111_1101</span>
 </code></pre>
-<h3 id="fill-zero-right-shift"><a name="fill-zero-right-shift" class="plugin-anchor" href="#fill-zero-right-shift"><i class="fa fa-link" aria-hidden="true"></i></a>ゼロ埋め右シフト演算子（<code>&gt;&gt;&gt;</code>） </h3>
+<h3 id="fill-zero-right-shift"><a name="fill-zero-right-shift" class="plugin-anchor" href="#fill-zero-right-shift"><i class="fa fa-link" aria-hidden="true"></i></a>ゼロ埋め右シフト演算子（<code>&gt;&gt;&gt;</code>）</h3>
 <p>ゼロ埋め右シフト演算子は、数値である<code>num</code>を<code>bit</code>の数だけ右へシフトするのは右シフト演算子（<code>&gt;&gt;</code>）と同じです。
 異なる点としては右にあふれたビットは破棄され、<code>0</code>のビットを左から詰めます。</p>
 <p>次のコードでは、<code>-9</code>を2ビット分だけゼロ埋め右シフトしています。
@@ -2070,8 +2069,7 @@ XOR演算では、オペランドのビットが異なるなら<code>1</code>、
 <span class="hljs-comment">//    1111_1111_1111_1111_1111_1111_1111_0111 &gt;&gt;&gt; 2</span>
 <span class="hljs-comment">// =&gt; 0011_1111_1111_1111_1111_1111_1111_1101</span>
 </code></pre>
-<!-- textlint-enable eslint -->
-<h2 id="assignment-operator"><a name="assignment-operator" class="plugin-anchor" href="#assignment-operator"><i class="fa fa-link" aria-hidden="true"></i></a>代入演算子（<code>=</code>） </h2>
+<!-- textlint-enable eslint --><h2 id="assignment-operator"><a name="assignment-operator" class="plugin-anchor" href="#assignment-operator"><i class="fa fa-link" aria-hidden="true"></i></a>代入演算子（<code>=</code>）</h2>
 <p>代入演算子（<code>=</code>）は変数に対して値を代入します。
 代入演算子については「<a href="../variables/">変数と宣言</a>」の章も参照してください。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2085,7 +2083,7 @@ x = <span class="hljs-number">42</span>;
 num += <span class="hljs-number">10</span>; <span class="hljs-comment">// num = num + 10; と同じ</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(num); <span class="hljs-comment">// =&gt; 11</span>
 </code></pre>
-<h3 id="destructuring-assignment"><a name="destructuring-assignment" class="plugin-anchor" href="#destructuring-assignment"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] 分割代入（Destructuring assignment） </h3>
+<h3 id="destructuring-assignment"><a name="destructuring-assignment" class="plugin-anchor" href="#destructuring-assignment"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] 分割代入（Destructuring assignment）</h3>
 <p>今まで見てきた代入演算子は1つの変数に値を代入するものでした。
 分割代入を使うことで、配列やオブジェクトの値を複数の変数へ同時に代入できます。
 分割代入は短縮記法のひとつでES2015から導入された構文です。</p>
@@ -2119,9 +2117,9 @@ num += <span class="hljs-number">10</span>; <span class="hljs-comment">// num = 
 };
 <span class="hljs-keyword">const</span> key = obj.<span class="hljs-property">key</span>;
 </code></pre>
-<h2 id="logical-operator"><a name="logical-operator" class="plugin-anchor" href="#logical-operator"><i class="fa fa-link" aria-hidden="true"></i></a>論理演算子 </h2>
+<h2 id="logical-operator"><a name="logical-operator" class="plugin-anchor" href="#logical-operator"><i class="fa fa-link" aria-hidden="true"></i></a>論理演算子</h2>
 <p>論理演算子は基本的に真偽値を扱う演算子でAND（かつ）、OR（または）、NOT（否定）を表現できます。</p>
-<h3 id="and-operator"><a name="and-operator" class="plugin-anchor" href="#and-operator"><i class="fa fa-link" aria-hidden="true"></i></a>AND演算子（<code>&amp;&amp;</code>） </h3>
+<h3 id="and-operator"><a name="and-operator" class="plugin-anchor" href="#and-operator"><i class="fa fa-link" aria-hidden="true"></i></a>AND演算子（<code>&amp;&amp;</code>）</h3>
 <p>AND演算子（<code>&amp;&amp;</code>）は、左辺の値の評価結果が<code>true</code>ならば、右辺の評価結果を返します。
 一方で、左辺の値の評価結果が<code>false</code>ならば、そのまま左辺の値を返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2186,7 +2184,7 @@ falsyではない値は、<code>true</code>へと変換されます。
 <p>しかし、if文が3重4重にネストしているのは複雑なのと同様に、
 AND演算子やOR演算子が3つ4つ連続すると複雑で読みにくいコードとなります。
 その場合は抽象化ができないかを検討するべきサインとなります。</p>
-<h3 id="or-operator"><a name="or-operator" class="plugin-anchor" href="#or-operator"><i class="fa fa-link" aria-hidden="true"></i></a>OR演算子（<code>||</code>） </h3>
+<h3 id="or-operator"><a name="or-operator" class="plugin-anchor" href="#or-operator"><i class="fa fa-link" aria-hidden="true"></i></a>OR演算子（<code>||</code>）</h3>
 <p>OR演算子（<code>||</code>）は、左辺の値の評価結果が<code>true</code>ならば、そのまま左辺の値を返します。
 一方で、左辺の値の評価結果が<code>false</code>であるならば、右辺の評価結果を返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2222,7 +2220,7 @@ AND演算子やOR演算子が3つ4つ連続すると複雑で読みにくいコ�
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"valueは0または1です。"</span>);
 }
 </code></pre>
-<h3 id="not-operator"><a name="not-operator" class="plugin-anchor" href="#not-operator"><i class="fa fa-link" aria-hidden="true"></i></a>NOT演算子（<code>!</code>） </h3>
+<h3 id="not-operator"><a name="not-operator" class="plugin-anchor" href="#not-operator"><i class="fa fa-link" aria-hidden="true"></i></a>NOT演算子（<code>!</code>）</h3>
 <p>NOT演算子（<code>!</code>）は、<code>オペランド</code>の評価結果が<code>true</code>ならば、<code>false</code>を返します。
 一方で、<code>オペランド</code>の評価結果が<code>false</code>ならば、<code>true</code>を返します。
 つまり、オペランドの評価結果を反転した真偽値を返します。</p>
@@ -2255,11 +2253,11 @@ falsyである値は<code>true</code>へ変換され、falsyではない値は<c
 <span class="hljs-comment">// 空文字列(長さが0より大きな文字列)でないことを判定</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(str.<span class="hljs-property">length</span> &gt; <span class="hljs-number">0</span>); <span class="hljs-comment">// =&gt; false</span>
 </code></pre>
-<h2 id="nullish-coalescing-operator"><a name="nullish-coalescing-operator" class="plugin-anchor" href="#nullish-coalescing-operator"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2020] Nullish coalescing演算子(<code>??</code>) </h2>
+<h2 id="nullish-coalescing-operator"><a name="nullish-coalescing-operator" class="plugin-anchor" href="#nullish-coalescing-operator"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2020] Nullish coalescing演算子(<code>??</code>)</h2>
 <p>Nullish coalescing演算子(<code>??</code>)は、左辺の値が<strong>nullish</strong>であるならば、右辺の評価結果を返します。
 <strong>nullish</strong>とは、評価結果が<code>null</code>または<code>undefined</code>となる値のことです。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": 2020 } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": 2020 } -->
 <pre><code class="lang-js"><span class="hljs-comment">// 左辺がnullishであるため、右辺の値の評価結果を返す</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-literal">null</span> ?? <span class="hljs-string">"右辺の値"</span>); <span class="hljs-comment">// =&gt; "右辺の値"</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-literal">undefined</span> ?? <span class="hljs-string">"右辺の値"</span>); <span class="hljs-comment">// =&gt; "右辺の値"</span>
@@ -2292,7 +2290,7 @@ OR演算子（<code>||</code>）は左辺がfalsyの場合に右辺を評価す�
 <span class="hljs-keyword">const</span> value = inputValue ?? <span class="hljs-number">42</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(value);
 </code></pre>
-<h2 id="ternary-operator"><a name="ternary-operator" class="plugin-anchor" href="#ternary-operator"><i class="fa fa-link" aria-hidden="true"></i></a>条件（三項）演算子（<code>?</code>と<code>:</code>） </h2>
+<h2 id="ternary-operator"><a name="ternary-operator" class="plugin-anchor" href="#ternary-operator"><i class="fa fa-link" aria-hidden="true"></i></a>条件（三項）演算子（<code>?</code>と<code>:</code>）</h2>
 <p>条件演算子（<code>?</code>と<code>:</code>）は三項をとる演算子であるため、三項演算子とも呼ばれます。</p>
 <p>条件演算子は<code>条件式</code>を評価した結果が<code>true</code>ならば、<code>Trueのとき処理する式</code>の評価結果を返します。
 <code>条件式</code>が<code>false</code>である場合は、<code>Falseのとき処理する式</code>の評価結果を返します。</p>
@@ -2335,7 +2333,7 @@ OR演算子（<code>||</code>）は左辺がfalsyの場合に右辺を評価す�
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">addPrefix</span>(<span class="hljs-string">"文字列"</span>)); <span class="hljs-comment">// =&gt; "デフォルト:文字列"</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">addPrefix</span>(<span class="hljs-string">"文字列"</span>, <span class="hljs-string">"カスタム:"</span>)); <span class="hljs-comment">// =&gt; "カスタム:文字列"</span>
 </code></pre>
-<h2 id="group-operator"><a name="group-operator" class="plugin-anchor" href="#group-operator"><i class="fa fa-link" aria-hidden="true"></i></a>グループ化演算子（<code>(</code>と<code>)</code>） </h2>
+<h2 id="group-operator"><a name="group-operator" class="plugin-anchor" href="#group-operator"><i class="fa fa-link" aria-hidden="true"></i></a>グループ化演算子（<code>(</code>と<code>)</code>）</h2>
 <p>グループ化演算子は複数の二項演算子が組み合わさった場合に、演算子の優先順位を明示できる演算子です。</p>
 <p>たとえば、次のようにグループ化演算子で囲んだ部分が最初に処理されるため、結果も変化します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2383,19 +2381,20 @@ OR演算子（<code>||</code>）は左辺がfalsyの場合に右辺を評価す�
 </code></pre>
 <p>そのため、グループ化演算子ですべての条件をまとめるのではなく、
 それぞれの条件を分解して名前をつける（変数として定義する）ことも重要です。</p>
-<h2 id="comma-operator"><a name="comma-operator" class="plugin-anchor" href="#comma-operator"><i class="fa fa-link" aria-hidden="true"></i></a>カンマ演算子（<code>,</code>） </h2>
+<h2 id="comma-operator"><a name="comma-operator" class="plugin-anchor" href="#comma-operator"><i class="fa fa-link" aria-hidden="true"></i></a>カンマ演算子（<code>,</code>）</h2>
 <p>カンマ演算子（<code>,</code>）は、カンマ（<code>,</code>）で区切った式を左から順に評価し、
 最後の式の評価結果を返します。</p>
 <p>次の例では、<code>式1</code>、<code>式2</code>、<code>式3</code>の順に評価され、<code>式3</code>の評価結果を返します。</p>
 <pre><code>式1, 式2, 式3;
-</code></pre><p>これまでに、カンマで区切るという表現は、<code>const</code>による変数宣言などでも出てきました。
+</code></pre>
+<p>これまでに、カンマで区切るという表現は、<code>const</code>による変数宣言などでも出てきました。
 左から順に実行する点ではカンマ演算子の挙動は同じものですが、構文としては似て非なるものです。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> a = <span class="hljs-number">1</span>, b = <span class="hljs-number">2</span>, c = a + b;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(c); <span class="hljs-comment">// =&gt; 3</span>
 </code></pre>
 <p>一般にカンマ演算子を利用する機会はほとんどないため、「カンマで区切った式は左から順に評価される」ということだけを知っていれば問題ありません。<sup><a href="#fn_1" id="reffn_1">1</a></sup></p>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では演算子について学びました。</p>
 <ul>
 <li>演算子はよく利用する演算処理を記号などで表現したもの</li>
@@ -2435,7 +2434,7 @@ OR演算子（<code>||</code>）は左辺がfalsyの場合に右辺を評価す�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptにおける演算子についてを紹介します。演算子は記号で表現されるため、検索しにくいです。この章では主要な演算子をまとめて紹介しています。知らない演算子が出てきたときに読み直せばよいため、すべてを1つずつ読む必要はありません。","sponsors":[],"title":"演算子","level":"1.3.6","depth":2,"next":{"title":"暗黙的な型変換","level":"1.3.7","depth":2,"path":"basic/implicit-coercion/README.md","ref":"./basic/implicit-coercion/README.md","articles":[]},"previous":{"title":"データ型とリテラル","level":"1.3.5","depth":2,"path":"basic/data-type/README.md","ref":"./basic/data-type/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/operator/README.md","mtime":"2026-11-22T12:00:03.742Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptにおける演算子についてを紹介します。演算子は記号で表現されるため、検索しにくいです。この章では主要な演算子をまとめて紹介しています。知らない演算子が出てきたときに読み直せばよいため、すべてを1つずつ読む必要はありません。","sponsors":[],"title":"演算子","level":"1.3.6","depth":2,"next":{"title":"暗黙的な型変換","level":"1.3.7","depth":2,"path":"basic/implicit-coercion/README.md","ref":"./basic/implicit-coercion/README.md","articles":[]},"previous":{"title":"データ型とリテラル","level":"1.3.5","depth":2,"path":"basic/data-type/README.md","ref":"./basic/data-type/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/operator/README.md","mtime":"2026-11-29T12:23:09.353Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

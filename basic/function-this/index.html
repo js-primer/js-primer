@@ -6,7 +6,7 @@
         <title>関数とthis · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptにおける`this`というキーワードの動作を紹介します。`this`の参照先は条件によって解決方法が異なるため、`this`の動きについてをそれぞれの条件ごとに紹介します。一見複雑な`this`の動きを予測可能にするにはどうするべきかをコード例とともに紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="function-this"><a name="function-this" class="plugin-anchor" href="#function-this"><i class="fa fa-link" aria-hidden="true"></i></a>関数とthis </h1>
+                                <html><head></head><body><h1 id="function-this"><a name="function-this" class="plugin-anchor" href="#function-this"><i class="fa fa-link" aria-hidden="true"></i></a>関数とthis</h1>
 <p>この章では<code>this</code>という特殊な動作をするキーワードについて見ていきます。
 基本的にはメソッドの中で利用しますが、<code>this</code>は読み取り専用のグローバル変数のようなものでどこにでも書けます。
 加えて、<code>this</code>の参照先（評価結果）は条件によって異なります。</p>
@@ -1612,14 +1612,14 @@
 そのため、あらゆる条件下での<code>this</code>の動きをすべて覚える必要はありません。</p>
 <p>この章では、さまざまな条件下で変わる<code>this</code>の参照先と関数やArrow Functionとの関係を見ていきます。
 また、実際にどのような状況で問題が発生するかを知り、<code>this</code>の動きを予測可能にするにはどのようにするかを見ていきます。</p>
-<h2 id="execution-context-this"><a name="execution-context-this" class="plugin-anchor" href="#execution-context-this"><i class="fa fa-link" aria-hidden="true"></i></a>実行コンテキストと<code>this</code> </h2>
+<h2 id="execution-context-this"><a name="execution-context-this" class="plugin-anchor" href="#execution-context-this"><i class="fa fa-link" aria-hidden="true"></i></a>実行コンテキストと<code>this</code></h2>
 <p>最初に「<a href="../introduction/">JavaScriptとは</a>」の章において、JavaScriptには実行コンテキストとして"Script"と"Module"があるという話をしました。
 どの実行コンテキストでJavaScriptのコードを評価するかは、実行環境によってやり方が異なります。
 この章では、ブラウザの<code>script</code>要素と<code>type</code>属性を使い、それぞれの実行コンテキストを明示しながら<code>this</code>の動きを見ていきます。</p>
 <p>トップレベル（もっとも外側のスコープ）にある<code>this</code>は、実行コンテキストによって値が異なります。
 実行コンテキストの違いは意識しにくい部分であり、トップレベルで<code>this</code>を使うと混乱を生むことになります。
 そのため、コードのトップレベルにおいては<code>this</code>を使うべきではありませんが、それぞれの実行コンテキストにおける動作を紹介します。</p>
-<h3 id="script-this"><a name="script-this" class="plugin-anchor" href="#script-this"><i class="fa fa-link" aria-hidden="true"></i></a>スクリプトにおける<code>this</code> </h3>
+<h3 id="script-this"><a name="script-this" class="plugin-anchor" href="#script-this"><i class="fa fa-link" aria-hidden="true"></i></a>スクリプトにおける<code>this</code></h3>
 <p>実行コンテキストが"Script"である場合、トップレベルのスコープに書かれた<code>this</code>はグローバルオブジェクトを参照します。
 グローバルオブジェクトは、実行環境ごとに異なるものが定義されています。
 ブラウザのグローバルオブジェクトは<code>window</code>オブジェクト、Node.jsのグローバルオブジェクトは<code>global</code>オブジェクトとなります。</p>
@@ -1630,7 +1630,7 @@
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-variable language_">this</span>); <span class="hljs-comment">// =&gt; window</span>
 </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
 </code></pre>
-<h3 id="module-this"><a name="module-this" class="plugin-anchor" href="#module-this"><i class="fa fa-link" aria-hidden="true"></i></a>モジュールにおける<code>this</code> </h3>
+<h3 id="module-this"><a name="module-this" class="plugin-anchor" href="#module-this"><i class="fa fa-link" aria-hidden="true"></i></a>モジュールにおける<code>this</code></h3>
 <p>実行コンテキストが"Module"である場合、そのトップレベルのスコープに書かれた<code>this</code>は常に<code>undefined</code>となります。</p>
 <p>ブラウザで、<code>script</code>要素に<code>type="module"</code>属性がついた場合は、実行コンテキストが"Module"として実行されます。
 この<code>script</code>要素の直下に書いた<code>this</code>は<code>undefined</code>となります。</p>
@@ -1645,16 +1645,16 @@
 <p>実行環境のグローバルオブジェクトは、ブラウザでは<code>window</code>、Node.jsでは<code>global</code>のように名前が異なります。
 そのため同じコードで、異なるグローバルオブジェクトを参照するには、コード上で分岐する必要がありました。
 ES2020ではこの問題を解決するために、実行環境のグローバルオブジェクトを参照する<code>globalThis</code>が導入されました。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:disable --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-comment">// ブラウザでは`window`オブジェクト、Node.jsでは`global`オブジェクトを参照する</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(globalThis);
 </code></pre>
-<h2 id="function-and-method-this"><a name="function-and-method-this" class="plugin-anchor" href="#function-and-method-this"><i class="fa fa-link" aria-hidden="true"></i></a>関数とメソッドにおける<code>this</code> </h2>
+<h2 id="function-and-method-this"><a name="function-and-method-this" class="plugin-anchor" href="#function-and-method-this"><i class="fa fa-link" aria-hidden="true"></i></a>関数とメソッドにおける<code>this</code></h2>
 <p><strong>関数</strong>を定義する方法として、<code>function</code>キーワードによる関数宣言と関数式、Arrow Functionなどがあります。
 <code>this</code>が参照先を決めるルールは、Arrow Functionとそれ以外の関数定義の方法で異なります。</p>
 <p>そのため、まずは関数定義の種類について振り返ってから、それぞれの<code>this</code>について見ていきます。</p>
-<h3 id="type-of-function"><a name="type-of-function" class="plugin-anchor" href="#type-of-function"><i class="fa fa-link" aria-hidden="true"></i></a>関数の種類 </h3>
+<h3 id="type-of-function"><a name="type-of-function" class="plugin-anchor" href="#type-of-function"><i class="fa fa-link" aria-hidden="true"></i></a>関数の種類</h3>
 <p>「<a href="../function-declaration/">関数と宣言</a>」の章で詳しく紹介していますが、関数の定義方法と呼び出し方について改めて振り返ってみましょう。
 <strong>関数</strong>を定義する場合には、次の3つの方法を利用します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1665,16 +1665,14 @@ ES2020ではこの問題を解決するために、実行環境のグローバ�
 <span class="hljs-comment">// Arrow Functionを使った関数式</span>
 <span class="hljs-keyword">const</span> <span class="hljs-title function_">fn3</span> = (<span class="hljs-params"></span>) =&gt; {};
 </code></pre>
-<!-- textlint-disable no-js-function-paren -->
-<p>それぞれ定義した関数は<code>関数名()</code>と書くことで呼び出せます。</p>
-<!-- textlint-enable no-js-function-paren -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-disable no-js-function-paren --><p>それぞれ定義した関数は<code>関数名()</code>と書くことで呼び出せます。</p>
+<!-- textlint-enable no-js-function-paren --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// 関数宣言</span>
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">fn</span>(<span class="hljs-params"></span>) {}
 <span class="hljs-comment">// 関数呼び出し</span>
 <span class="hljs-title function_">fn</span>();
 </code></pre>
-<h3 id="type-of-method"><a name="type-of-method" class="plugin-anchor" href="#type-of-method"><i class="fa fa-link" aria-hidden="true"></i></a>メソッドの種類 </h3>
+<h3 id="type-of-method"><a name="type-of-method" class="plugin-anchor" href="#type-of-method"><i class="fa fa-link" aria-hidden="true"></i></a>メソッドの種類</h3>
 <p>JavaScriptではオブジェクトのプロパティが関数である場合にそれを<strong>メソッド</strong>と呼びます。
 一般的にはメソッドも含めたものを<strong>関数</strong>と言い、関数宣言などとプロパティである関数を区別する場合に<strong>メソッド</strong>と呼びます。</p>
 <p>メソッドを定義する場合には、オブジェクトのプロパティに関数式を定義するだけです。</p>
@@ -1697,10 +1695,8 @@ ES2020ではこの問題を解決するために、実行環境のグローバ�
     }
 };
 </code></pre>
-<!-- textlint-disable no-js-function-paren -->
-<p>これらのメソッドは、<code>オブジェクト名.メソッド名()</code>と書くことで呼び出せます。</p>
-<!-- textlint-enable no-js-function-paren -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-disable no-js-function-paren --><p>これらのメソッドは、<code>オブジェクト名.メソッド名()</code>と書くことで呼び出せます。</p>
+<!-- textlint-enable no-js-function-paren --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> obj = {
     <span class="hljs-comment">// メソッドの定義</span>
     <span class="hljs-title function_">method</span>(<span class="hljs-params"></span>) {
@@ -1718,8 +1714,7 @@ obj.<span class="hljs-title function_">method</span>();
 <th>メソッド</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>関数宣言(<code>function fn(){}</code>)</td>
 <td>✔</td>
 <td>x</td>
@@ -1739,18 +1734,16 @@ obj.<span class="hljs-title function_">method</span>();
 <td>x</td>
 <td>✔</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>最初に書いたように<code>this</code>の挙動は、Arrow Functionの関数定義とそれ以外（<code>function</code>キーワードやメソッドの短縮記法）の関数定義で異なります。
 そのため、まずは<strong>Arrow Function以外</strong>の関数やメソッドにおける<code>this</code>を見ていきます。</p>
-<h2 id="function-without-arrow-function-this"><a name="function-without-arrow-function-this" class="plugin-anchor" href="#function-without-arrow-function-this"><i class="fa fa-link" aria-hidden="true"></i></a>Arrow Function以外の関数における<code>this</code> </h2>
+<h2 id="function-without-arrow-function-this"><a name="function-without-arrow-function-this" class="plugin-anchor" href="#function-without-arrow-function-this"><i class="fa fa-link" aria-hidden="true"></i></a>Arrow Function以外の関数における<code>this</code></h2>
 <p>Arrow Function以外の関数（メソッドも含む）における<code>this</code>は、実行時に決まる値となります。
 言い方を変えると<code>this</code>は関数に渡される暗黙的な引数のようなもので、その渡される値は関数を実行するときに決まります。</p>
 <p>次のコードは疑似的なものです。
 関数の中に書かれた<code>this</code>は、関数の呼び出し元から暗黙的に渡される値を参照することになります。
 このルールはArrow Function以外の関数やメソッドで共通した仕組みとなります。Arrow Functionで定義した関数やメソッドはこのルールとは別の仕組みとなります。</p>
-<!-- doctest:disable -->
-<pre><code class="lang-js"><span class="hljs-comment">// 疑似的な`this`の値の仕組み</span>
+<!-- doctest:disable --><pre><code class="lang-js"><span class="hljs-comment">// 疑似的な`this`の値の仕組み</span>
 <span class="hljs-comment">// 関数は引数として暗黙的に`this`の値を受け取るイメージ</span>
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">fn</span>(<span class="hljs-params">暗黙的に渡される<span class="hljs-variable language_">this</span>の値, 仮引数</span>) {
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-variable language_">this</span>); <span class="hljs-comment">// =&gt; 暗黙的に渡されるthisの値</span>
@@ -1758,14 +1751,12 @@ obj.<span class="hljs-title function_">method</span>();
 <span class="hljs-comment">// 暗黙的に`this`の値を引数として渡しているイメージ</span>
 <span class="hljs-title function_">fn</span>(暗黙的に渡す<span class="hljs-variable language_">this</span>の値, 引数);
 </code></pre>
-<!-- textlint-disable no-js-function-paren -->
-<p>関数における<code>this</code>の基本的な参照先（暗黙的に関数に渡す<code>this</code>の値）は<strong>ベースオブジェクト</strong>となります。
+<!-- textlint-disable no-js-function-paren --><p>関数における<code>this</code>の基本的な参照先（暗黙的に関数に渡す<code>this</code>の値）は<strong>ベースオブジェクト</strong>となります。
 ベースオブジェクトとは「メソッドを呼ぶ際に、そのメソッドのドット演算子またはブラケット演算子のひとつ左にあるオブジェクト」のことを言います。
 ベースオブジェクトがない場合の<code>this</code>は<code>undefined</code>となります。</p>
 <p>たとえば、<code>fn()</code>のように関数を呼び出したとき、この<code>fn</code>関数呼び出しのベースオブジェクトはないため、<code>this</code>は<code>undefined</code>となります。
 一方、<code>obj.method()</code>のようにメソッドを呼び出したとき、この<code>obj.method</code>メソッド呼び出しのベースオブジェクトは<code>obj</code>オブジェクトとなり、<code>this</code>は<code>obj</code>となります。</p>
-<!-- textlint-enable no-js-function-paren -->
-<!-- doctest:disable -->
+<!-- textlint-enable no-js-function-paren --><!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-comment">// `fn`関数はメソッドではないのでベースオブジェクトはない</span>
 <span class="hljs-title function_">fn</span>();
 <span class="hljs-comment">// `obj.method`メソッドのベースオブジェクトは`obj`</span>
@@ -1777,14 +1768,12 @@ obj1[<span class="hljs-string">"obj2"</span>][<span class="hljs-string">"method"
 </code></pre>
 <p><code>this</code>は関数の定義ではなく呼び出し方で参照する値が異なります。これは、後述する「<code>this</code>が問題となるパターン」で詳しく紹介します。
 Arrow Function以外の関数では、関数の定義だけを見て<code>this</code>の値が何かということは決定できない点に注意が必要です。</p>
-<h3 id="function-declaration-expression-this"><a name="function-declaration-expression-this" class="plugin-anchor" href="#function-declaration-expression-this"><i class="fa fa-link" aria-hidden="true"></i></a>関数宣言や関数式における<code>this</code> </h3>
+<h3 id="function-declaration-expression-this"><a name="function-declaration-expression-this" class="plugin-anchor" href="#function-declaration-expression-this"><i class="fa fa-link" aria-hidden="true"></i></a>関数宣言や関数式における<code>this</code></h3>
 <p>まずは、関数宣言や関数式の場合を見ていきます。</p>
-<!-- textlint-disable no-js-function-paren -->
-<p>次の例では、関数宣言で関数<code>fn1</code>、関数式で関数<code>fn2</code>を定義し、それぞれの関数内で<code>this</code>を返します。
+<!-- textlint-disable no-js-function-paren --><p>次の例では、関数宣言で関数<code>fn1</code>、関数式で関数<code>fn2</code>を定義し、それぞれの関数内で<code>this</code>を返します。
 定義したそれぞれの関数を<code>fn1()</code>と<code>fn2()</code>のようにただの関数として呼び出しています。
 このとき、ベースオブジェクトはないため、<code>this</code>は<code>undefined</code>となります。</p>
-<!-- textlint-disable no-js-function-paren -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-disable no-js-function-paren --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-meta">"use strict"</span>;
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">fn1</span>(<span class="hljs-params"></span>) {
     <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>;
@@ -1818,7 +1807,7 @@ Arrow Function以外の関数では、関数の定義だけを見て<code>this</
 <p>strict modeは、このような意図しにくい動作を防止するために導入されています。
 しかしながら、strict modeのメソッド以外の関数における<code>this</code>は<code>undefined</code>となるため使い道がありません。
 そのため、メソッド以外で<code>this</code>を使う必要はありません。</p>
-<h3 id="method-this"><a name="method-this" class="plugin-anchor" href="#method-this"><i class="fa fa-link" aria-hidden="true"></i></a>メソッド呼び出しにおける<code>this</code> </h3>
+<h3 id="method-this"><a name="method-this" class="plugin-anchor" href="#method-this"><i class="fa fa-link" aria-hidden="true"></i></a>メソッド呼び出しにおける<code>this</code></h3>
 <p>次に、メソッドの場合を見ていきます。
 メソッドの場合は、そのメソッドが何かしらのオブジェクトに所属しています。
 なぜなら、JavaScriptではオブジェクトのプロパティとして指定される関数のことをメソッドと呼ぶためです。</p>
@@ -1869,12 +1858,12 @@ Arrow Function以外の関数では、関数の定義だけを見て<code>this</
 <span class="hljs-comment">// `obj1.obj2.obj3.method`メソッドの`this`は`obj3`を参照</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(obj1.<span class="hljs-property">obj2</span>.<span class="hljs-property">obj3</span>.<span class="hljs-title function_">method</span>() === obj1.<span class="hljs-property">obj2</span>.<span class="hljs-property">obj3</span>); <span class="hljs-comment">// =&gt; true</span>
 </code></pre>
-<h2 id="this-problem"><a name="this-problem" class="plugin-anchor" href="#this-problem"><i class="fa fa-link" aria-hidden="true"></i></a><code>this</code>が問題となるパターン </h2>
+<h2 id="this-problem"><a name="this-problem" class="plugin-anchor" href="#this-problem"><i class="fa fa-link" aria-hidden="true"></i></a><code>this</code>が問題となるパターン</h2>
 <p><code>this</code>はその関数（メソッドも含む）呼び出しのベースオブジェクトを参照することがわかりました。
 <code>this</code>は所属するオブジェクトを直接書く代わりとして利用できますが、一方<code>this</code>にはいろいろな問題があります。</p>
 <p>この問題の原因は<code>this</code>がどの値を参照するかは関数の呼び出し時に決まるという性質に由来します。
 この<code>this</code>の性質が問題となるパターンの代表的な2つの例とそれぞれの対策について見ていきます。</p>
-<h3 id="assign-this-function"><a name="assign-this-function" class="plugin-anchor" href="#assign-this-function"><i class="fa fa-link" aria-hidden="true"></i></a>問題: <code>this</code>を含むメソッドを変数に代入した場合 </h3>
+<h3 id="assign-this-function"><a name="assign-this-function" class="plugin-anchor" href="#assign-this-function"><i class="fa fa-link" aria-hidden="true"></i></a>問題: <code>this</code>を含むメソッドを変数に代入した場合</h3>
 <p>JavaScriptではメソッドとして定義したものが、後からただの関数として呼び出されることがあります。
 なぜなら、メソッドは関数を値に持つプロパティのことで、プロパティは変数に代入し直すことができるためです。</p>
 <p>そのため、メソッドとして定義した関数も、別の変数に代入してただの関数として呼び出されることがあります。
@@ -1920,7 +1909,7 @@ Arrow Function以外の関数では、関数の定義だけを見て<code>this</
 <p>1つはメソッドとして定義されている関数はメソッドとして呼ぶということです。
 メソッドをわざわざただの関数として呼ばなければそもそもこの問題は発生しません。</p>
 <p>もう1つは、<code>this</code>の値を指定して関数を呼べるメソッドで関数を実行する方法です。</p>
-<h4 id="call-apply-bind"><a name="call-apply-bind" class="plugin-anchor" href="#call-apply-bind"><i class="fa fa-link" aria-hidden="true"></i></a>対処法: call、apply、bindメソッド </h4>
+<h4 id="call-apply-bind"><a name="call-apply-bind" class="plugin-anchor" href="#call-apply-bind"><i class="fa fa-link" aria-hidden="true"></i></a>対処法: call、apply、bindメソッド</h4>
 <p>関数やメソッドの<code>this</code>を明示的に指定して関数を実行する方法もあります。
 <code>Function</code>（関数オブジェクト）には<code>call</code>、<code>apply</code>、<code>bind</code>といった明示的に<code>this</code>を指定して関数を実行するメソッドが用意されています。</p>
 <p><code>call</code>メソッドは第一引数に<code>this</code>としたい値を指定し、残りの引数には呼び出す関数の引数を指定します。
@@ -1946,8 +1935,7 @@ Arrow Function以外の関数では、関数の定義だけを見て<code>this</
 <!--
 この例を見ると`this`が暗黙的に関数に渡される仮引数の一種のよう扱われていることが分かります。
 他の言語とは異なり`this`が実行時に決定されることは、定義時点ではthisの値が何になるのか分からないという曖昧さがあることを示しています。
--->
-<p><code>apply</code>メソッドは第一引数に<code>this</code>とする値を指定し、第二引数に関数の引数を配列として渡します。</p>
+--><p><code>apply</code>メソッドは第一引数に<code>this</code>とする値を指定し、第二引数に関数の引数を配列として渡します。</p>
 <!-- doctest:disable -->
 <pre><code class="lang-js">関数.<span class="hljs-title function_">apply</span>(<span class="hljs-variable language_">this</span>の値, [関数の引数<span class="hljs-number">1</span>, 関数の引数<span class="hljs-number">2</span>]);
 </code></pre>
@@ -2018,8 +2006,7 @@ Arrow Function以外の関数では、関数の定義だけを見て<code>this</
 <!--
 そのため、ES2015ではこの`this`の問題を解決するためにArrow Functionという新しい関数の定義方法を導入しました。
 そもそも`call`、`apply`、`bind`が必要となるのは「`this`が呼び出し方によって暗黙的に決まる」という問題があるためです。
--->
-<h3 id="callback-and-this"><a name="callback-and-this" class="plugin-anchor" href="#callback-and-this"><i class="fa fa-link" aria-hidden="true"></i></a>問題: コールバック関数と<code>this</code> </h3>
+--><h3 id="callback-and-this"><a name="callback-and-this" class="plugin-anchor" href="#callback-and-this"><i class="fa fa-link" aria-hidden="true"></i></a>問題: コールバック関数と<code>this</code></h3>
 <p>コールバック関数の中で<code>this</code>を参照すると問題となる場合があります。
 この問題は、メソッドの中でArrayの<code>map</code>メソッドなどのコールバック関数を扱う場合に発生しやすいです。</p>
 <p>具体的に、コールバック関数における<code>this</code>が問題となっている例を見てみましょう。
@@ -2058,14 +2045,11 @@ Arrayの<code>map</code>メソッドにはコールバック関数として、�
     }
 <span class="hljs-comment">// ...</span>
 </code></pre>
-<!-- textlint-enable eslint -->
-<!-- textlint-disable no-js-function-paren -->
-<p>このとき、Arrayの<code>map</code>メソッドに渡しているコールバック関数は<code>callback()</code>のようにただの関数として呼び出されます。
+<!-- textlint-enable eslint --><!-- textlint-disable no-js-function-paren --><p>このとき、Arrayの<code>map</code>メソッドに渡しているコールバック関数は<code>callback()</code>のようにただの関数として呼び出されます。
 つまり、コールバック関数として呼び出すとき、この関数にはベースオブジェクトはありません。
 そのため<code>callback</code>関数の<code>this</code>は<code>undefined</code>となります。</p>
 <p>先ほどの例では無名関数をコールバック関数として直接メソッドに渡していますが、一度<code>callback</code>変数に入れてから渡しても結果は同じです。</p>
-<!-- textlint-enable no-js-function-paren -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-enable no-js-function-paren --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-meta">"use strict"</span>;
 <span class="hljs-comment">// strict modeを明示しているのは、thisがグローバルオブジェクトに暗黙的に変換されるのを防止するため</span>
 <span class="hljs-keyword">const</span> <span class="hljs-title class_">Prefixer</span> = {
@@ -2082,7 +2066,7 @@ Arrayの<code>map</code>メソッドにはコールバック関数として、�
 <span class="hljs-comment">// `prefixArray`メソッドにおける`this`は`Prefixer`</span>
 <span class="hljs-title class_">Prefixer</span>.<span class="hljs-title function_">prefixArray</span>([<span class="hljs-string">"a"</span>, <span class="hljs-string">"b"</span>, <span class="hljs-string">"c"</span>]); <span class="hljs-comment">// =&gt; TypeError: Cannot read property 'prefix' of undefined</span>
 </code></pre>
-<h4 id="substitute-this"><a name="substitute-this" class="plugin-anchor" href="#substitute-this"><i class="fa fa-link" aria-hidden="true"></i></a>対処法: <code>this</code>を一時変数へ代入する </h4>
+<h4 id="substitute-this"><a name="substitute-this" class="plugin-anchor" href="#substitute-this"><i class="fa fa-link" aria-hidden="true"></i></a>対処法: <code>this</code>を一時変数へ代入する</h4>
 <p>コールバック関数内での<code>this</code>の参照先が変わる問題への対処法として、<code>this</code>を別の変数に代入し、その<code>this</code>の参照先を保持するという方法があります。</p>
 <p><code>this</code>は関数の呼び出し元で変化し、その参照先は呼び出し元におけるベースオブジェクトです。
 <code>prefixArray</code>メソッドの呼び出しにおいては、<code>this</code>は<code>Prefixer</code>オブジェクトです。
@@ -2131,7 +2115,7 @@ Arrayの<code>map</code>メソッドにはコールバック関数として、�
 <p>しかし、これらの解決方法はコールバック関数において<code>this</code>が変わることを意識して書く必要があります。
 そもそもメソッド呼び出しとその中でのコールバック関数における<code>this</code>が変わってしまうのが問題でした。
 ES2015では<code>this</code>を変えずにコールバック関数を定義する方法として、Arrow Functionが導入されました。</p>
-<h4 id="arrow-function-callback"><a name="arrow-function-callback" class="plugin-anchor" href="#arrow-function-callback"><i class="fa fa-link" aria-hidden="true"></i></a>対処法: Arrow Functionでコールバック関数を扱う </h4>
+<h4 id="arrow-function-callback"><a name="arrow-function-callback" class="plugin-anchor" href="#arrow-function-callback"><i class="fa fa-link" aria-hidden="true"></i></a>対処法: Arrow Functionでコールバック関数を扱う</h4>
 <p>通常の関数やメソッドは呼び出し時に暗黙的に<code>this</code>の値を受け取り、関数内の<code>this</code>はその値を参照します。
 一方、Arrow Functionはこの暗黙的な<code>this</code>の値を受け取りません。
 そのためArrow Function内の<code>this</code>は、スコープチェーンの仕組みと同様に外側の関数（この場合は<code>prefixArray</code>メソッド）を探索します。
@@ -2159,7 +2143,7 @@ ES2015では<code>this</code>を変えずにコールバック関数を定義す
 コールバック関数内での<code>this</code>の対処法として<code>this</code>を代入する方法を紹介しましたが、
 ES2015からはArrow Functionを使うのがもっとも簡潔です。</p>
 <p>このArrow Functionと<code>this</code>の関係についてより詳しく見ていきます。</p>
-<h2 id="arrow-function-this"><a name="arrow-function-this" class="plugin-anchor" href="#arrow-function-this"><i class="fa fa-link" aria-hidden="true"></i></a>Arrow Functionと<code>this</code> </h2>
+<h2 id="arrow-function-this"><a name="arrow-function-this" class="plugin-anchor" href="#arrow-function-this"><i class="fa fa-link" aria-hidden="true"></i></a>Arrow Functionと<code>this</code></h2>
 <p>Arrow Functionで定義された関数やメソッドにおける<code>this</code>がどの値を参照するかは関数の定義時（静的）に決まります。
 一方、Arrow Functionではない関数においては、<code>this</code>は呼び出し元に依存するため関数の実行時（動的）に決まります。</p>
 <p>Arrow Functionとそれ以外の関数で大きく違うことは、Arrow Functionは<code>this</code>を暗黙的な引数として受けつけないということです。
@@ -2177,9 +2161,9 @@ ES2015からはArrow Functionを使うのがもっとも簡潔です。</p>
 <p>次の例では、関数式で定義したArrow Functionの中の<code>this</code>をコンソールに出力しています。
 このとき、<code>fn</code>の外側には関数がないため、「自身より外側のスコープに定義されたもっとも近い関数」の条件にあてはまるものはありません。
 このときの<code>this</code>はトップレベルに書かれた<code>this</code>と同じ値になります。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <!-- TypeError: 'getOwnPropertyDescriptor' on proxy: trap returned descriptor for property 'global' that is incompatible with the existing property in the proxy target を回避する -->
-<!-- doctest:disable --></p>
+<!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-comment">// Arrow Functionで定義した関数</span>
 <span class="hljs-keyword">const</span> <span class="hljs-title function_">fn</span> = (<span class="hljs-params"></span>) =&gt; {
     <span class="hljs-comment">// この関数の外側には関数は存在しない</span>
@@ -2223,7 +2207,7 @@ Arrow Functionにおける<code>this</code>は「自身の外側のスコープ�
 <span class="hljs-keyword">const</span> innerArrowFunction = <span class="hljs-title function_">outer</span>();
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">innerArrowFunction</span>()); <span class="hljs-comment">// =&gt; undefined</span>
 </code></pre>
-<h3 id="method-callback-arrow-function"><a name="method-callback-arrow-function" class="plugin-anchor" href="#method-callback-arrow-function"><i class="fa fa-link" aria-hidden="true"></i></a>メソッドとコールバック関数とArrow Function </h3>
+<h3 id="method-callback-arrow-function"><a name="method-callback-arrow-function" class="plugin-anchor" href="#method-callback-arrow-function"><i class="fa fa-link" aria-hidden="true"></i></a>メソッドとコールバック関数とArrow Function</h3>
 <p>メソッド内におけるコールバック関数はArrow Functionをより活用できるパターンです。
 <code>function</code>キーワードでコールバック関数を定義すると、<code>this</code>の値はコールバック関数の呼ばれ方を意識する必要があります。
 なぜなら、<code>function</code>キーワードで定義した関数における<code>this</code>は呼び出し方によって変わるためです。</p>
@@ -2277,13 +2261,13 @@ Arrow Functionにおける<code>this</code>は「自身の外側のスコープ�
 <span class="hljs-keyword">const</span> prefixedStrings = <span class="hljs-title class_">Prefixer</span>.<span class="hljs-title function_">prefixArray</span>([<span class="hljs-string">"a"</span>, <span class="hljs-string">"b"</span>, <span class="hljs-string">"c"</span>]);
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(prefixedStrings); <span class="hljs-comment">// =&gt; ["pre-a", "pre-b", "pre-c"]</span>
 </code></pre>
-<h3 id="not-bind-arrow-function"><a name="not-bind-arrow-function" class="plugin-anchor" href="#not-bind-arrow-function"><i class="fa fa-link" aria-hidden="true"></i></a>Arrow Functionは<code>this</code>をbindできない </h3>
+<h3 id="not-bind-arrow-function"><a name="not-bind-arrow-function" class="plugin-anchor" href="#not-bind-arrow-function"><i class="fa fa-link" aria-hidden="true"></i></a>Arrow Functionは<code>this</code>をbindできない</h3>
 <p>Arrow Functionで定義した関数では<code>call</code>、<code>apply</code>、<code>bind</code>を使った<code>this</code>の指定は単に無視されます。
 これは、Arrow Functionは<code>this</code>を持てないためです。</p>
 <p>次のようにArrow Functionで定義した関数に対して<code>call</code>で<code>this</code>を指定しても、<code>this</code>の参照先が代わっていないことがわかります。
 同様に<code>apply</code>や<code>bind</code>メソッドを使った場合も<code>this</code>の参照先は変わりません。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:disable --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">fn</span> = (<span class="hljs-params"></span>) =&gt; {
     <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>;
 };
@@ -2294,10 +2278,8 @@ Arrow Functionにおける<code>this</code>は「自身の外側のスコープ�
 </code></pre>
 <p>最初に述べたように<code>function</code>キーワードで定義した関数では呼び出し時に、ベースオブジェクトが<code>this</code>の値として暗黙的な引数のように渡されます。
 一方、Arrow Functionの関数は呼び出し時に<code>this</code>を受け取らず、<code>this</code>の参照先は定義時に静的に決定されます。</p>
-<!-- textlint-disable -->
-<p>また、<code>this</code>が変わらないのはあくまでArrow Functionで定義した関数だけで、Arrow Functionの<code>this</code>が参照する「自身の外側のスコープにあるもっとも近い関数の<code>this</code>の値」は<code>call</code>メソッドで変更できます。</p>
-<!-- textlint-enable -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-disable --><p>また、<code>this</code>が変わらないのはあくまでArrow Functionで定義した関数だけで、Arrow Functionの<code>this</code>が参照する「自身の外側のスコープにあるもっとも近い関数の<code>this</code>の値」は<code>call</code>メソッドで変更できます。</p>
+<!-- textlint-enable --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> obj = {
     <span class="hljs-title function_">method</span>(<span class="hljs-params"></span>) {
         <span class="hljs-keyword">const</span> <span class="hljs-title function_">arrowFunction</span> = (<span class="hljs-params"></span>) =&gt; {
@@ -2311,7 +2293,7 @@ Arrow Functionにおける<code>this</code>は「自身の外側のスコープ�
 <span class="hljs-comment">// `obj.method`の`this`を変更すれば、Arrow Functionの`this`も変更される</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(obj.<span class="hljs-property">method</span>.<span class="hljs-title function_">call</span>(<span class="hljs-string">"THAT"</span>)); <span class="hljs-comment">// =&gt; "THAT"</span>
 </code></pre>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p><code>this</code>は状況によって異なる値を参照する性質を持ったキーワードであることを紹介しました。
 その<code>this</code>の評価結果をまとめると次の表のようになります。</p>
 <table>
@@ -2323,8 +2305,7 @@ Arrow Functionにおける<code>this</code>は「自身の外側のスコープ�
 <th><code>this</code>の評価結果</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>Script</td>
 <td>＊</td>
 <td><code>this</code></td>
@@ -2390,8 +2371,7 @@ Arrow Functionにおける<code>this</code>は「自身の外側のスコープ�
 <td><code>const obj = { method: function(){ return this; } }</code></td>
 <td><code>obj</code></td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <blockquote>
 <p>＊はどの場合でも<code>this</code>の評価結果に影響しないということを示しています。</p>
 </blockquote>
@@ -2435,7 +2415,7 @@ Arrow Functionにおける<code>this</code>は「自身の外側のスコープ�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptにおける`this`というキーワードの動作を紹介します。`this`の参照先は条件によって解決方法が異なるため、`this`の動きについてをそれぞれの条件ごとに紹介します。一見複雑な`this`の動きを予測可能にするにはどうするべきかをコード例とともに紹介します。","sponsors":[],"title":"関数とthis","level":"1.3.19","depth":2,"next":{"title":"クラス","level":"1.3.20","depth":2,"path":"basic/class/README.md","ref":"./basic/class/README.md","articles":[]},"previous":{"title":"関数とスコープ","level":"1.3.18","depth":2,"path":"basic/function-scope/README.md","ref":"./basic/function-scope/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/function-this/README.md","mtime":"2026-11-22T12:00:03.737Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptにおける`this`というキーワードの動作を紹介します。`this`の参照先は条件によって解決方法が異なるため、`this`の動きについてをそれぞれの条件ごとに紹介します。一見複雑な`this`の動きを予測可能にするにはどうするべきかをコード例とともに紹介します。","sponsors":[],"title":"関数とthis","level":"1.3.19","depth":2,"next":{"title":"クラス","level":"1.3.20","depth":2,"path":"basic/class/README.md","ref":"./basic/class/README.md","articles":[]},"previous":{"title":"関数とスコープ","level":"1.3.18","depth":2,"path":"basic/function-scope/README.md","ref":"./basic/function-scope/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/function-this/README.md","mtime":"2026-11-29T12:23:09.349Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

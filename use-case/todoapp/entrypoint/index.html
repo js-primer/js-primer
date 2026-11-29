@@ -6,7 +6,7 @@
         <title>エントリーポイント · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="HTMLとJavaScriptモジュールを使い、アプリケーションで一番最初に呼び出されるエントリーポイントを作成します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="entrypoint"><a name="entrypoint" class="plugin-anchor" href="#entrypoint"><i class="fa fa-link" aria-hidden="true"></i></a>エントリーポイント </h1>
+                                <html><head></head><body><h1 id="entrypoint"><a name="entrypoint" class="plugin-anchor" href="#entrypoint"><i class="fa fa-link" aria-hidden="true"></i></a>エントリーポイント</h1>
 <p>エントリーポイントとは、アプリケーションの中で一番最初に呼び出される部分のことです。</p>
 <p>「<a href="../../ajaxapp/entrypoint/">Ajax通信:エントリーポイント</a>」のユースケースでは、エントリーポイントはHTML（<code>index.html</code>）のみでした。
 まずHTMLが読み込まれ、次にHTMLの中に書かれている<code>script</code>要素で指定したJavaScriptファイルが読み込まれます。</p>
@@ -1624,21 +1624,19 @@ JavaScriptモジュールを別々の<code>script</code>要素で読み込むと
 <li><code>index.js</code>: <code>index.html</code>から読み込まれるファイル、JavaScriptでは最初に読み込まれる</li>
 </ul>
 <p>このセクションでは、この2つのエントリーポイントを作成して読み込むところまでを確認します。</p>
-<h2 id="project-directory"><a name="project-directory" class="plugin-anchor" href="#project-directory"><i class="fa fa-link" aria-hidden="true"></i></a>プロジェクトディレクトリを作成 </h2>
+<h2 id="project-directory"><a name="project-directory" class="plugin-anchor" href="#project-directory"><i class="fa fa-link" aria-hidden="true"></i></a>プロジェクトディレクトリを作成</h2>
 <p>今回作成するアプリには、HTMLやJavaScriptなど複数のファイルが必要となります。
 そのため、まずそれらのファイルを置くためのディレクトリを作成します。</p>
 <p>ここでは<code>todoapp</code>という名前で新しいディレクトリを作成します。
 ここからは作成した<code>todoapp</code>ディレクトリ以下で作業していきます。</p>
 <p>またこのプロジェクトで作成するファイルは、必ず文字コード（エンコーディング）を<strong>UTF-8</strong>、改行コードを<strong>LF</strong>にしてファイルを保存します。</p>
-<h2 id="preparing-html"><a name="preparing-html" class="plugin-anchor" href="#preparing-html"><i class="fa fa-link" aria-hidden="true"></i></a>HTMLファイルの用意 </h2>
+<h2 id="preparing-html"><a name="preparing-html" class="plugin-anchor" href="#preparing-html"><i class="fa fa-link" aria-hidden="true"></i></a>HTMLファイルの用意</h2>
 <p>エントリーポイントとして、まずは最低限の要素だけを配置したHTMLファイルを作成しましょう。
 エントリーポイントとなるHTMLとして<code>index.html</code>を<code>todoapp</code>ディレクトリに作成し、次のような内容にします。
 <code>body</code>要素の一番下で<code>script</code>要素を使って読み込んでいる<code>index.js</code>が、今回のアプリケーションの処理を記述するJavaScriptファイルです。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.html</p>
-</div>
-
-<pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+</div><pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"ja"</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"utf-8"</span> /&gt;</span>
@@ -1654,16 +1652,15 @@ JavaScriptモジュールを別々の<code>script</code>要素で読み込むと
 <code>index.js</code>にはスクリプトが正しく読み込まれたことを確認できるように、コンソールにログを出力する処理だけを書いておきます。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"index.js: loaded"</span>);
+</div><pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"index.js: loaded"</span>);
 </code></pre>
 <p>ここまでの<code>todoapp</code>ディレクトリのファイル配置は次のようになっています。</p>
 <pre><code>todoapp
 ├── index.html
 └── index.js
-</code></pre><p>次はこの<code>index.html</code>をブラウザで開いて、コンソールにログが出力されることを確認していきます。</p>
-<h2 id="local-server"><a name="local-server" class="plugin-anchor" href="#local-server"><i class="fa fa-link" aria-hidden="true"></i></a>ローカルサーバーでHTMLを確認する </h2>
+</code></pre>
+<p>次はこの<code>index.html</code>をブラウザで開いて、コンソールにログが出力されることを確認していきます。</p>
+<h2 id="local-server"><a name="local-server" class="plugin-anchor" href="#local-server"><i class="fa fa-link" aria-hidden="true"></i></a>ローカルサーバーでHTMLを確認する</h2>
 <p>ウェブブラウザで<code>index.html</code>を開く前に、開発用のローカルサーバーを準備します。
 ローカルサーバーを立ち上げずに直接HTMLファイルを開くこともできますが、その場合<code>file:///</code>からはじまるURLになります。
 <code>file</code>スキーマでは<a href="https://developer.mozilla.org/ja/docs/Web/Security/Same-origin_policy" target="_blank">Same Origin Policy</a>により、JavaScriptモジュールが正しく動作しません。
@@ -1684,7 +1681,7 @@ todoappのローカルサーバーを起動しました。
 <p>起動したローカルサーバーのURL（<code>http://localhost:3000</code>）へブラウザでアクセスしてみましょう。
 ブラウザには<code>index.html</code>の内容が表示され、開発者ツールのコンソールに<code>index.js: loaded</code>というログが出力されていることが確認できます。</p>
 <p><img src="img/first-entry.png" alt="Webコンソールにログが表示されている"></img></p>
-<h3 id="view-console-log-in-dev-tools"><a name="view-console-log-in-dev-tools" class="plugin-anchor" href="#view-console-log-in-dev-tools"><i class="fa fa-link" aria-hidden="true"></i></a>開発者ツールでのコンソールログの確認方法 </h3>
+<h3 id="view-console-log-in-dev-tools"><a name="view-console-log-in-dev-tools" class="plugin-anchor" href="#view-console-log-in-dev-tools"><i class="fa fa-link" aria-hidden="true"></i></a>開発者ツールでのコンソールログの確認方法</h3>
 <p>Console APIで出力したログを確認するには、ウェブブラウザの開発者ツールを開く必要があります。
 ほとんどのブラウザに開発者ツールが同梱されていますが、本章ではFirefoxを使って確認します。
 開発者ツールの<strong>コンソール</strong>タブを開くとConsole APIで出力したログを確認できます。</p>
@@ -1694,24 +1691,23 @@ todoappのローカルサーバーを起動しました。
 <li>キーボードショートカット<code>Ctrl+Shift+K</code>（macOSでは<code>Command+Option+K</code>）を押下する</li>
 </ul>
 <p>詳細は「<a href="https://developer.mozilla.org/ja/docs/Learn/Common_questions/What_are_browser_developer_tools" target="_blank">ブラウザーの開発者ツールとは？</a>」を参照してください。</p>
-<h3 id="error-not-display-console-log"><a name="error-not-display-console-log" class="plugin-anchor" href="#error-not-display-console-log"><i class="fa fa-link" aria-hidden="true"></i></a>コンソールログが表示されない </h3>
+<h3 id="error-not-display-console-log"><a name="error-not-display-console-log" class="plugin-anchor" href="#error-not-display-console-log"><i class="fa fa-link" aria-hidden="true"></i></a>コンソールログが表示されない</h3>
 <p>HTMLは表示されるがコンソールログに<code>index.js: loaded</code>が表示されない場合は、次のような問題に該当してないかを確認してください。</p>
-<h4 id="fail-to-load-javascript-module"><a name="fail-to-load-javascript-module" class="plugin-anchor" href="#fail-to-load-javascript-module"><i class="fa fa-link" aria-hidden="true"></i></a>[エラー例] <code>index.js</code>の読み込みに失敗している </h4>
+<h4 id="fail-to-load-javascript-module"><a name="fail-to-load-javascript-module" class="plugin-anchor" href="#fail-to-load-javascript-module"><i class="fa fa-link" aria-hidden="true"></i></a>[エラー例] <code>index.js</code>の読み込みに失敗している</h4>
 <p><code>script</code>要素の<code>src</code>属性に指定した<code>index.js</code>のパスにファイルが存在しているかを確認してください。
 <code>&lt;script type="module" src="index.js"&gt;</code>とした場合は<code>index.html</code>と<code>index.js</code>は同じディレクトリに配置する必要があります。</p>
 <p>また、<em>CORS policy Invalid</em>のようなエラーがコンソールに表示されている場合は、<a href="https://developer.mozilla.org/ja/docs/Web/Security/Same-origin_policy" target="_blank">Same Origin Policy</a>により<code>index.js</code>の読み込みが失敗しています。
 先ほども紹介したように、<code>file:</code>からはじまるページ上からはJavaScriptモジュールは正しく動作しません。
 そのため、ローカルサーバーを起動し、ローカルサーバー（<code>http:</code>からはじまるURL）にアクセスしていることを確認してください。</p>
-<h4 id="unsupport-javascript-module"><a name="unsupport-javascript-module" class="plugin-anchor" href="#unsupport-javascript-module"><i class="fa fa-link" aria-hidden="true"></i></a>[エラー例] JavaScriptモジュールに非対応のブラウザを利用している </h4>
+<h4 id="unsupport-javascript-module"><a name="unsupport-javascript-module" class="plugin-anchor" href="#unsupport-javascript-module"><i class="fa fa-link" aria-hidden="true"></i></a>[エラー例] JavaScriptモジュールに非対応のブラウザを利用している</h4>
 <p>JavaScriptモジュールはまだ新しい機能であるため、バージョンが60以上のFirefoxが必要です。
 バージョンが60未満のFirefoxでは、JavaScriptモジュールである<code>index.js</code>が読み込めないためコンソールログは出力されません。</p>
 <p>今回のTodoアプリでは、ネイティブでJavaScriptモジュールに対応しているブラウザが必要です。
 <a href="https://caniuse.com/#feat=es6-module" target="_blank">Can I Use</a>にネイティブでJavaScriptモジュールに対応しているブラウザがまとめられています。
 非対応のブラウザでもBundlerと呼ばれるツールを使うことで対応できますが、本章では省略します。</p>
 <hr></hr>
-<h2 id="module-entry-point"><a name="module-entry-point" class="plugin-anchor" href="#module-entry-point"><i class="fa fa-link" aria-hidden="true"></i></a>モジュールのエントリーポイントの作成 </h2>
-<!-- ソースコードは module-entry/ -->
-<p>最後にエントリーポイントとなる<code>index.js</code>から別のJavaScriptファイルをモジュールとして読み込んでみましょう。
+<h2 id="module-entry-point"><a name="module-entry-point" class="plugin-anchor" href="#module-entry-point"><i class="fa fa-link" aria-hidden="true"></i></a>モジュールのエントリーポイントの作成</h2>
+<!-- ソースコードは module-entry/ --><p>最後にエントリーポイントとなる<code>index.js</code>から別のJavaScriptファイルをモジュールとして読み込んでみましょう。
 このアプリではJavaScriptモジュールが複数登場するため<code>src/</code>というディレクトリを作り、<code>src/</code>の下にJavaScriptモジュールを書くことにします。
 今回は<code>src/App.js</code>というファイルを作成し、これを<code>index.js</code>からモジュールとして読み込みます。</p>
 <p>次のようなファイル配置となるように<code>src/App.js</code>を作成します。</p>
@@ -1720,14 +1716,13 @@ todoappのローカルサーバーを起動しました。
 ├── index.js
 └── src
     └── App.js
-</code></pre><p><code>src/App.js</code>ファイルを作成し、次のような内容のJavaScriptモジュールとします。
+</code></pre>
+<p><code>src/App.js</code>ファイルを作成し、次のような内容のJavaScriptモジュールとします。
 <code>App.js</code>は<code>App</code>というクラスを名前つきエクスポートしているモジュールです。
 また、<code>App</code>クラスのコンストラクタにはコンソールログを出力するコードを確認用に書いておきます。</p>
 <div class="code-filename-block">
     <p class="code-filename">src/App.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"App.js: loaded"</span>);
+</div><pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"App.js: loaded"</span>);
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">App</span> {
     <span class="hljs-title function_">constructor</span>(<span class="hljs-params"></span>) {
         <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"App initialized"</span>);
@@ -1738,24 +1733,23 @@ todoappのローカルサーバーを起動しました。
 <code>index.js</code>を次のように書き換え、<code>App.js</code>から<code>App</code>クラスをインポートしてインスタンス化します。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">App</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./src/App.js"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">App</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./src/App.js"</span>;
 <span class="hljs-keyword">const</span> app = <span class="hljs-keyword">new</span> <span class="hljs-title class_">App</span>();
 </code></pre>
 <p>再度ローカルサーバーのURL（<code>http://localhost:3000</code>）にブラウザでアクセスし、リロードしてみましょう。
 コンソールログには、次のように処理の順番どおりのログが出力されます。</p>
 <pre><code>App.js: loaded
 App initialized
-</code></pre><p>まず<code>index.js</code>から<code>src/App.js</code>が名前つきエクスポートしている<code>App</code>クラスを名前つきインポートしています。
+</code></pre>
+<p>まず<code>index.js</code>から<code>src/App.js</code>が名前つきエクスポートしている<code>App</code>クラスを名前つきインポートしています。
 次に<code>App</code>クラスがインスタンス化されていることがログから確認できます。</p>
 <p>これでHTMLとJavaScriptそれぞれのエントリーポイントの作成と動作を確認できました。</p>
-<h3 id="error-import-app-js"><a name="error-import-app-js" class="plugin-anchor" href="#error-import-app-js"><i class="fa fa-link" aria-hidden="true"></i></a>App.jsの読み込みに失敗する </h3>
+<h3 id="error-import-app-js"><a name="error-import-app-js" class="plugin-anchor" href="#error-import-app-js"><i class="fa fa-link" aria-hidden="true"></i></a>App.jsの読み込みに失敗する</h3>
 <p>ここまでのJavaScriptモジュールの読み込みでエラーが発生して動かない場合には、次のことを確認します。</p>
 <p>ディレクトリ構造や<code>import</code>文で指定したファイルパスが異なると、ファイルを読み込むことができずにエラーとなってしまいます。
 この場合は開発者ツールを開き、コンソールにエラーが出ていないかを確認してみてください。</p>
 <p><code>import</code>文を使ったJavaScriptのモジュール読み込み時に起きる典型的なエラーと対処を次にまとめています。</p>
-<h4 id="syntax-error-import-declarations"><a name="syntax-error-import-declarations" class="plugin-anchor" href="#syntax-error-import-declarations"><i class="fa fa-link" aria-hidden="true"></i></a>[エラー例] SyntaxError: import declarations may only appear at top level of a module </h4>
+<h4 id="syntax-error-import-declarations"><a name="syntax-error-import-declarations" class="plugin-anchor" href="#syntax-error-import-declarations"><i class="fa fa-link" aria-hidden="true"></i></a>[エラー例] SyntaxError: import declarations may only appear at top level of a module</h4>
 <p>「<code>import</code>宣言はモジュールのトップレベルでしか利用できません」というエラーが出ています。
 このエラーが出ているということは、<code>import</code>文を使える条件を満たしていないということです。
 つまり、<code>import</code>文がトップレベルではないところに書かれている、またはモジュールではない実行コンテキストで実行されているということです。</p>
@@ -1767,7 +1761,7 @@ JavaScriptには実行コンテキストとしてScriptとModuleがあります�
 そのため、<code>script</code>要素の<code>type</code>属性に<code>module</code>指定を忘れていないかをチェックしてみてください。</p>
 <p>実行コンテキストをモジュールとして実行するには<code>&lt;script type="module" src="index.js"&gt;</code>のように<code>type=module</code>を指定する必要があります
 （<code>index.js</code>から<code>import</code>文で読み込んだ<code>App.js</code>は実行コンテキストを引き継ぐため、モジュールの実行コンテキストで処理されます）。</p>
-<h4 id="fail-to-load-src-app"><a name="fail-to-load-src-app" class="plugin-anchor" href="#fail-to-load-src-app"><i class="fa fa-link" aria-hidden="true"></i></a>[エラー例] モジュールのソース “<a href="http://localhost:3000/src/App”" target="_blank">http://localhost:3000/src/App”</a> の読み込みに失敗しました。 </h4>
+<h4 id="fail-to-load-src-app"><a name="fail-to-load-src-app" class="plugin-anchor" href="#fail-to-load-src-app"><i class="fa fa-link" aria-hidden="true"></i></a>[エラー例] モジュールのソース “<a href="http://localhost:3000/src/App%E2%80%9D" target="_blank">http://localhost:3000/src/App”</a> の読み込みに失敗しました。</h4>
 <p><code>App.js</code>を読み込めないというエラーが出ています。
 エラーメッセージをよく見ると<code>App</code>となっていて<code>App.js</code>ではありません。</p>
 <p><code>import</code>文では、読み込むファイルの拡張子を省略しません。
@@ -1782,9 +1776,9 @@ JavaScriptには実行コンテキストとしてScriptとModuleがあります�
 <pre><code class="lang-js"><span class="hljs-comment">// 正しい例</span>
 <span class="hljs-keyword">import</span> { <span class="hljs-title class_">App</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./src/App.js"</span>;
 </code></pre>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>このセクションでは、エントリーポイントとなるHTMLを作成し、JavaScriptモジュールのエントリーポイントとなるJavaScriptファイルを読み込むところまでを実装しました。</p>
-<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト </h2>
+<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト</h2>
 <ul>
 <li><code>todoapp</code>という名前のプロジェクトディレクトリを作成した</li>
 <li>エントリーポイントとなる<code>index.html</code>を作成した</li>
@@ -1796,8 +1790,7 @@ JavaScriptには実行コンテキストとしてScriptとModuleがあります�
 <ul>
 <li><a href="https://jsprimer.net/use-case/todoapp/entrypoint/module-entry/" target="_blank">https://jsprimer.net/use-case/todoapp/entrypoint/module-entry/</a></li>
 </ul>
-<!-- sandpack:{"files":{"/src/App.js":{"code":"console.log(\"App.js: loaded\");\nexport class App {\n    constructor() {\n        console.log(\"App initialized\");\n    }\n}\n"},"/index.js":{"code":"import { App } from \"./src/App.js\";\nconst app = new App();\n"},"/src/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true},"/index.html":{"active":true,"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <title>Todo App</title>\n  </head>\n  <body>\n    <h1>Todo App</h1>\n    <script type=\"module\" src=\"index.js\"></script>\n  </body>\n</html>\n"}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":true,"showConsoleButton":true,"externalResources":["https://jsprimer.net/use-case/todoapp/final/final/index.css"]},"honkitSettings":{"isOpen":true,"hideExitButton":true}} -->
-</body></html>
+<!-- sandpack:{"files":{"/src/App.js":{"code":"console.log(\"App.js: loaded\");\nexport class App {\n    constructor() {\n        console.log(\"App initialized\");\n    }\n}\n"},"/index.js":{"code":"import { App } from \"./src/App.js\";\nconst app = new App();\n"},"/src/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true},"/index.html":{"active":true,"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <title>Todo App</title>\n  </head>\n  <body>\n    <h1>Todo App</h1>\n    <script type=\"module\" src=\"index.js\"></script>\n  </body>\n</html>\n"}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":true,"showConsoleButton":true,"externalResources":["https://jsprimer.net/use-case/todoapp/final/final/index.css"]},"honkitSettings":{"isOpen":true,"hideExitButton":true}} --></body></html>
                                 
 
                                 </section>
@@ -1827,7 +1820,7 @@ JavaScriptには実行コンテキストとしてScriptとModuleがあります�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"HTMLとJavaScriptモジュールを使い、アプリケーションで一番最初に呼び出されるエントリーポイントを作成します。","sponsors":[],"title":"エントリーポイント","level":"1.4.4.1","depth":3,"next":{"title":"アプリの構成要素","level":"1.4.4.2","depth":3,"path":"use-case/todoapp/app-structure/README.md","ref":"./use-case/todoapp/app-structure/README.md","articles":[]},"previous":{"title":"Todoアプリ","level":"1.4.4","depth":2,"path":"use-case/todoapp/README.md","ref":"./use-case/todoapp/README.md","articles":[{"title":"エントリーポイント","level":"1.4.4.1","depth":3,"path":"use-case/todoapp/entrypoint/README.md","ref":"./use-case/todoapp/entrypoint/README.md","articles":[]},{"title":"アプリの構成要素","level":"1.4.4.2","depth":3,"path":"use-case/todoapp/app-structure/README.md","ref":"./use-case/todoapp/app-structure/README.md","articles":[]},{"title":"Todoアイテムの追加を実装する","level":"1.4.4.3","depth":3,"path":"use-case/todoapp/form-event/README.md","ref":"./use-case/todoapp/form-event/README.md","articles":[]},{"title":"イベントとモデル","level":"1.4.4.4","depth":3,"path":"use-case/todoapp/event-model/README.md","ref":"./use-case/todoapp/event-model/README.md","articles":[]},{"title":"Todoアイテムの更新と削除を実装する","level":"1.4.4.5","depth":3,"path":"use-case/todoapp/update-delete/README.md","ref":"./use-case/todoapp/update-delete/README.md","articles":[]},{"title":"Todoアプリのリファクタリング","level":"1.4.4.6","depth":3,"path":"use-case/todoapp/final/README.md","ref":"./use-case/todoapp/final/README.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/todoapp/entrypoint/README.md","mtime":"2026-11-22T12:00:03.756Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"HTMLとJavaScriptモジュールを使い、アプリケーションで一番最初に呼び出されるエントリーポイントを作成します。","sponsors":[],"title":"エントリーポイント","level":"1.4.4.1","depth":3,"next":{"title":"アプリの構成要素","level":"1.4.4.2","depth":3,"path":"use-case/todoapp/app-structure/README.md","ref":"./use-case/todoapp/app-structure/README.md","articles":[]},"previous":{"title":"Todoアプリ","level":"1.4.4","depth":2,"path":"use-case/todoapp/README.md","ref":"./use-case/todoapp/README.md","articles":[{"title":"エントリーポイント","level":"1.4.4.1","depth":3,"path":"use-case/todoapp/entrypoint/README.md","ref":"./use-case/todoapp/entrypoint/README.md","articles":[]},{"title":"アプリの構成要素","level":"1.4.4.2","depth":3,"path":"use-case/todoapp/app-structure/README.md","ref":"./use-case/todoapp/app-structure/README.md","articles":[]},{"title":"Todoアイテムの追加を実装する","level":"1.4.4.3","depth":3,"path":"use-case/todoapp/form-event/README.md","ref":"./use-case/todoapp/form-event/README.md","articles":[]},{"title":"イベントとモデル","level":"1.4.4.4","depth":3,"path":"use-case/todoapp/event-model/README.md","ref":"./use-case/todoapp/event-model/README.md","articles":[]},{"title":"Todoアイテムの更新と削除を実装する","level":"1.4.4.5","depth":3,"path":"use-case/todoapp/update-delete/README.md","ref":"./use-case/todoapp/update-delete/README.md","articles":[]},{"title":"Todoアプリのリファクタリング","level":"1.4.4.6","depth":3,"path":"use-case/todoapp/final/README.md","ref":"./use-case/todoapp/final/README.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/todoapp/entrypoint/README.md","mtime":"2026-11-29T12:23:09.364Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../../..","book":{"language":""}}</script>
 </div>
 
         

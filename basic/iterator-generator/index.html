@@ -6,7 +6,7 @@
         <title>イテレータとジェネレータ · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptにおけるイテレータとジェネレータの基本概念と使い方について紹介します。ES2025で導入される新しいイテレータメソッドについても解説します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,24 +1596,22 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="iterator-generator"><a name="iterator-generator" class="plugin-anchor" href="#iterator-generator"><i class="fa fa-link" aria-hidden="true"></i></a>イテレータとジェネレータ </h1>
+                                <html><head></head><body><h1 id="iterator-generator"><a name="iterator-generator" class="plugin-anchor" href="#iterator-generator"><i class="fa fa-link" aria-hidden="true"></i></a>イテレータとジェネレータ</h1>
 <p>本章では、JavaScriptのイテレータ（Iterator）とジェネレータ（Generator）を扱います。
 イテレータは<code>for...of</code>の背後で動く「順に値を取り出す」仕組み、ジェネレータは順番に値を返せる関数を定義するための構文です。
 あわせて、ES2025で追加されたIteratorメソッドを使ったデータ処理についても紹介します。</p>
-<h2 id="introduction"><a name="introduction" class="plugin-anchor" href="#introduction"><i class="fa fa-link" aria-hidden="true"></i></a>はじめに </h2>
+<h2 id="introduction"><a name="introduction" class="plugin-anchor" href="#introduction"><i class="fa fa-link" aria-hidden="true"></i></a>はじめに</h2>
 <p>JavaScriptで複数のデータを処理する場合、多くの場面で配列を使用します。
 しかし、大量のデータや無限に続くデータを扱う場合には、配列で扱うのが適切ではない場合があります。
 なぜなら、利用できるメモリの限界や処理効率の観点から配列で扱うと問題となることがあるためです。</p>
-<h3 id="array-vs-iterator"><a name="array-vs-iterator" class="plugin-anchor" href="#array-vs-iterator"><i class="fa fa-link" aria-hidden="true"></i></a>配列とイテレータの違い </h3>
+<h3 id="array-vs-iterator"><a name="array-vs-iterator" class="plugin-anchor" href="#array-vs-iterator"><i class="fa fa-link" aria-hidden="true"></i></a>配列とイテレータの違い</h3>
 <p>たとえば、1から5000までの数値を処理する場合を考えてみましょう。
 配列を使う場合、まずすべての数値をメモリに格納してから処理を開始します。
 つまり5000個の要素をもつ配列が必要となります。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <div class="code-filename-block">
     <p class="code-filename">配列を使った場合</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-comment">// 配列を使った場合：すべての数値を一度にメモリに作成</span>
+</div><pre><code class="lang-javascript"><span class="hljs-comment">// 配列を使った場合：すべての数値を一度にメモリに作成</span>
 <span class="hljs-keyword">const</span> numbers = [];
 <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">5000</span>; i++) {
     numbers.<span class="hljs-title function_">push</span>(i);
@@ -1631,9 +1629,7 @@
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <div class="code-filename-block">
     <p class="code-filename">イテレータを使った場合</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-comment">// イテレータを使った場合：必要な時に値を生成</span>
+</div><pre><code class="lang-javascript"><span class="hljs-comment">// イテレータを使った場合：必要な時に値を生成</span>
 <span class="hljs-keyword">function</span>* <span class="hljs-title function_">numberGenerator</span>(<span class="hljs-params"></span>) {
     <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">5000</span>; i++) {
         <span class="hljs-keyword">yield</span> i; <span class="hljs-comment">// 値を一つずつ生成</span>
@@ -1647,7 +1643,7 @@
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(iterator.<span class="hljs-title function_">next</span>().<span class="hljs-property">value</span>); <span class="hljs-comment">// =&gt; 2</span>
 </code></pre>
 <p>このような必要なタイミングで値を評価できる仕組みを<strong>遅延評価（lazy evaluation）</strong>と呼びます。</p>
-<h4 id="lazy-evaluation-concept"><a name="lazy-evaluation-concept" class="plugin-anchor" href="#lazy-evaluation-concept"><i class="fa fa-link" aria-hidden="true"></i></a>遅延評価とは </h4>
+<h4 id="lazy-evaluation-concept"><a name="lazy-evaluation-concept" class="plugin-anchor" href="#lazy-evaluation-concept"><i class="fa fa-link" aria-hidden="true"></i></a>遅延評価とは</h4>
 <p>遅延評価とは、値が実際に要求されるまで計算を遅らせる仕組みです。
 配列の場合は「先行評価（eager evaluation）」で、すべての値を即座に計算してメモリに保存します。
 一方、イテレータは「遅延評価（lazy evaluation）」で、<code>next</code>メソッドを呼び出したタイミングで初めて値を計算します。</p>
@@ -1670,10 +1666,10 @@
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(iterator.<span class="hljs-title function_">next</span>().<span class="hljs-property">value</span>); <span class="hljs-comment">// =&gt; 3</span>
 </code></pre>
 <p>この必要なタイミングで処理を行うという点は、無限に続くデータや非常に大きなデータセットを扱う場合において重要になります。</p>
-<h2 id="iterable-and-iterator"><a name="iterable-and-iterator" class="plugin-anchor" href="#iterable-and-iterator"><i class="fa fa-link" aria-hidden="true"></i></a>IterableプロトコルとIteratorプロトコル </h2>
+<h2 id="iterable-and-iterator"><a name="iterable-and-iterator" class="plugin-anchor" href="#iterable-and-iterator"><i class="fa fa-link" aria-hidden="true"></i></a>IterableプロトコルとIteratorプロトコル</h2>
 <p>JavaScriptにおけるイテレーション（反復処理）は、<strong>Iterableプロトコル</strong>と<strong>Iteratorプロトコル</strong>という2つのプロトコルによって定義されています。</p>
 <p>この2つのプロトコルは、<code>for...of</code>ループの背後で動作する仕組みとなっています。</p>
-<h3 id="iterable-protocol"><a name="iterable-protocol" class="plugin-anchor" href="#iterable-protocol"><i class="fa fa-link" aria-hidden="true"></i></a>Iterableプロトコル </h3>
+<h3 id="iterable-protocol"><a name="iterable-protocol" class="plugin-anchor" href="#iterable-protocol"><i class="fa fa-link" aria-hidden="true"></i></a>Iterableプロトコル</h3>
 <p>Iterableプロトコルは、オブジェクトが反復可能であることを示すプロトコルです。
 オブジェクトがIterableになるためには、<code>Symbol.iterator</code>というメソッドを持つ必要があります。</p>
 <p><code>Symbol.iterator</code>は、JavaScriptの組み込みSymbolの1つで、オブジェクトがIterableであることを示す特殊なキーです。
@@ -1688,7 +1684,7 @@
     },
 };
 </code></pre>
-<h3 id="iterator-protocol"><a name="iterator-protocol" class="plugin-anchor" href="#iterator-protocol"><i class="fa fa-link" aria-hidden="true"></i></a>Iteratorプロトコル </h3>
+<h3 id="iterator-protocol"><a name="iterator-protocol" class="plugin-anchor" href="#iterator-protocol"><i class="fa fa-link" aria-hidden="true"></i></a>Iteratorプロトコル</h3>
 <p>Iteratorプロトコルは、反復処理時に次の値を取得するためのプロトコルです。
 Iteratorプロトコルを実装するオブジェクトは、<code>next</code>メソッドを持つ必要があります。</p>
 <p><code>next</code>メソッドは、<code>{ value: 次の値, done: 完了かどうか }</code>という形式のオブジェクトを返します。</p>
@@ -1698,7 +1694,7 @@ Iteratorプロトコルを実装するオブジェクトは、<code>next</code>�
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result.<span class="hljs-property">value</span>); <span class="hljs-comment">// 現在のIteratorが生成する値</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result.<span class="hljs-property">done</span>); <span class="hljs-comment">// 反復が完了したかどうか（true: 完了、false: 継続）</span>
 </code></pre>
-<h3 id="iterable-iterator"><a name="iterable-iterator" class="plugin-anchor" href="#iterable-iterator"><i class="fa fa-link" aria-hidden="true"></i></a>Iterable Iterator </h3>
+<h3 id="iterable-iterator"><a name="iterable-iterator" class="plugin-anchor" href="#iterable-iterator"><i class="fa fa-link" aria-hidden="true"></i></a>Iterable Iterator</h3>
 <p>IterableとIteratorはよく似ていますが、次の点が分かれば十分です。</p>
 <ul>
 <li>Iterable: <code>[Symbol.iterator]</code>メソッドでIteratorを返す</li>
@@ -1722,16 +1718,14 @@ Iteratorプロトコルを実装するオブジェクトは、<code>next</code>�
 </code></pre>
 <p>このように、IterableとIteratorの両方のプロトコルを実装するオブジェクトを<strong>Iterable Iterator</strong>と呼びます。
 基本的には「Iterableが新しいIteratorを返す」ため、この2つのプロトコルはセットで使われます。</p>
-<h3 id="simple-iterable-iterator"><a name="simple-iterable-iterator" class="plugin-anchor" href="#simple-iterable-iterator"><i class="fa fa-link" aria-hidden="true"></i></a>シンプルなIterable Iteratorの実装 </h3>
+<h3 id="simple-iterable-iterator"><a name="simple-iterable-iterator" class="plugin-anchor" href="#simple-iterable-iterator"><i class="fa fa-link" aria-hidden="true"></i></a>シンプルなIterable Iteratorの実装</h3>
 <p>具体例として、指定された範囲の数値を生成するIterable Iteratorを実装してみましょう。</p>
 <p>次の<code>createRange</code>関数は、指定された<code>start</code>から<code>end</code>までの数値を順番に生成するIterable Iteratorを返します。
 Iteratorの<code>next</code>メソッドを呼び出すことで、<code>start</code>から<code>end</code>までの数値を1つずつ取得できます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <div class="code-filename-block">
     <p class="code-filename">指定範囲の数値を生成するIterable/Iteratorの実装</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-comment">// 範囲の数値を生成するIterable Iteratorの実装</span>
+</div><pre><code class="lang-javascript"><span class="hljs-comment">// 範囲の数値を生成するIterable Iteratorの実装</span>
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">createRange</span>(<span class="hljs-params">start, end</span>) {
     <span class="hljs-keyword">let</span> current = start;
     <span class="hljs-keyword">return</span> {
@@ -1761,16 +1755,14 @@ Iteratorの<code>next</code>メソッドを呼び出すことで、<code>start</
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(iterator.<span class="hljs-title function_">next</span>().<span class="hljs-property">value</span>); <span class="hljs-comment">// =&gt; 3</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(iterator.<span class="hljs-title function_">next</span>().<span class="hljs-property">value</span>); <span class="hljs-comment">// =&gt; undefined</span>
 </code></pre>
-<h3 id="for-of-usage"><a name="for-of-usage" class="plugin-anchor" href="#for-of-usage"><i class="fa fa-link" aria-hidden="true"></i></a>for...ofループでIterable Iteratorを使用する </h3>
+<h3 id="for-of-usage"><a name="for-of-usage" class="plugin-anchor" href="#for-of-usage"><i class="fa fa-link" aria-hidden="true"></i></a>for...ofループでIterable Iteratorを使用する</h3>
 <p>Iteratorの<code>next</code>メソッドを直接呼び出すことで、値を1つずつ取得できますが、通常は<code>for...of</code>ループを使ってIterable Iteratorを反復処理します。
 <code>for...of</code>ループは、Iterableの<code>[Symbol.iterator]</code>メソッドを呼び出し取得したIteratorの<code>next</code>メソッドを自動的に繰り返し呼び出します。
 つまり、先ほどの手動で<code>[Symbol.iterator]</code>メソッドを呼び出して取得したIteratorの<code>next</code>メソッドを繰り返し呼び出すという処理を自動的に行います。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <div class="code-filename-block">
     <p class="code-filename">for...ofループでIterable Iteratorを反復処理</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">createRange</span>(<span class="hljs-params">start, end</span>) {
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">createRange</span>(<span class="hljs-params">start, end</span>) {
     <span class="hljs-keyword">let</span> current = start;
     <span class="hljs-keyword">return</span> {
         <span class="hljs-title function_">next</span>(<span class="hljs-params"></span>) {
@@ -1797,12 +1789,12 @@ Iteratorの<code>next</code>メソッドを呼び出すことで、<code>start</
 そのため、<code>[Symbol.iterator]</code>メソッドや<code>next</code>メソッドを直接呼び出すケースはあまりありません。</p>
 <p><code>for...of</code>などの構文を使うと、両プロトコルを意識する機会は多くありません。
 ただし内部では、この2つのプロトコルが動いていることを理解しておくとよいでしょう。</p>
-<h2 id="built-in-iterables"><a name="built-in-iterables" class="plugin-anchor" href="#built-in-iterables"><i class="fa fa-link" aria-hidden="true"></i></a>Iterableなビルトインオブジェクト </h2>
+<h2 id="built-in-iterables"><a name="built-in-iterables" class="plugin-anchor" href="#built-in-iterables"><i class="fa fa-link" aria-hidden="true"></i></a>Iterableなビルトインオブジェクト</h2>
 <p>JavaScriptには、Iterableプロトコルを実装したビルトインオブジェクトが多数存在します。
 これらのビルトインオブジェクトはIterableであるため、<code>for...of</code>ループで反復処理が可能です。
 これらのビルトインオブジェクトが返すイテレータの多くがIterable Iteratorです。</p>
 <p>いくつかの代表的なIterableなビルトインオブジェクトを紹介します。</p>
-<h3 id="array-iterable"><a name="array-iterable" class="plugin-anchor" href="#array-iterable"><i class="fa fa-link" aria-hidden="true"></i></a>配列（Array） </h3>
+<h3 id="array-iterable"><a name="array-iterable" class="plugin-anchor" href="#array-iterable"><i class="fa fa-link" aria-hidden="true"></i></a>配列（Array）</h3>
 <p>配列はもっとも基本的なIterableで、各要素を順番に反復できます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> fruits = [<span class="hljs-string">"apple"</span>, <span class="hljs-string">"banana"</span>, <span class="hljs-string">"orange"</span>];
@@ -1812,7 +1804,7 @@ Iteratorの<code>next</code>メソッドを呼び出すことで、<code>start</
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(fruit); <span class="hljs-comment">// "apple", "banana", "orange"</span>
 }
 </code></pre>
-<h3 id="string-iterable"><a name="string-iterable" class="plugin-anchor" href="#string-iterable"><i class="fa fa-link" aria-hidden="true"></i></a>文字列（String） </h3>
+<h3 id="string-iterable"><a name="string-iterable" class="plugin-anchor" href="#string-iterable"><i class="fa fa-link" aria-hidden="true"></i></a>文字列（String）</h3>
 <p>文字列もIterableであり、各文字を順番に反復できます。
 このときの文字は、Code Pointごとに反復されます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1823,7 +1815,7 @@ Iteratorの<code>next</code>メソッドを呼び出すことで、<code>start</
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(char); <span class="hljs-comment">// "H", "e", "l", "l", "o"</span>
 }
 </code></pre>
-<h3 id="map-iterable"><a name="map-iterable" class="plugin-anchor" href="#map-iterable"><i class="fa fa-link" aria-hidden="true"></i></a>Map </h3>
+<h3 id="map-iterable"><a name="map-iterable" class="plugin-anchor" href="#map-iterable"><i class="fa fa-link" aria-hidden="true"></i></a>Map</h3>
 <p>MapオブジェクトもIterableで、キーと値のペアを順番に反復できます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> userMap = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>([
@@ -1837,7 +1829,7 @@ Iteratorの<code>next</code>メソッドを呼び出すことで、<code>start</
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(key + <span class="hljs-string">": "</span> + value); <span class="hljs-comment">// "name: Alice", "age: 25", "city: Tokyo"</span>
 }
 </code></pre>
-<h3 id="set-iterable"><a name="set-iterable" class="plugin-anchor" href="#set-iterable"><i class="fa fa-link" aria-hidden="true"></i></a>Set </h3>
+<h3 id="set-iterable"><a name="set-iterable" class="plugin-anchor" href="#set-iterable"><i class="fa fa-link" aria-hidden="true"></i></a>Set</h3>
 <p>SetオブジェクトもIterableで、Setの重複のない値を順番に反復できます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> numberSet = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>]);
@@ -1847,7 +1839,7 @@ Iteratorの<code>next</code>メソッドを呼び出すことで、<code>start</
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(num); <span class="hljs-comment">// 1, 2, 3</span>
 }
 </code></pre>
-<h2 id="generator-functions"><a name="generator-functions" class="plugin-anchor" href="#generator-functions"><i class="fa fa-link" aria-hidden="true"></i></a>ジェネレータ関数 </h2>
+<h2 id="generator-functions"><a name="generator-functions" class="plugin-anchor" href="#generator-functions"><i class="fa fa-link" aria-hidden="true"></i></a>ジェネレータ関数</h2>
 <p>今まではIterable Iteratorを手動で実装してきましたが、JavaScriptには<strong>ジェネレータ関数</strong>というIterable Iteratorを定義するための構文があります。</p>
 <p>ジェネレータ関数は、<code>function*</code>キーワードを使って定義し、<code>yield</code>式を使って値を生成します。</p>
 <pre><code class="lang-js"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">generatorFunction</span>(<span class="hljs-params"></span>) {
@@ -1894,7 +1886,7 @@ Iteratorの<code>next</code>メソッドを呼び出すことで、<code>start</
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(num); <span class="hljs-comment">// 1, 2, 3</span>
 }
 </code></pre>
-<h3 id="generator-benefits"><a name="generator-benefits" class="plugin-anchor" href="#generator-benefits"><i class="fa fa-link" aria-hidden="true"></i></a>ジェネレータ関数の利点 </h3>
+<h3 id="generator-benefits"><a name="generator-benefits" class="plugin-anchor" href="#generator-benefits"><i class="fa fa-link" aria-hidden="true"></i></a>ジェネレータ関数の利点</h3>
 <p>ジェネレータ関数では、通常の関数とは異なり、関数の途中で実行を一時停止し、値を返すことができます。
 <code>yield</code>式は、関数の実行を一時停止し、値を呼び出し元に返します。
 <code>next</code>メソッドが呼ばれると、次の<code>yield</code>まで関数の実行が再開されます。</p>
@@ -1919,7 +1911,7 @@ Iteratorの<code>next</code>メソッドを呼び出すことで、<code>start</
 </code></pre>
 <p>IteratorプロトコルとIterableプロトコルを手で書いて同様の実装も可能ですが、かなり複雑になります。
 ジェネレータ関数と<code>yield</code>式を使うことで、イテレータの実装が簡潔に書けるようになるのがジェネレータ関数の大きな利点です。</p>
-<h3 id="iterator-single-consume"><a name="iterator-single-consume" class="plugin-anchor" href="#iterator-single-consume"><i class="fa fa-link" aria-hidden="true"></i></a>イテレータは一度しか列挙できない </h3>
+<h3 id="iterator-single-consume"><a name="iterator-single-consume" class="plugin-anchor" href="#iterator-single-consume"><i class="fa fa-link" aria-hidden="true"></i></a>イテレータは一度しか列挙できない</h3>
 <p>Iteratorは「現在どこまで読んだか」という内部状態を持つため、一度すべてを列挙し終えると同じIteratorをもう一度は列挙できません。
 次のコードでは、<code>iterator</code>変数を<code>for...of</code>ループで2回列挙しようとしていますが、最初のループで<code>iterator</code>はすべての値を列挙してしまい、2回目のループでは何も出力されません。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1978,19 +1970,19 @@ Iteratorの<code>next</code>メソッドを呼び出すことで、<code>start</
 }
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(results); <span class="hljs-comment">// =&gt; [1, 2, 1, 2]</span>
 </code></pre>
-<h2 id="iterator-methods"><a name="iterator-methods" class="plugin-anchor" href="#iterator-methods"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2025] イテレータのメソッド </h2>
+<h2 id="iterator-methods"><a name="iterator-methods" class="plugin-anchor" href="#iterator-methods"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2025] イテレータのメソッド</h2>
 <p>ES2025では、<code>Iterator.prototype</code>に新しいメソッドが追加されました。
 Iterableの<code>[Symbol.iterator]</code>メソッドが返すIteratorは<code>Iterator.prototype</code>を継承しているため、これらのメソッドを利用できます。</p>
 <p>多くのメソッドは<a href="../array/#array-prototype-method">配列のメソッド</a>と同じ名前で、ほぼ同様の動作をします。
 ただし、配列では全要素を一度に処理するのに対し、Iteratorでは必要になったタイミングで各要素を処理します。</p>
-<h3 id="iterator-from"><a name="iterator-from" class="plugin-anchor" href="#iterator-from"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.from</code>静的メソッド </h3>
+<h3 id="iterator-from"><a name="iterator-from" class="plugin-anchor" href="#iterator-from"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.from</code>静的メソッド</h3>
 <p><code>Iterator.from</code>メソッドは、GeneratorオブジェクトやIterableオブジェクトからイテレータを作成します。</p>
 <p>配列などはIterableプロトコルは実装していますが、Iteratorそのものではありません。
 そのため、<code>Iterator.prototype.take</code>や<code>Iterator.prototype.drop</code>などのイテレータメソッドを配列で使うことはできません。
 配列に対して利用したい場合は、まずイテレータへ変換する必要があります。</p>
 <p>次のコードでは、<code>Iterator.from</code>を使って配列からイテレータを作成し、<code>next</code>メソッドでイテレータから要素を取り出しています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2025" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2025" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// 配列からIteratorを作成</span>
 <span class="hljs-keyword">const</span> iterator = <span class="hljs-title class_">Iterator</span>.<span class="hljs-title function_">from</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]);
 
@@ -2004,20 +1996,18 @@ Array/Map/Setでは<code>keys</code>/<code>values</code>/<code>entries</code>メ
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <div class="code-filename-block">
     <p class="code-filename">Map.prototype.entriesで取得したイテレータをfor...ofで反復する</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>([[<span class="hljs-string">"one"</span>, <span class="hljs-number">1</span>], [<span class="hljs-string">"two"</span>, <span class="hljs-number">2</span>], [<span class="hljs-string">"three"</span>, <span class="hljs-number">3</span>]]);
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">const</span> map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>([[<span class="hljs-string">"one"</span>, <span class="hljs-number">1</span>], [<span class="hljs-string">"two"</span>, <span class="hljs-number">2</span>], [<span class="hljs-string">"three"</span>, <span class="hljs-number">3</span>]]);
 <span class="hljs-comment">// Map.prototype.entries はキーと値のペアのイテレータを返す</span>
 <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> [key, value] <span class="hljs-keyword">of</span> map.<span class="hljs-title function_">entries</span>()) {
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`<span class="hljs-subst">${key}</span>: <span class="hljs-subst">${value}</span>`</span>); <span class="hljs-comment">// "one: 1", "two: 2", "three: 3"</span>
 }
 </code></pre>
-<h3 id="iterator-concat"><a name="iterator-concat" class="plugin-anchor" href="#iterator-concat"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2026] <code>Iterator.concat</code>静的メソッド </h3>
+<h3 id="iterator-concat"><a name="iterator-concat" class="plugin-anchor" href="#iterator-concat"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2026] <code>Iterator.concat</code>静的メソッド</h3>
 <p><code>Iterator.concat</code>メソッドは、複数のIterableオブジェクトを順番に連結したイテレータを作成します。
 このメソッドは、<a href="../array/#concat">配列の<code>concat</code>メソッド</a>のイテレータ版といえるメソッドです。</p>
 <p>次のコードでは、<code>Iterator.concat</code>を使って複数の配列からイテレータを作成し、<code>for...of</code>文でイテレータから要素を取り出しています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2026" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2026" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// 複数の配列からIteratorを作成</span>
 <span class="hljs-keyword">const</span> iterator = <span class="hljs-title class_">Iterator</span>.<span class="hljs-title function_">concat</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>], [<span class="hljs-number">3</span>, <span class="hljs-number">4</span>], [<span class="hljs-number">5</span>]);
 
@@ -2030,18 +2020,18 @@ Array/Map/Setでは<code>keys</code>/<code>values</code>/<code>entries</code>メ
 <p><code>Iterator.concat</code>メソッドに渡せるのは、Iterableプロトコルを実装したオブジェクトです。
 Generatorオブジェクトや配列の<code>values</code>メソッドが返すイテレータは、Iterableプロトコルも実装しているため、そのまま<code>Iterator.concat</code>メソッドに渡せます。
 一方で、<code>next</code>メソッドだけを持つIterableではないIteratorは、まず<code>Iterator.from</code>メソッドでイテレータに変換する必要があります。</p>
-<h3 id="iterator-toarray"><a name="iterator-toarray" class="plugin-anchor" href="#iterator-toarray"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.prototype.toArray</code>メソッド </h3>
+<h3 id="iterator-toarray"><a name="iterator-toarray" class="plugin-anchor" href="#iterator-toarray"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.prototype.toArray</code>メソッド</h3>
 <p><code>Iterator.prototype.toArray</code>メソッドは、Iteratorのすべての要素を列挙した配列を返します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2025" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2025" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> iterator = <span class="hljs-title class_">Iterator</span>.<span class="hljs-title function_">from</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>]).<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">x</span>) =&gt;</span> x * <span class="hljs-number">2</span>);
 <span class="hljs-comment">// Iteratorを配列に変換</span>
 <span class="hljs-keyword">const</span> array = iterator.<span class="hljs-title function_">toArray</span>();
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(array); <span class="hljs-comment">// =&gt; [2, 4, 6]</span>
 </code></pre>
 <p><code>Iterator.prototype.toArray</code>メソッド以外にも、スプレッド構文（<code>...</code>）や<code>Array.from</code>静的メソッドでもイテレータを配列に変換できます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2025" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2025" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// スプレッド構文で列挙して配列化</span>
 <span class="hljs-keyword">const</span> a = [...<span class="hljs-title class_">Iterator</span>.<span class="hljs-title function_">from</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>])];
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(a); <span class="hljs-comment">// =&gt; [1, 2, 3]</span>
@@ -2052,13 +2042,13 @@ Generatorオブジェクトや配列の<code>values</code>メソッドが返す�
 </code></pre>
 <p><code>Iterator.prototype.toArray</code>メソッドとスプレッド構文（<code>...</code>）や<code>Array.from</code>静的メソッドによる配列への変換の結果には違いはありません。
 一方で、<code>toArray</code>メソッドはIteratorのメソッドであるため、他のメソッドと組み合わせてメソッドチェーンとして書く場合に便利です。</p>
-<h3 id="iterator-take"><a name="iterator-take" class="plugin-anchor" href="#iterator-take"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.prototype.take</code>メソッド </h3>
+<h3 id="iterator-take"><a name="iterator-take" class="plugin-anchor" href="#iterator-take"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.prototype.take</code>メソッド</h3>
 <p><code>Iterator.prototype.take</code>メソッドは、指定した数の要素のみを取得するIteratorを返します。</p>
 <p>ジェネレータでは、無限シーケンスのイテレータを作成することができます。
 そのような終わりのないイテレータから、必要な分だけ取り出す <code>take</code>メソッドで指定した数の要素を取得できます。</p>
 <p>次のコードでは、無限に数値を生成する<code>infiniteNumbers</code>ジェネレータ関数から、最初の5つの数値を取得しています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2025" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2025" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// 無限に数値を生成するジェネレータ</span>
 <span class="hljs-keyword">function</span>* <span class="hljs-title function_">infiniteNumbers</span>(<span class="hljs-params"></span>) {
     <span class="hljs-keyword">let</span> num = <span class="hljs-number">1</span>;
@@ -2072,50 +2062,50 @@ Generatorオブジェクトや配列の<code>values</code>メソッドが返す�
 </code></pre>
 <p>配列でこのような無限シーケンスを表現すると利用できるメモリなどの色々な制限があるため、かなり扱いにくいです。
 一方で、イテレータとジェネレータを使った場合は無限シーケンスが簡単に作成でき、<code>take</code>メソッドを使うことで最初の5つといったように必要な分だけを取得できます。</p>
-<h3 id="iterator-map"><a name="iterator-map" class="plugin-anchor" href="#iterator-map"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.prototype.map</code>メソッド </h3>
+<h3 id="iterator-map"><a name="iterator-map" class="plugin-anchor" href="#iterator-map"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.prototype.map</code>メソッド</h3>
 <p><code>Iterator.prototype.map</code>メソッドは、各要素を変換した新しいIteratorを返します。
 このメソッドは、<a href="../array/#array-map">配列の<code>map</code>メソッド</a>と同じように動作します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2025" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2025" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> numbers = <span class="hljs-title class_">Iterator</span>.<span class="hljs-title function_">from</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]);
 <span class="hljs-comment">// 各数値を2倍にする</span>
 <span class="hljs-keyword">const</span> doubled = numbers.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">x</span>) =&gt;</span> x * <span class="hljs-number">2</span>);
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(doubled.<span class="hljs-title function_">toArray</span>()); <span class="hljs-comment">// =&gt; [2, 4, 6, 8, 10]</span>
 </code></pre>
-<h3 id="iterator-filter"><a name="iterator-filter" class="plugin-anchor" href="#iterator-filter"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.prototype.filter</code>メソッド </h3>
+<h3 id="iterator-filter"><a name="iterator-filter" class="plugin-anchor" href="#iterator-filter"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.prototype.filter</code>メソッド</h3>
 <p><code>Iterator.prototype.filter</code>メソッドは、条件に一致する要素のみを含む新しいIteratorを返します。
 このメソッドは、<a href="../array/#array-filter">配列の<code>filter</code>メソッド</a>と同じように動作します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2025" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2025" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> numbers = <span class="hljs-title class_">Iterator</span>.<span class="hljs-title function_">from</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>, <span class="hljs-number">7</span>, <span class="hljs-number">8</span>, <span class="hljs-number">9</span>, <span class="hljs-number">10</span>]);
 <span class="hljs-comment">// 偶数のみを抽出</span>
 <span class="hljs-keyword">const</span> evenNumbers = numbers.<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">x</span>) =&gt;</span> x % <span class="hljs-number">2</span> === <span class="hljs-number">0</span>);
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(evenNumbers.<span class="hljs-title function_">toArray</span>()); <span class="hljs-comment">// =&gt; [2, 4, 6, 8, 10]</span>
 </code></pre>
-<h3 id="iterator-drop"><a name="iterator-drop" class="plugin-anchor" href="#iterator-drop"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.prototype.drop</code>メソッド </h3>
+<h3 id="iterator-drop"><a name="iterator-drop" class="plugin-anchor" href="#iterator-drop"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.prototype.drop</code>メソッド</h3>
 <p><code>Iterator.prototype.drop</code>メソッドは、指定した数の要素をスキップした新しいIteratorを返します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2025" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2025" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> numbers = <span class="hljs-title class_">Iterator</span>.<span class="hljs-title function_">from</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]);
 <span class="hljs-comment">// 最初の2つの要素をスキップ</span>
 <span class="hljs-keyword">const</span> skipped = numbers.<span class="hljs-title function_">drop</span>(<span class="hljs-number">2</span>);
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(skipped.<span class="hljs-title function_">toArray</span>()); <span class="hljs-comment">// =&gt; [3, 4, 5]</span>
 </code></pre>
-<h3 id="iterator-flatmap"><a name="iterator-flatmap" class="plugin-anchor" href="#iterator-flatmap"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.prototype.flatMap</code>メソッド </h3>
+<h3 id="iterator-flatmap"><a name="iterator-flatmap" class="plugin-anchor" href="#iterator-flatmap"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.prototype.flatMap</code>メソッド</h3>
 <p><code>Iterator.prototype.flatMap</code>メソッドは、各要素をマップしてから結果をフラット化します。
 このメソッドは、<a href="../array/#array-flatmap">配列の<code>flatMap</code>メソッド</a>と同じように動作します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2025" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2025" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> words = <span class="hljs-title class_">Iterator</span>.<span class="hljs-title function_">from</span>([<span class="hljs-string">"hi"</span>, <span class="hljs-string">"fi"</span>]);
 <span class="hljs-comment">// 各文字列を文字の配列に分割してフラット化</span>
 <span class="hljs-keyword">const</span> chars = words.<span class="hljs-title function_">flatMap</span>(<span class="hljs-function">(<span class="hljs-params">word</span>) =&gt;</span> word.<span class="hljs-title function_">split</span>(<span class="hljs-string">""</span>));
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(chars.<span class="hljs-title function_">toArray</span>()); <span class="hljs-comment">// =&gt; ["h", "i", "f", "i"]</span>
 </code></pre>
-<h3 id="iterator-reduce"><a name="iterator-reduce" class="plugin-anchor" href="#iterator-reduce"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.prototype.reduce</code>メソッド </h3>
+<h3 id="iterator-reduce"><a name="iterator-reduce" class="plugin-anchor" href="#iterator-reduce"><i class="fa fa-link" aria-hidden="true"></i></a><code>Iterator.prototype.reduce</code>メソッド</h3>
 <p><code>Iterator.prototype.reduce</code>メソッドは、すべての要素を単一の値に集約します。
 このメソッドは、<a href="../array/#array-reduce">配列の<code>reduce</code>メソッド</a>と同じように動作します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2025" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2025" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> numbers = <span class="hljs-title class_">Iterator</span>.<span class="hljs-title function_">from</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]);
 <span class="hljs-comment">// 合計を計算</span>
 <span class="hljs-keyword">const</span> sum = numbers.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">acc, num</span>) =&gt;</span> acc + num, <span class="hljs-number">0</span>);
@@ -2125,11 +2115,11 @@ Generatorオブジェクトや配列の<code>values</code>メソッドが返す�
 <span class="hljs-keyword">const</span> sentence = words.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">acc, word</span>) =&gt;</span> acc + <span class="hljs-string">" "</span> + word);
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(sentence); <span class="hljs-comment">// =&gt; "Hello Iterator Methods"</span>
 </code></pre>
-<h3 id="method-chaining"><a name="method-chaining" class="plugin-anchor" href="#method-chaining"><i class="fa fa-link" aria-hidden="true"></i></a>メソッドチェーンによる宣言的な処理 </h3>
+<h3 id="method-chaining"><a name="method-chaining" class="plugin-anchor" href="#method-chaining"><i class="fa fa-link" aria-hidden="true"></i></a>メソッドチェーンによる宣言的な処理</h3>
 <p>Iteratorメソッドをチェーンすることで、複雑なデータ処理を宣言的に記述できます。</p>
 <p>次のコードでは、10個の数値から偶数をフィルタリングし、最初の3つを取得して2乗して配列に変換しています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2025" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2025" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// 複数のメソッドを組み合わせた例</span>
 <span class="hljs-keyword">const</span> result = <span class="hljs-title class_">Iterator</span>.<span class="hljs-title function_">from</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>, <span class="hljs-number">7</span>, <span class="hljs-number">8</span>, <span class="hljs-number">9</span>, <span class="hljs-number">10</span>])
     .<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">x</span>) =&gt;</span> x % <span class="hljs-number">2</span> === <span class="hljs-number">0</span>) <span class="hljs-comment">// 偶数をフィルタリング</span>
@@ -2144,8 +2134,7 @@ Generatorオブジェクトや配列の<code>values</code>メソッドが返す�
 <p>一方で、Iteratorでは必要な分だけを処理します。
 そのため、<code>filter</code>メソッドは、最初の3つの偶数(<code>2,4,6</code>)を見つけた時点で処理を終了します。</p>
 <p>要素数が少ない場合は、配列とIteratorの違いはあまり感じられませんが、要素数が多い場合や無限シーケンスを扱う場合は、Iteratorの方が効率的に処理できます。</p>
-<!-- doctest:enable -->
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<!-- doctest:enable --><h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では、JavaScriptにおけるイテレータとジェネレータについて紹介しました。</p>
 <ul>
 <li><strong>Iterableプロトコル</strong>と<strong>Iteratorプロトコル</strong>は、JavaScriptのイテレーション（反復処理）の基盤となる仕組み</li>
@@ -2186,7 +2175,7 @@ Generatorオブジェクトや配列の<code>values</code>メソッドが返す�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptにおけるイテレータとジェネレータの基本概念と使い方について紹介します。ES2025で導入される新しいイテレータメソッドについても解説します。","sponsors":[],"title":"イテレータとジェネレータ","level":"1.3.24","depth":2,"next":{"title":"JSON","level":"1.3.25","depth":2,"path":"basic/json/README.md","ref":"./basic/json/README.md","articles":[]},"previous":{"title":"Map/Set","level":"1.3.23","depth":2,"path":"basic/map-and-set/README.md","ref":"./basic/map-and-set/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/iterator-generator/README.md","mtime":"2026-11-22T12:00:03.738Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptにおけるイテレータとジェネレータの基本概念と使い方について紹介します。ES2025で導入される新しいイテレータメソッドについても解説します。","sponsors":[],"title":"イテレータとジェネレータ","level":"1.3.24","depth":2,"next":{"title":"JSON","level":"1.3.25","depth":2,"path":"basic/json/README.md","ref":"./basic/json/README.md","articles":[]},"previous":{"title":"Map/Set","level":"1.3.23","depth":2,"path":"basic/map-and-set/README.md","ref":"./basic/map-and-set/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/iterator-generator/README.md","mtime":"2026-11-29T12:23:09.350Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

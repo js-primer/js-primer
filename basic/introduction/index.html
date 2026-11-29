@@ -6,7 +6,7 @@
         <title>JavaScriptとは · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptとはどのような用途に使われているプログラミング言語なのか、どのような言語的な特性をもっているのかについてを簡単に紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="what-is-javascript"><a name="what-is-javascript" class="plugin-anchor" href="#what-is-javascript"><i class="fa fa-link" aria-hidden="true"></i></a>JavaScriptとは </h1>
+                                <html><head></head><body><h1 id="what-is-javascript"><a name="what-is-javascript" class="plugin-anchor" href="#what-is-javascript"><i class="fa fa-link" aria-hidden="true"></i></a>JavaScriptとは</h1>
 <p>JavaScriptを学びはじめる前に、まずJavaScriptとはどのようなプログラミング言語なのかを紹介します。</p>
 <p>JavaScriptは主にウェブブラウザの中で動くプログラミング言語です。
 ウェブサイトで操作をしたら表示が書き換わったり、ウェブサイトのサーバーと通信してデータを取得したりと現在のウェブサイトには欠かせないプログラミング言語です。
@@ -1604,9 +1604,9 @@
 <p>JavaScriptはウェブブラウザだけではなく、Node.jsというサーバー側のアプリケーションを作る仕組みでも利用されています。
 また、デスクトップアプリやスマートフォンアプリ、IoT（Internet of Things）デバイスでもJavaScriptを使って動かせるものがあります。
 このように、JavaScriptはかなり幅広い環境で動いているプログラミング言語で、さまざまな種類のアプリケーションを作成できます。</p>
-<h2 id="javascript-ecmascript"><a name="javascript-ecmascript" class="plugin-anchor" href="#javascript-ecmascript"><i class="fa fa-link" aria-hidden="true"></i></a>JavaScriptとECMAScript </h2>
-<p>JavaScriptという言語は<a href="../ecmascript/">ECMAScript</a>という仕様によって動作が決められています。
-<a href="../ecmascript/">ECMAScript</a>という仕様では、どの実行環境でも共通な動作のみが定義されているため、基本的にどの実行環境でも同じ動作をします。</p>
+<h2 id="javascript-ecmascript"><a name="javascript-ecmascript" class="plugin-anchor" href="#javascript-ecmascript"><i class="fa fa-link" aria-hidden="true"></i></a>JavaScriptとECMAScript</h2>
+<p>JavaScriptという言語は<a href="https://www.ecma-international.org/publications-and-standards/standards/ecma-262/" title="Standard ECMA-262" target="_blank">ECMAScript</a>という仕様によって動作が決められています。
+<a href="https://www.ecma-international.org/publications-and-standards/standards/ecma-262/" title="Standard ECMA-262" target="_blank">ECMAScript</a>という仕様では、どの実行環境でも共通な動作のみが定義されているため、基本的にどの実行環境でも同じ動作をします。</p>
 <p>一方で、実行環境によって異なる部分もあります。
 たとえば、ブラウザではUI（ユーザーインターフェース）を操作するためのJavaScriptの機能が定義されていますが、サーバー側の処理を書くNode.jsではそれらの機能は不要です。
 このように、実行環境によって必要な機能は異なるため、それらの機能は実行環境ごとに定義（実装）されています。</p>
@@ -1621,7 +1621,7 @@ ECMAScriptは2015年にECMAScript 2015（ES2015）として大きくアップデ
 <p>今からJavaScriptを学ぶなら、ES2015以降を基本にしたほうがわかりやすいため、この書籍はES2015に基づいた内容となっています。
 また、既存のコードはES2015より前のバージョンを元にしたものも多いため、それらのコードに関しても解説しています。</p>
 <p>まずは、JavaScript（ECMAScript）とはどのような言語なのかを大まかに見ていきます。</p>
-<h2 id="about-javascript"><a name="about-javascript" class="plugin-anchor" href="#about-javascript"><i class="fa fa-link" aria-hidden="true"></i></a>JavaScriptってどのような言語？ </h2>
+<h2 id="about-javascript"><a name="about-javascript" class="plugin-anchor" href="#about-javascript"><i class="fa fa-link" aria-hidden="true"></i></a>JavaScriptってどのような言語？</h2>
 <p>JavaScriptは、元々Netscape Navigatorというブラウザのために開発されたプログラミング言語です。
 C、Java、Self、Schemeなどのプログラミング言語の影響を受けて作られました。</p>
 <p>JavaScriptは、大部分がオブジェクト（値や処理を1つにまとめたものと考えてください）であり、そのオブジェクト同士のコミュニケーションによって成り立っています。
@@ -1631,7 +1631,7 @@ C、Java、Self、Schemeなどのプログラミング言語の影響を受け�
 「<a href="../../use-case/">第二部: 応用編（ユースケース）</a>」ではブラウザやNode.jsといった実行環境が定義するオブジェクトを学びながら、小さなアプリケーションを作成していきます。
 ユーザーの定義したオブジェクトは、コードを書いていくと自然と登場するため、適宜見ていきます。</p>
 <p>次に、JavaScriptの言語的な特徴を簡単に紹介していきます。</p>
-<h3 id="case-sensitive"><a name="case-sensitive" class="plugin-anchor" href="#case-sensitive"><i class="fa fa-link" aria-hidden="true"></i></a>大文字と小文字を区別する </h3>
+<h3 id="case-sensitive"><a name="case-sensitive" class="plugin-anchor" href="#case-sensitive"><i class="fa fa-link" aria-hidden="true"></i></a>大文字と小文字を区別する</h3>
 <p>まず、JavaScriptは大文字小文字を区別します。
 たとえば、次のように<code>name</code>という変数を大文字と小文字で書いた場合に、
 それぞれは別々の<code>name</code>と<code>NAME</code>という名前の変数として認識されます。</p>
@@ -1643,12 +1643,12 @@ C、Java、Self、Schemeなどのプログラミング言語の影響を受け�
 <p>また、大文字で開始しなければならないといった命名規則が意味を持つケースはありません。
 そのため、あくまで別々の名前として認識されるというだけになっています
 （変数についての詳細は「<a href="../variables/">変数と宣言</a>」の章で解説します）。</p>
-<h3 id="reserved-keyword"><a name="reserved-keyword" class="plugin-anchor" href="#reserved-keyword"><i class="fa fa-link" aria-hidden="true"></i></a>予約語を持つ </h3>
+<h3 id="reserved-keyword"><a name="reserved-keyword" class="plugin-anchor" href="#reserved-keyword"><i class="fa fa-link" aria-hidden="true"></i></a>予約語を持つ</h3>
 <p>JavaScriptには特別な意味を持つキーワードがあり、これらは予約語とも呼ばれます。
 このキーワードと同じ名前の変数や関数は宣言できません。
 先ほどの、変数を宣言する<code>const</code>も予約語のひとつとなっています。
 そのため、<code>const</code>という名前の変数名は宣言できません。</p>
-<h3 id="statement-semicolon"><a name="statement-semicolon" class="plugin-anchor" href="#statement-semicolon"><i class="fa fa-link" aria-hidden="true"></i></a>文はセミコロンで区切られる </h3>
+<h3 id="statement-semicolon"><a name="statement-semicolon" class="plugin-anchor" href="#statement-semicolon"><i class="fa fa-link" aria-hidden="true"></i></a>文はセミコロンで区切られる</h3>
 <p>JavaScriptは、文（Statement）ごとに処理していき、文はセミコロン（<code>;</code>）によって区切られます。
 特殊なルールに基づき、セミコロンがない文も、行末に自動でセミコロンが挿入されるという仕組みも持っています。<sup><a href="#fn_1" id="reffn_1">1</a></sup>
 しかし、暗黙的なものへ頼ると意図しない挙動が発生するため、セミコロンは常に書くようにします
@@ -1656,16 +1656,14 @@ C、Java、Self、Schemeなどのプログラミング言語の影響を受け�
 <p>また、スペース、タブ文字などは空白文字（ホワイトスペース）と呼ばれます。
 これらの空白文字を文にいくつ置いても挙動に違いはありません。</p>
 <p>たとえば、次の<code>1</code>足す<code>1</code>を行う2つの文は、<code>+</code>の前後の空白文字の個数に違いはありますが、動作としてはまったく同じ意味となります。</p>
-<!-- textlint-disable eslint -->
-<pre><code class="lang-js"><span class="hljs-comment">// 式や文の間にスペースがいくつあっても同じ意味となる</span>
+<!-- textlint-disable eslint --><pre><code class="lang-js"><span class="hljs-comment">// 式や文の間にスペースがいくつあっても同じ意味となる</span>
 <span class="hljs-number">1</span> + <span class="hljs-number">1</span>;
 <span class="hljs-number">1</span>   +   <span class="hljs-number">1</span>;
 </code></pre>
-<!-- textlint-enable eslint -->
-<p>空白文字の置き方は人によって好みが異なるため、書き方も異なる場合があります。
+<!-- textlint-enable eslint --><p>空白文字の置き方は人によって好みが異なるため、書き方も異なる場合があります。
 複数人で開発する場合は、これらの空白文字の置き方を決めたコーディングスタイルを決めるとよいでしょう。
 コーディングスタイルの統一については「<a href="../../appendix/links/">付録: 参考リンク集</a>」を参照してください。</p>
-<h3 id="strict-mode"><a name="strict-mode" class="plugin-anchor" href="#strict-mode"><i class="fa fa-link" aria-hidden="true"></i></a>strict mode </h3>
+<h3 id="strict-mode"><a name="strict-mode" class="plugin-anchor" href="#strict-mode"><i class="fa fa-link" aria-hidden="true"></i></a>strict mode</h3>
 <p>JavaScriptには<strong>strict mode</strong>という実行モードが存在しています。
 名前のとおり厳格な実行モードで、古く安全でない構文や機能が一部禁止されています。</p>
 <p><code>"use strict"</code>という文字列をファイルまたは関数の先頭に書くことで、そのスコープにあるコードはstrict modeで実行されます。
@@ -1684,7 +1682,7 @@ mistypedVariable = <span class="hljs-number">42</span>; <span class="hljs-commen
 そのため、常にstrict modeで実行できるコードを書くことが、より安全なコードにつながります。</p>
 <p>本書では、明示的に「strict modeではない」ことを宣言した場合を除き、
 すべてstrict modeとして実行できるコードを扱います。</p>
-<h3 id="script-module"><a name="script-module" class="plugin-anchor" href="#script-module"><i class="fa fa-link" aria-hidden="true"></i></a>実行コンテキスト: ScriptとModule  </h3>
+<h3 id="script-module"><a name="script-module" class="plugin-anchor" href="#script-module"><i class="fa fa-link" aria-hidden="true"></i></a>実行コンテキスト: ScriptとModule</h3>
 <p>JavaScriptの実行コンテキストとして"Script"と"Module"があります。
 コードを書く場合には、この2つの実行コンテキストの違いを意識することは多くありません。</p>
 <p>"Script"の実行コンテキストは、多くの実行環境ではデフォルトの実行コンテキストです。
@@ -1692,7 +1690,7 @@ mistypedVariable = <span class="hljs-number">42</span>; <span class="hljs-commen
 <p>"Module"の実行コンテキストは、JavaScriptをモジュールとして実行するために、ECMAScript 2015で導入されたものです。
 "Module"の実行コンテキストでは、デフォルトがstrict modeとなり、古く安全でない構文や機能は一部禁止されています。
 また、モジュールの機能は"Module"の実行コンテキストでしか利用できません。モジュールについての詳細は「<a href="../module/">ECMAScriptモジュール</a>」の章で解説します。</p>
-<h3 id="ecmascript-updates"><a name="ecmascript-updates" class="plugin-anchor" href="#ecmascript-updates"><i class="fa fa-link" aria-hidden="true"></i></a>JavaScriptの仕様は毎年更新される </h3>
+<h3 id="ecmascript-updates"><a name="ecmascript-updates" class="plugin-anchor" href="#ecmascript-updates"><i class="fa fa-link" aria-hidden="true"></i></a>JavaScriptの仕様は毎年更新される</h3>
 <p>最後に、JavaScriptの仕様であるECMAScriptは毎年更新され、JavaScriptには新しい構文や機能が増え続けています。
 そのため、この書籍で学んだ後もまだまだ知らなかったことが出てくるはずです。</p>
 <p>一方で、ECMAScriptは後方互換性が慎重に考慮されているため、過去に書いたJavaScriptのコードが動かなくなる変更はほとんど入りません。
@@ -1731,7 +1729,7 @@ mistypedVariable = <span class="hljs-number">42</span>; <span class="hljs-commen
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptとはどのような用途に使われているプログラミング言語なのか、どのような言語的な特性をもっているのかについてを簡単に紹介します。","sponsors":[],"title":"JavaScriptとは","level":"1.3.1","depth":2,"next":{"title":"コメント","level":"1.3.2","depth":2,"path":"basic/comments/README.md","ref":"./basic/comments/README.md","articles":[]},"previous":{"title":"第一部: 基本文法","level":"1.3","depth":1,"path":"basic/README.md","ref":"./basic/README.md","articles":[{"title":"JavaScriptとは","level":"1.3.1","depth":2,"path":"basic/introduction/README.md","ref":"./basic/introduction/README.md","articles":[]},{"title":"コメント","level":"1.3.2","depth":2,"path":"basic/comments/README.md","ref":"./basic/comments/README.md","articles":[]},{"title":"変数と宣言","level":"1.3.3","depth":2,"path":"basic/variables/README.md","ref":"./basic/variables/README.md","articles":[]},{"title":"値の評価と表示","level":"1.3.4","depth":2,"path":"basic/read-eval-print/README.md","ref":"./basic/read-eval-print/README.md","articles":[]},{"title":"データ型とリテラル","level":"1.3.5","depth":2,"path":"basic/data-type/README.md","ref":"./basic/data-type/README.md","articles":[]},{"title":"演算子","level":"1.3.6","depth":2,"path":"basic/operator/README.md","ref":"./basic/operator/README.md","articles":[]},{"title":"暗黙的な型変換","level":"1.3.7","depth":2,"path":"basic/implicit-coercion/README.md","ref":"./basic/implicit-coercion/README.md","articles":[]},{"title":"関数と宣言","level":"1.3.8","depth":2,"path":"basic/function-declaration/README.md","ref":"./basic/function-declaration/README.md","articles":[]},{"title":"文と式","level":"1.3.9","depth":2,"path":"basic/statement-expression/README.md","ref":"./basic/statement-expression/README.md","articles":[]},{"title":"条件分岐","level":"1.3.10","depth":2,"path":"basic/condition/README.md","ref":"./basic/condition/README.md","articles":[]},{"title":"ループと反復処理","level":"1.3.11","depth":2,"path":"basic/loop/README.md","ref":"./basic/loop/README.md","articles":[]},{"title":"オブジェクト","level":"1.3.12","depth":2,"path":"basic/object/README.md","ref":"./basic/object/README.md","articles":[]},{"title":"プロトタイプオブジェクト","level":"1.3.13","depth":2,"path":"basic/prototype-object/README.md","ref":"./basic/prototype-object/README.md","articles":[]},{"title":"配列","level":"1.3.14","depth":2,"path":"basic/array/README.md","ref":"./basic/array/README.md","articles":[]},{"title":"文字列","level":"1.3.15","depth":2,"path":"basic/string/README.md","ref":"./basic/string/README.md","articles":[]},{"title":"文字列とUnicode","level":"1.3.16","depth":2,"path":"basic/string-unicode/README.md","ref":"./basic/string-unicode/README.md","articles":[]},{"title":"ラッパーオブジェクト","level":"1.3.17","depth":2,"path":"basic/wrapper-object/README.md","ref":"./basic/wrapper-object/README.md","articles":[]},{"title":"関数とスコープ","level":"1.3.18","depth":2,"path":"basic/function-scope/README.md","ref":"./basic/function-scope/README.md","articles":[]},{"title":"関数とthis","level":"1.3.19","depth":2,"path":"basic/function-this/README.md","ref":"./basic/function-this/README.md","articles":[]},{"title":"クラス","level":"1.3.20","depth":2,"path":"basic/class/README.md","ref":"./basic/class/README.md","articles":[]},{"title":"例外処理","level":"1.3.21","depth":2,"path":"basic/error-try-catch/README.md","ref":"./basic/error-try-catch/README.md","articles":[]},{"title":"非同期処理:Promise/Async Function","level":"1.3.22","depth":2,"path":"basic/async/README.md","ref":"./basic/async/README.md","articles":[]},{"title":"Map/Set","level":"1.3.23","depth":2,"path":"basic/map-and-set/README.md","ref":"./basic/map-and-set/README.md","articles":[]},{"title":"イテレータとジェネレータ","level":"1.3.24","depth":2,"path":"basic/iterator-generator/README.md","ref":"./basic/iterator-generator/README.md","articles":[]},{"title":"JSON","level":"1.3.25","depth":2,"path":"basic/json/README.md","ref":"./basic/json/README.md","articles":[]},{"title":"Date","level":"1.3.26","depth":2,"path":"basic/date/README.md","ref":"./basic/date/README.md","articles":[]},{"title":"Math","level":"1.3.27","depth":2,"path":"basic/math/README.md","ref":"./basic/math/README.md","articles":[]},{"title":"ECMAScriptモジュール","level":"1.3.28","depth":2,"path":"basic/module/README.md","ref":"./basic/module/README.md","articles":[]},{"title":"ECMAScript","level":"1.3.29","depth":2,"path":"basic/ecmascript/README.md","ref":"./basic/ecmascript/README.md","articles":[]},{"title":"第一部: おわりに","level":"1.3.30","depth":2,"path":"basic/other-parts/README.md","ref":"./basic/other-parts/README.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/introduction/README.md","mtime":"2026-11-22T12:00:03.738Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptとはどのような用途に使われているプログラミング言語なのか、どのような言語的な特性をもっているのかについてを簡単に紹介します。","sponsors":[],"title":"JavaScriptとは","level":"1.3.1","depth":2,"next":{"title":"コメント","level":"1.3.2","depth":2,"path":"basic/comments/README.md","ref":"./basic/comments/README.md","articles":[]},"previous":{"title":"第一部: 基本文法","level":"1.3","depth":1,"path":"basic/README.md","ref":"./basic/README.md","articles":[{"title":"JavaScriptとは","level":"1.3.1","depth":2,"path":"basic/introduction/README.md","ref":"./basic/introduction/README.md","articles":[]},{"title":"コメント","level":"1.3.2","depth":2,"path":"basic/comments/README.md","ref":"./basic/comments/README.md","articles":[]},{"title":"変数と宣言","level":"1.3.3","depth":2,"path":"basic/variables/README.md","ref":"./basic/variables/README.md","articles":[]},{"title":"値の評価と表示","level":"1.3.4","depth":2,"path":"basic/read-eval-print/README.md","ref":"./basic/read-eval-print/README.md","articles":[]},{"title":"データ型とリテラル","level":"1.3.5","depth":2,"path":"basic/data-type/README.md","ref":"./basic/data-type/README.md","articles":[]},{"title":"演算子","level":"1.3.6","depth":2,"path":"basic/operator/README.md","ref":"./basic/operator/README.md","articles":[]},{"title":"暗黙的な型変換","level":"1.3.7","depth":2,"path":"basic/implicit-coercion/README.md","ref":"./basic/implicit-coercion/README.md","articles":[]},{"title":"関数と宣言","level":"1.3.8","depth":2,"path":"basic/function-declaration/README.md","ref":"./basic/function-declaration/README.md","articles":[]},{"title":"文と式","level":"1.3.9","depth":2,"path":"basic/statement-expression/README.md","ref":"./basic/statement-expression/README.md","articles":[]},{"title":"条件分岐","level":"1.3.10","depth":2,"path":"basic/condition/README.md","ref":"./basic/condition/README.md","articles":[]},{"title":"ループと反復処理","level":"1.3.11","depth":2,"path":"basic/loop/README.md","ref":"./basic/loop/README.md","articles":[]},{"title":"オブジェクト","level":"1.3.12","depth":2,"path":"basic/object/README.md","ref":"./basic/object/README.md","articles":[]},{"title":"プロトタイプオブジェクト","level":"1.3.13","depth":2,"path":"basic/prototype-object/README.md","ref":"./basic/prototype-object/README.md","articles":[]},{"title":"配列","level":"1.3.14","depth":2,"path":"basic/array/README.md","ref":"./basic/array/README.md","articles":[]},{"title":"文字列","level":"1.3.15","depth":2,"path":"basic/string/README.md","ref":"./basic/string/README.md","articles":[]},{"title":"文字列とUnicode","level":"1.3.16","depth":2,"path":"basic/string-unicode/README.md","ref":"./basic/string-unicode/README.md","articles":[]},{"title":"ラッパーオブジェクト","level":"1.3.17","depth":2,"path":"basic/wrapper-object/README.md","ref":"./basic/wrapper-object/README.md","articles":[]},{"title":"関数とスコープ","level":"1.3.18","depth":2,"path":"basic/function-scope/README.md","ref":"./basic/function-scope/README.md","articles":[]},{"title":"関数とthis","level":"1.3.19","depth":2,"path":"basic/function-this/README.md","ref":"./basic/function-this/README.md","articles":[]},{"title":"クラス","level":"1.3.20","depth":2,"path":"basic/class/README.md","ref":"./basic/class/README.md","articles":[]},{"title":"例外処理","level":"1.3.21","depth":2,"path":"basic/error-try-catch/README.md","ref":"./basic/error-try-catch/README.md","articles":[]},{"title":"非同期処理:Promise/Async Function","level":"1.3.22","depth":2,"path":"basic/async/README.md","ref":"./basic/async/README.md","articles":[]},{"title":"Map/Set","level":"1.3.23","depth":2,"path":"basic/map-and-set/README.md","ref":"./basic/map-and-set/README.md","articles":[]},{"title":"イテレータとジェネレータ","level":"1.3.24","depth":2,"path":"basic/iterator-generator/README.md","ref":"./basic/iterator-generator/README.md","articles":[]},{"title":"JSON","level":"1.3.25","depth":2,"path":"basic/json/README.md","ref":"./basic/json/README.md","articles":[]},{"title":"Date","level":"1.3.26","depth":2,"path":"basic/date/README.md","ref":"./basic/date/README.md","articles":[]},{"title":"Math","level":"1.3.27","depth":2,"path":"basic/math/README.md","ref":"./basic/math/README.md","articles":[]},{"title":"ECMAScriptモジュール","level":"1.3.28","depth":2,"path":"basic/module/README.md","ref":"./basic/module/README.md","articles":[]},{"title":"ECMAScript","level":"1.3.29","depth":2,"path":"basic/ecmascript/README.md","ref":"./basic/ecmascript/README.md","articles":[]},{"title":"第一部: おわりに","level":"1.3.30","depth":2,"path":"basic/other-parts/README.md","ref":"./basic/other-parts/README.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/introduction/README.md","mtime":"2026-11-29T12:23:09.350Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

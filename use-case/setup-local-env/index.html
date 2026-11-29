@@ -6,7 +6,7 @@
         <title>アプリケーション開発の準備 · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="アプリケーション開発のためにNode.jsとnpmのインストールなどの準備方法を紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,12 +1596,12 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="setup-local-env"><a name="setup-local-env" class="plugin-anchor" href="#setup-local-env"><i class="fa fa-link" aria-hidden="true"></i></a>アプリケーション開発の準備 </h1>
+                                <html><head></head><body><h1 id="setup-local-env"><a name="setup-local-env" class="plugin-anchor" href="#setup-local-env"><i class="fa fa-link" aria-hidden="true"></i></a>アプリケーション開発の準備</h1>
 <p>これまでに学んだJavaScriptの基本構文は、実行環境を問わずに使えるものです。
 しかしこの後に続くユースケースの章では、具体的な実行環境としてウェブブラウザと<a href="https://nodejs.org/" target="_blank">Node.js</a>の2つを扱います。
 また、ブラウザで実行するアプリケーションであっても、その開発にはツールとしてのNode.jsが欠かせません。
 このセクションではユースケースの学習へ進むために必要なアプリケーション開発環境の準備をします。</p>
-<h2 id="install-nodejs"><a name="install-nodejs" class="plugin-anchor" href="#install-nodejs"><i class="fa fa-link" aria-hidden="true"></i></a>Node.jsのインストール </h2>
+<h2 id="install-nodejs"><a name="install-nodejs" class="plugin-anchor" href="#install-nodejs"><i class="fa fa-link" aria-hidden="true"></i></a>Node.jsのインストール</h2>
 <p><a href="https://nodejs.org/" target="_blank">Node.js</a>はサーバーサイドJavaScript実行環境のひとつで、次のような特徴があります。</p>
 <ul>
 <li>ウェブブラウザのChromeと同じ<a href="https://v8.dev/" target="_blank">V8</a> JavaScriptエンジンで動作する</li>
@@ -1627,16 +1627,18 @@
 （<code>$</code>はコマンドラインの入力欄を表す記号であるため、実際に入力する必要はありません）。</p>
 <pre><code>$ node -v
 v22.18.0
-</code></pre><p>また、Node.jsには<a href="https://www.npmjs.com/" target="_blank">npm</a>というパッケージマネージャーが同梱されています。
+</code></pre>
+<p>また、Node.jsには<a href="https://www.npmjs.com/" target="_blank">npm</a>というパッケージマネージャーが同梱されています。
 Node.jsをインストールすると、<code>node</code>コマンドだけでなくnpmを扱うための<code>npm</code>コマンドも使えるようになっています。
 次のコマンドを実行して、インストールされたnpmのバージョンを確認しましょう。</p>
 <pre><code>$ npm -v
 10.8.2
-</code></pre><p>Node.jsとnpmのバージョン番号は<code>{major}.{minor}.{patch}</code>という構成になっていて、先頭のメジャーバージョンが同じなら互換性は保証されています。</p>
+</code></pre>
+<p>Node.jsとnpmのバージョン番号は<code>{major}.{minor}.{patch}</code>という構成になっていて、先頭のメジャーバージョンが同じなら互換性は保証されています。</p>
 <p>Node.jsのライブラリのほとんどはnpmを使ってインストールできます。
 npmや<code>npm</code>コマンドについての詳細は<a href="https://docs.npmjs.com/" target="_blank">npmの公式ドキュメント</a>や<a href="https://github.com/npm/cli" target="_blank">npmのGitHubリポジトリ</a>を参照してください。
 実際に、ユースケースの章ではnpmを使ってライブラリをインストールして利用します。</p>
-<h2 id="npx-execution"><a name="npx-execution" class="plugin-anchor" href="#npx-execution"><i class="fa fa-link" aria-hidden="true"></i></a>npxコマンドによるnpmパッケージの実行 </h2>
+<h2 id="npx-execution"><a name="npx-execution" class="plugin-anchor" href="#npx-execution"><i class="fa fa-link" aria-hidden="true"></i></a>npxコマンドによるnpmパッケージの実行</h2>
 <p>Node.jsを使ったコマンドラインツールは数多く公開されており、npmでインストールすることによりコマンドとして実行できるようになります。
 ところで、Node.jsのインストールにより、<a href="https://docs.npmjs.com/cli/v8/commands/npx/" target="_blank">npx</a>というコマンドも使えるようになっています。
 <code>npx</code>コマンドを使うと、npmで公開されている実行可能なパッケージのインストールと実行をまとめてできます。
@@ -1660,7 +1662,7 @@ $ npx --<span class="hljs-built_in">yes</span> @js-primer/hello-world
 Hello World!
 </code></pre>
 <p>このように、<code>npx</code>コマンドを使うことによりnpmで公開されているコマンドラインツールを簡単に実行できます。</p>
-<h3 id="command-line-tools-installation"><a name="command-line-tools-installation" class="plugin-anchor" href="#command-line-tools-installation"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] コマンドラインツールのインストールと実行 </h3>
+<h3 id="command-line-tools-installation"><a name="command-line-tools-installation" class="plugin-anchor" href="#command-line-tools-installation"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] コマンドラインツールのインストールと実行</h3>
 <p>npmで公開されているコマンドラインツールを実行する方法は<code>npx</code>コマンドだけではありません。
 <code>npm install</code>コマンドを使ってパッケージをインストールし、インストールされたパッケージのコマンドを実行する方法があります。
 通常の<code>npm install</code>コマンドは実行したカレントディレクトリにパッケージをインストールしますが、<code>--global</code>フラグを加えるとパッケージをグローバルインストールします。
@@ -1671,22 +1673,20 @@ Hello World!
 $ js-primer-hello-world
 Hello World!
 </code></pre>
-<h2 id="local-server"><a name="local-server" class="plugin-anchor" href="#local-server"><i class="fa fa-link" aria-hidden="true"></i></a>ローカルサーバーのセットアップ </h2>
+<h2 id="local-server"><a name="local-server" class="plugin-anchor" href="#local-server"><i class="fa fa-link" aria-hidden="true"></i></a>ローカルサーバーのセットアップ</h2>
 <p>「<a href="../../basic/read-eval-print/">値の評価と表示</a>」の章では、<code>index.html</code>と<code>index.js</code>というファイルを作成してブラウザで表示していました。
 このときローカルに作成したHTMLファイルをそのままブラウザで読み込むと、ブラウザのアドレスバーは<code>file:///</code>からはじまるURLになります。
 <code>file</code>スキーマでは<a href="https://developer.mozilla.org/ja/docs/Web/Security/Same-origin_policy" target="_blank">Same Origin Policy</a>というセキュリティ的な制限により、多くの場面でアプリケーションは正しく動作しません。</p>
 <p>これからユースケースの章で書いていくアプリケーションは、<a href="https://developer.mozilla.org/ja/docs/Web/Security/Same-origin_policy" target="_blank">Same Origin Policy</a>の制限を避けるために、<code>http</code>スキーマのURLでアクセスすることを前提としています。
 開発用のローカルサーバーを使うことで、ローカルに作成したHTMLファイルも<code>http</code>スキーマのURLで表示できます。</p>
 <p>ここでは、これからのユースケースで利用する開発用のローカルサーバーをセットアップする方法を見ていきます。</p>
-<h3 id="preparing-html"><a name="preparing-html" class="plugin-anchor" href="#preparing-html"><i class="fa fa-link" aria-hidden="true"></i></a>HTMLファイルの用意 </h3>
+<h3 id="preparing-html"><a name="preparing-html" class="plugin-anchor" href="#preparing-html"><i class="fa fa-link" aria-hidden="true"></i></a>HTMLファイルの用意</h3>
 <p>まずは最低限の要素だけを配置したHTMLファイルを作成しましょう。
 ここでは<code>index.html</code>というファイル名で作成し、HTMLファイル内には次のように記述しています。
 このHTMLファイルでは<code>script</code>要素を使って<code>index.js</code>というファイル名のJavaScriptファイルを読み込んでいます。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.html</p>
-</div>
-
-<pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+</div><pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"ja"</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"utf-8"</span> /&gt;</span>
@@ -1702,11 +1702,9 @@ Hello World!
 この<code>index.js</code>には、スクリプトが正しく読み込まれたことを確認できるよう、コンソールにログを出力する処理だけを書いておきます。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"index.js: loaded"</span>);
+</div><pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"index.js: loaded"</span>);
 </code></pre>
-<h3 id="open-js-primer-local-server"><a name="open-js-primer-local-server" class="plugin-anchor" href="#open-js-primer-local-server"><i class="fa fa-link" aria-hidden="true"></i></a>ローカルサーバーを起動する </h3>
+<h3 id="open-js-primer-local-server"><a name="open-js-primer-local-server" class="plugin-anchor" href="#open-js-primer-local-server"><i class="fa fa-link" aria-hidden="true"></i></a>ローカルサーバーを起動する</h3>
 <p>先ほど作成した<code>index.html</code>と同じディレクトリで、ローカルサーバーを起動します。
 次のコマンドでは、<a href="https://github.com/js-primer/local-server" target="_blank">@js-primer/local-server</a>というこの書籍用に作成されたローカルサーバーモジュールをダウンロードと同時に実行します。
 このローカルサーバーモジュールは、<code>http</code>スキーマのURLでローカルファイルへアクセスできるように、実行したディレクトリにあるファイルを配信する機能を持ちます。</p>
@@ -1722,12 +1720,10 @@ js-primerのローカルサーバーを起動しました。
 
   URL: http://localhost:3000
 </code></pre>
-<!-- textlint-disable ja-technical-writing/sentence-length -->
-<p>起動したローカルサーバーのURL（<code>http://localhost:3000</code>）へブラウザでアクセスすると、先ほどの<code>index.html</code>の内容が表示されます。
+<!-- textlint-disable ja-technical-writing/sentence-length --><p>起動したローカルサーバーのURL（<code>http://localhost:3000</code>）へブラウザでアクセスすると、先ほどの<code>index.html</code>の内容が表示されます。
 多くのサーバーでは、<code>http://localhost:3000</code>のようにファイルパスを指定せずにアクセスすると、<code>index.html</code>を配信する機能を持っています。
 <code>@js-primer/local-server</code>もこの機能を持つため、<code>http://localhost:3000</code>と<code>http://localhost:3000/index.html</code>のどちらのURLも同じ<code>index.html</code>を配信しています。</p>
-<!-- textlint-enable ja-technical-writing/sentence-length -->
-<p><img src="img/index.png" alt="ログが表示されているWebコンソール"></img></p>
+<!-- textlint-enable ja-technical-writing/sentence-length --><p><img src="img/index.png" alt="ログが表示されているWebコンソール"></img></p>
 <p><code>index.html</code>にアクセスできたら、正しく<code>index.js</code>が読み込まれているかを確認してみましょう。
 Console APIで出力したログを確認するには、ウェブブラウザの開発者ツールを開く必要があります。
 ほとんどのブラウザで開発者ツールが同梱されていますが、この書籍ではFirefoxを使って確認します。</p>
@@ -1737,16 +1733,17 @@ Console APIで出力したログを確認するには、ウェブブラウザの
 <li>キーボードショートカット Ctrl+Shift+K（macOS では Command+Option+K）を押下する</li>
 </ul>
 <p>詳細は「<a href="https://developer.mozilla.org/ja/docs/Learn/Common_questions/What_are_browser_developer_tools" target="_blank">ブラウザーの開発者ツールとは？</a>」を参照してください。</p>
-<h3 id="close-js-primer-local-server"><a name="close-js-primer-local-server" class="plugin-anchor" href="#close-js-primer-local-server"><i class="fa fa-link" aria-hidden="true"></i></a>ローカルサーバーを終了する </h3>
+<h3 id="close-js-primer-local-server"><a name="close-js-primer-local-server" class="plugin-anchor" href="#close-js-primer-local-server"><i class="fa fa-link" aria-hidden="true"></i></a>ローカルサーバーを終了する</h3>
 <p>最後に、起動したローカルサーバーを終了します。
 ローカルサーバーを起動したコマンドラインで、<code>Ctrl+C</code>を押下することで終了できます。</p>
 <p>複数のローカルサーバーを同時に起動することもできますが、複数のサーバーで同じポート番号を利用することはできません。
 ポートとは、先ほど起動したローカルサーバーのURLで<code>:3000</code>となっていた部分のことで、これは3000番ポートでローカルサーバーを起動したことを意味しています。</p>
 <p><code>@js-primer/local-server</code>は、デフォルトのポート（3000番ポート）がすでに使用されているなら、使われていないポートを探してローカルサーバーを起動します。また、<code>--port</code>オプションで任意のポート番号でローカルサーバーを起動できます。</p>
 <pre><code>$ npx --yes @js-primer/local-server --port 8000
-</code></pre><p>この書籍では、<code>@js-primer/local-server</code>をデフォルトのポート番号である3000番ポートを利用する前提で進めていきます。
+</code></pre>
+<p>この書籍では、<code>@js-primer/local-server</code>をデフォルトのポート番号である3000番ポートを利用する前提で進めていきます。
 そのため、使わなくなったローカルサーバーは<code>Ctrl+C</code>で終了しておくことで、アクセスするURL（ポート番号）が書籍と同じ状態で進められます。</p>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では、これからのユースケースの章で必要な環境を準備しました。</p>
 <ul>
 <li>Node.jsのLTS版をインストールした</li>
@@ -1785,7 +1782,7 @@ Console APIで出力したログを確認するには、ウェブブラウザの
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"アプリケーション開発のためにNode.jsとnpmのインストールなどの準備方法を紹介します。","sponsors":[],"title":"アプリケーション開発の準備","level":"1.4.1","depth":2,"next":{"title":"Ajax通信","level":"1.4.2","depth":2,"path":"use-case/ajaxapp/README.md","ref":"./use-case/ajaxapp/README.md","articles":[{"title":"エントリーポイント","level":"1.4.2.1","depth":3,"path":"use-case/ajaxapp/entrypoint/README.md","ref":"./use-case/ajaxapp/entrypoint/README.md","articles":[]},{"title":"HTTP通信","level":"1.4.2.2","depth":3,"path":"use-case/ajaxapp/http/README.md","ref":"./use-case/ajaxapp/http/README.md","articles":[]},{"title":"データを表示する","level":"1.4.2.3","depth":3,"path":"use-case/ajaxapp/display/README.md","ref":"./use-case/ajaxapp/display/README.md","articles":[]},{"title":"Promiseを活用する","level":"1.4.2.4","depth":3,"path":"use-case/ajaxapp/promise/README.md","ref":"./use-case/ajaxapp/promise/README.md","articles":[]}]},"previous":{"title":"第二部: 応用編（ユースケース）","level":"1.4","depth":1,"path":"use-case/README.md","ref":"./use-case/README.md","articles":[{"title":"アプリケーション開発の準備","level":"1.4.1","depth":2,"path":"use-case/setup-local-env/README.md","ref":"./use-case/setup-local-env/README.md","articles":[]},{"title":"Ajax通信","level":"1.4.2","depth":2,"path":"use-case/ajaxapp/README.md","ref":"./use-case/ajaxapp/README.md","articles":[{"title":"エントリーポイント","level":"1.4.2.1","depth":3,"path":"use-case/ajaxapp/entrypoint/README.md","ref":"./use-case/ajaxapp/entrypoint/README.md","articles":[]},{"title":"HTTP通信","level":"1.4.2.2","depth":3,"path":"use-case/ajaxapp/http/README.md","ref":"./use-case/ajaxapp/http/README.md","articles":[]},{"title":"データを表示する","level":"1.4.2.3","depth":3,"path":"use-case/ajaxapp/display/README.md","ref":"./use-case/ajaxapp/display/README.md","articles":[]},{"title":"Promiseを活用する","level":"1.4.2.4","depth":3,"path":"use-case/ajaxapp/promise/README.md","ref":"./use-case/ajaxapp/promise/README.md","articles":[]}]},{"title":"Node.jsでCLIアプリ","level":"1.4.3","depth":2,"path":"use-case/nodecli/README.md","ref":"./use-case/nodecli/README.md","articles":[{"title":"Node.jsでHello World","level":"1.4.3.1","depth":3,"path":"use-case/nodecli/helloworld/README.md","ref":"./use-case/nodecli/helloworld/README.md","articles":[]},{"title":"コマンドライン引数を処理する","level":"1.4.3.2","depth":3,"path":"use-case/nodecli/argument-parse/README.md","ref":"./use-case/nodecli/argument-parse/README.md","articles":[]},{"title":"ファイルを読み込む","level":"1.4.3.3","depth":3,"path":"use-case/nodecli/read-file/README.md","ref":"./use-case/nodecli/read-file/README.md","articles":[]},{"title":"MarkdownをHTMLに変換する","level":"1.4.3.4","depth":3,"path":"use-case/nodecli/md-to-html/README.md","ref":"./use-case/nodecli/md-to-html/README.md","articles":[]},{"title":"ユニットテストを記述する","level":"1.4.3.5","depth":3,"path":"use-case/nodecli/refactor-and-unittest/README.md","ref":"./use-case/nodecli/refactor-and-unittest/README.md","articles":[]}]},{"title":"Todoアプリ","level":"1.4.4","depth":2,"path":"use-case/todoapp/README.md","ref":"./use-case/todoapp/README.md","articles":[{"title":"エントリーポイント","level":"1.4.4.1","depth":3,"path":"use-case/todoapp/entrypoint/README.md","ref":"./use-case/todoapp/entrypoint/README.md","articles":[]},{"title":"アプリの構成要素","level":"1.4.4.2","depth":3,"path":"use-case/todoapp/app-structure/README.md","ref":"./use-case/todoapp/app-structure/README.md","articles":[]},{"title":"Todoアイテムの追加を実装する","level":"1.4.4.3","depth":3,"path":"use-case/todoapp/form-event/README.md","ref":"./use-case/todoapp/form-event/README.md","articles":[]},{"title":"イベントとモデル","level":"1.4.4.4","depth":3,"path":"use-case/todoapp/event-model/README.md","ref":"./use-case/todoapp/event-model/README.md","articles":[]},{"title":"Todoアイテムの更新と削除を実装する","level":"1.4.4.5","depth":3,"path":"use-case/todoapp/update-delete/README.md","ref":"./use-case/todoapp/update-delete/README.md","articles":[]},{"title":"Todoアプリのリファクタリング","level":"1.4.4.6","depth":3,"path":"use-case/todoapp/final/README.md","ref":"./use-case/todoapp/final/README.md","articles":[]}]}]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/setup-local-env/README.md","mtime":"2026-11-22T12:00:03.755Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"アプリケーション開発のためにNode.jsとnpmのインストールなどの準備方法を紹介します。","sponsors":[],"title":"アプリケーション開発の準備","level":"1.4.1","depth":2,"next":{"title":"Ajax通信","level":"1.4.2","depth":2,"path":"use-case/ajaxapp/README.md","ref":"./use-case/ajaxapp/README.md","articles":[{"title":"エントリーポイント","level":"1.4.2.1","depth":3,"path":"use-case/ajaxapp/entrypoint/README.md","ref":"./use-case/ajaxapp/entrypoint/README.md","articles":[]},{"title":"HTTP通信","level":"1.4.2.2","depth":3,"path":"use-case/ajaxapp/http/README.md","ref":"./use-case/ajaxapp/http/README.md","articles":[]},{"title":"データを表示する","level":"1.4.2.3","depth":3,"path":"use-case/ajaxapp/display/README.md","ref":"./use-case/ajaxapp/display/README.md","articles":[]},{"title":"Promiseを活用する","level":"1.4.2.4","depth":3,"path":"use-case/ajaxapp/promise/README.md","ref":"./use-case/ajaxapp/promise/README.md","articles":[]}]},"previous":{"title":"第二部: 応用編（ユースケース）","level":"1.4","depth":1,"path":"use-case/README.md","ref":"./use-case/README.md","articles":[{"title":"アプリケーション開発の準備","level":"1.4.1","depth":2,"path":"use-case/setup-local-env/README.md","ref":"./use-case/setup-local-env/README.md","articles":[]},{"title":"Ajax通信","level":"1.4.2","depth":2,"path":"use-case/ajaxapp/README.md","ref":"./use-case/ajaxapp/README.md","articles":[{"title":"エントリーポイント","level":"1.4.2.1","depth":3,"path":"use-case/ajaxapp/entrypoint/README.md","ref":"./use-case/ajaxapp/entrypoint/README.md","articles":[]},{"title":"HTTP通信","level":"1.4.2.2","depth":3,"path":"use-case/ajaxapp/http/README.md","ref":"./use-case/ajaxapp/http/README.md","articles":[]},{"title":"データを表示する","level":"1.4.2.3","depth":3,"path":"use-case/ajaxapp/display/README.md","ref":"./use-case/ajaxapp/display/README.md","articles":[]},{"title":"Promiseを活用する","level":"1.4.2.4","depth":3,"path":"use-case/ajaxapp/promise/README.md","ref":"./use-case/ajaxapp/promise/README.md","articles":[]}]},{"title":"Node.jsでCLIアプリ","level":"1.4.3","depth":2,"path":"use-case/nodecli/README.md","ref":"./use-case/nodecli/README.md","articles":[{"title":"Node.jsでHello World","level":"1.4.3.1","depth":3,"path":"use-case/nodecli/helloworld/README.md","ref":"./use-case/nodecli/helloworld/README.md","articles":[]},{"title":"コマンドライン引数を処理する","level":"1.4.3.2","depth":3,"path":"use-case/nodecli/argument-parse/README.md","ref":"./use-case/nodecli/argument-parse/README.md","articles":[]},{"title":"ファイルを読み込む","level":"1.4.3.3","depth":3,"path":"use-case/nodecli/read-file/README.md","ref":"./use-case/nodecli/read-file/README.md","articles":[]},{"title":"MarkdownをHTMLに変換する","level":"1.4.3.4","depth":3,"path":"use-case/nodecli/md-to-html/README.md","ref":"./use-case/nodecli/md-to-html/README.md","articles":[]},{"title":"ユニットテストを記述する","level":"1.4.3.5","depth":3,"path":"use-case/nodecli/refactor-and-unittest/README.md","ref":"./use-case/nodecli/refactor-and-unittest/README.md","articles":[]}]},{"title":"Todoアプリ","level":"1.4.4","depth":2,"path":"use-case/todoapp/README.md","ref":"./use-case/todoapp/README.md","articles":[{"title":"エントリーポイント","level":"1.4.4.1","depth":3,"path":"use-case/todoapp/entrypoint/README.md","ref":"./use-case/todoapp/entrypoint/README.md","articles":[]},{"title":"アプリの構成要素","level":"1.4.4.2","depth":3,"path":"use-case/todoapp/app-structure/README.md","ref":"./use-case/todoapp/app-structure/README.md","articles":[]},{"title":"Todoアイテムの追加を実装する","level":"1.4.4.3","depth":3,"path":"use-case/todoapp/form-event/README.md","ref":"./use-case/todoapp/form-event/README.md","articles":[]},{"title":"イベントとモデル","level":"1.4.4.4","depth":3,"path":"use-case/todoapp/event-model/README.md","ref":"./use-case/todoapp/event-model/README.md","articles":[]},{"title":"Todoアイテムの更新と削除を実装する","level":"1.4.4.5","depth":3,"path":"use-case/todoapp/update-delete/README.md","ref":"./use-case/todoapp/update-delete/README.md","articles":[]},{"title":"Todoアプリのリファクタリング","level":"1.4.4.6","depth":3,"path":"use-case/todoapp/final/README.md","ref":"./use-case/todoapp/final/README.md","articles":[]}]}]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/setup-local-env/README.md","mtime":"2026-11-29T12:23:09.362Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

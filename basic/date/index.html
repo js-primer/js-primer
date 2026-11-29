@@ -6,7 +6,7 @@
         <title>Date · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="日付や時刻を扱うビルトインオブジェクトのDateを紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,19 +1596,19 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="date"><a name="date" class="plugin-anchor" href="#date"><i class="fa fa-link" aria-hidden="true"></i></a>Date </h1>
+                                <html><head></head><body><h1 id="date"><a name="date" class="plugin-anchor" href="#date"><i class="fa fa-link" aria-hidden="true"></i></a>Date</h1>
 <p>この章では、JavaScriptで日付や時刻を扱うための<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank">Date</a>について学びます。</p>
-<h2 id="date-object"><a name="date-object" class="plugin-anchor" href="#date-object"><i class="fa fa-link" aria-hidden="true"></i></a>Dateオブジェクト </h2>
+<h2 id="date-object"><a name="date-object" class="plugin-anchor" href="#date-object"><i class="fa fa-link" aria-hidden="true"></i></a>Dateオブジェクト</h2>
 <p><code>Date</code>オブジェクトは<code>String</code>や<code>Array</code>などと同じく、ECMAScriptで定義されたビルトインオブジェクトです。</p>
 <p><code>Date</code>オブジェクトをインスタンス化することで、ある特定の時刻を表すオブジェクトが得られます。
 <code>Date</code>における「時刻」は、UTC（協定世界時）の1970年1月1日0時0分0秒を基準とした相対的なミリ秒として保持されます。
 このミリ秒の値のことを、本章では「時刻値」と呼びます。
 <code>Date</code>オブジェクトのインスタンスはそれぞれがひとつの時刻値を持ち、その時刻値を元に日付や時・分などを扱うメソッドを提供します。</p>
-<h3 id="create-instance"><a name="create-instance" class="plugin-anchor" href="#create-instance"><i class="fa fa-link" aria-hidden="true"></i></a>インスタンスの作成 </h3>
+<h3 id="create-instance"><a name="create-instance" class="plugin-anchor" href="#create-instance"><i class="fa fa-link" aria-hidden="true"></i></a>インスタンスの作成</h3>
 <p><code>Date</code>オブジェクトのインスタンスは、常にnew演算子を使って作成します。
 <code>Date</code>オブジェクトのインスタンス作成には、大きく分けて2つの種類があります。
 1つは現在の時刻をインスタンス化するもの、もう1つは任意の時刻をインスタンス化するものです。</p>
-<h4 id="instance-current-time"><a name="instance-current-time" class="plugin-anchor" href="#instance-current-time"><i class="fa fa-link" aria-hidden="true"></i></a>現在の時刻をインスタンス化する </h4>
+<h4 id="instance-current-time"><a name="instance-current-time" class="plugin-anchor" href="#instance-current-time"><i class="fa fa-link" aria-hidden="true"></i></a>現在の時刻をインスタンス化する</h4>
 <p><code>Date</code>をnewするときにコンストラクタ引数を何も渡さない場合、作成されるインスタンスは現在の時刻を表すものになります。
 <code>Date</code>オブジェクトのインスタンスではなく現在の時刻の時刻値だけが欲しい場合には、<code>Date.now</code>静的メソッドの返り値を使います。
 作成したインスタンスが持つ時刻値は、<code>getTime</code>メソッドで取得できます。
@@ -1626,7 +1626,7 @@ ISO 8601とは国際規格となっている文字列の形式で、<code>2006-0
 <span class="hljs-comment">// 時刻をISO 8601形式の文字列で表示する</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(now.<span class="hljs-title function_">toISOString</span>());
 </code></pre>
-<h4 id="instance-any-time"><a name="instance-any-time" class="plugin-anchor" href="#instance-any-time"><i class="fa fa-link" aria-hidden="true"></i></a>任意の時刻をインスタンス化する </h4>
+<h4 id="instance-any-time"><a name="instance-any-time" class="plugin-anchor" href="#instance-any-time"><i class="fa fa-link" aria-hidden="true"></i></a>任意の時刻をインスタンス化する</h4>
 <p>コンストラクタ引数を渡すことで、任意の時刻を表すインスタンスを作成できます。
 <code>Date</code>のコンストラクタ関数は渡すデータ型や引数によって時刻の指定方法が変わります。
 <code>Date</code>は次の3種類を引数としてサポートしています。</p>
@@ -1674,9 +1674,8 @@ ISO 8601とは国際規格となっている文字列の形式で、<code>2006-0
 <p>先述した2つの方法と違い、この方法はタイムゾーンを指定できません。
 渡した数値は常にローカルのタイムゾーンにおける時刻とみなされます。</p>
 <!-- textlint-disable -->
-<p>結果が実行環境に依存してしまうため、基本的にこの方法は使うべきではありません。
-<!-- textlint-enable --></p>
-<p>時刻を部分ごとに指定したい場合は、<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC" target="_blank">Date.UTC</a>メソッドを使うとよいでしょう。
+<p>結果が実行環境に依存してしまうため、基本的にこの方法は使うべきではありません。</p>
+<!-- textlint-enable --><p>時刻を部分ごとに指定したい場合は、<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC" target="_blank">Date.UTC</a>メソッドを使うとよいでしょう。
 渡す引数の形式は同じですが、<code>Date.UTC</code>静的メソッドは渡された数値をUTCにおける時刻として扱い、その時刻値を返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// 実行環境における"2006年1月2日15時04分05秒999"を表す</span>
@@ -1700,13 +1699,13 @@ ISO 8601とは国際規格となっている文字列の形式で、<code>2006-0
 <span class="hljs-comment">// 不正なDateインスタンスかを判定</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">Number</span>.<span class="hljs-built_in">isNaN</span>(invalid.<span class="hljs-title function_">getTime</span>())); <span class="hljs-comment">// =&gt; true</span>
 </code></pre>
-<h3 id="instance-method"><a name="instance-method" class="plugin-anchor" href="#instance-method"><i class="fa fa-link" aria-hidden="true"></i></a>Dateのインスタンスメソッド </h3>
+<h3 id="instance-method"><a name="instance-method" class="plugin-anchor" href="#instance-method"><i class="fa fa-link" aria-hidden="true"></i></a>Dateのインスタンスメソッド</h3>
 <p><code>Date</code>オブジェクトのインスタンスは多くのメソッドを持っていますが、
 ほとんどは<code>getHours</code>と<code>setHours</code>のような、時刻の各部分を取得・更新するためのメソッドです。</p>
 <p>次のコードは、日付を決まった形式の文字列に変換しています。
 <code>getMonth</code>メソッドや<code>setMonth</code>メソッドのように月を数値で扱うメソッドは、0から11の数値で指定することに注意しましょう。ある<code>Date</code>のインスタンスの時刻が何月かを表示するには、<code>getMonth</code>メソッドの返り値に1を足す必要があります。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2017" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2017" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// YYYY/MM/DD形式の文字列に変換する関数</span>
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">formatDate</span>(<span class="hljs-params">date</span>) {
     <span class="hljs-keyword">const</span> yyyy = <span class="hljs-title class_">String</span>(date.<span class="hljs-title function_">getFullYear</span>());
@@ -1729,7 +1728,7 @@ ISO 8601とは国際規格となっている文字列の形式で、<code>2006-0
 <span class="hljs-comment">// UTCの現在の時間を計算できる</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Hours in UTC: <span class="hljs-subst">${now.getHours() + timezoneOffsetInHours}</span>`</span>);
 </code></pre>
-<h2 id="usecase"><a name="usecase" class="plugin-anchor" href="#usecase"><i class="fa fa-link" aria-hidden="true"></i></a>現実のユースケースとDate </h2>
+<h2 id="usecase"><a name="usecase" class="plugin-anchor" href="#usecase"><i class="fa fa-link" aria-hidden="true"></i></a>現実のユースケースとDate</h2>
 <p>ここまで<code>Date</code>オブジェクトとインスタンスメソッドについて述べましたが、
 多くのユースケースにおいては機能が不十分です。
 たとえば次のような場合に、<code>Date</code>では直感的に記述できません。</p>
@@ -1750,8 +1749,7 @@ ISO 8601とは国際規格となっている文字列の形式で、<code>2006-0
 <span class="hljs-comment">// formatメソッドで任意の書式の文字列に変換する</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(future.<span class="hljs-title function_">format</span>(<span class="hljs-string">"YYYY/MM/DD HH:mm"</span>));
 </code></pre>
-<!-- ECMA-402 と Temporalについてを書く -->
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<!-- ECMA-402 と Temporalについてを書く --><h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では、Dateオブジェクトについて学びました。</p>
 <ul>
 <li><code>Date</code>オブジェクトのインスタンスは、ある特定の時刻を表すビルトインオブジェクト</li>
@@ -1790,7 +1788,7 @@ ISO 8601とは国際規格となっている文字列の形式で、<code>2006-0
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"日付や時刻を扱うビルトインオブジェクトのDateを紹介します。","sponsors":[],"title":"Date","level":"1.3.26","depth":2,"next":{"title":"Math","level":"1.3.27","depth":2,"path":"basic/math/README.md","ref":"./basic/math/README.md","articles":[]},"previous":{"title":"JSON","level":"1.3.25","depth":2,"path":"basic/json/README.md","ref":"./basic/json/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/date/README.md","mtime":"2026-11-22T12:00:03.735Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"日付や時刻を扱うビルトインオブジェクトのDateを紹介します。","sponsors":[],"title":"Date","level":"1.3.26","depth":2,"next":{"title":"Math","level":"1.3.27","depth":2,"path":"basic/math/README.md","ref":"./basic/math/README.md","articles":[]},"previous":{"title":"JSON","level":"1.3.25","depth":2,"path":"basic/json/README.md","ref":"./basic/json/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/date/README.md","mtime":"2026-11-29T12:23:09.348Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

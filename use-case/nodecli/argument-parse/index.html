@@ -6,7 +6,7 @@
         <title>コマンドライン引数を処理する · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="コマンドライン引数を受け取り、アプリケーションから使いやすい形にパースする方法を学びます。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,10 +1596,10 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="processing-commandline-args"><a name="processing-commandline-args" class="plugin-anchor" href="#processing-commandline-args"><i class="fa fa-link" aria-hidden="true"></i></a>コマンドライン引数を処理する </h1>
+                                <html><head></head><body><h1 id="processing-commandline-args"><a name="processing-commandline-args" class="plugin-anchor" href="#processing-commandline-args"><i class="fa fa-link" aria-hidden="true"></i></a>コマンドライン引数を処理する</h1>
 <p>このユースケースで作成するCLIアプリケーションの目的は、コマンドライン引数として与えられたMarkdownファイルをHTMLへ変換することです。
 このセクションでは<code>node</code>コマンドでスクリプトを実行する際に引数を渡し、コマンドライン引数としてパースするところまでを行います。</p>
-<h2 id="process-object-and-commandline-args"><a name="process-object-and-commandline-args" class="plugin-anchor" href="#process-object-and-commandline-args"><i class="fa fa-link" aria-hidden="true"></i></a><code>process</code>オブジェクトとコマンドライン引数 </h2>
+<h2 id="process-object-and-commandline-args"><a name="process-object-and-commandline-args" class="plugin-anchor" href="#process-object-and-commandline-args"><i class="fa fa-link" aria-hidden="true"></i></a><code>process</code>オブジェクトとコマンドライン引数</h2>
 <p>コマンドライン引数を扱う前に、まずは<code>process</code>オブジェクトについて触れておきます。
 <code>process</code>オブジェクトはNode.js実行環境のグローバル変数のひとつです。
 <code>process</code>オブジェクトが提供するのは、現在のNode.jsの実行プロセスについて、情報の取得と操作をするAPIです。
@@ -1608,9 +1608,7 @@
 次のように<code>main.js</code>を変更し、<code>process.argv</code>をコンソールに出力しましょう。</p>
 <div class="code-filename-block">
     <p class="code-filename">main.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-comment">// コンソールにコマンドライン引数を出力する</span>
+</div><pre><code class="lang-javascript"><span class="hljs-comment">// コンソールにコマンドライン引数を出力する</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(process.<span class="hljs-property">argv</span>);
 </code></pre>
 <p>このスクリプトを次のようにコマンドライン引数をつけて実行してみましょう。</p>
@@ -1624,16 +1622,17 @@
   'two=three', // 2番目
   'four'  // 3番目
 ]
-</code></pre><p>1番目と2番目の要素は常に<code>node</code>コマンドと実行されたスクリプトのファイルパスになります。
+</code></pre>
+<p>1番目と2番目の要素は常に<code>node</code>コマンドと実行されたスクリプトのファイルパスになります。
 つまりアプリケーションがコマンドライン引数として使うのは、3番目以降の要素です。</p>
-<h2 id="parse-args"><a name="parse-args" class="plugin-anchor" href="#parse-args"><i class="fa fa-link" aria-hidden="true"></i></a>コマンドライン引数をパースする </h2>
+<h2 id="parse-args"><a name="parse-args" class="plugin-anchor" href="#parse-args"><i class="fa fa-link" aria-hidden="true"></i></a>コマンドライン引数をパースする</h2>
 <p><code>process.argv</code>配列を使えばコマンドライン引数を取得できますが、アプリケーションには不要なものも含まれています。
 また、文字列の配列として渡されるため、フラグのオンオフのような真偽値を受け取るときにも不便です。
 そのため、アプリケーションでコマンドライン引数を扱うときには、一度パースして扱いやすい値に整形するのが一般的です。</p>
 <p>今回は、Node.jsの標準モジュールである<a href="https://nodejs.org/api/util.html" target="_blank"><code>node:util</code>モジュール</a>の<a href="https://nodejs.org/api/util.html#utilparseargsconfig" target="_blank">parseArgs</a>という関数を使ってコマンドライン引数をパースしてみましょう。
 コマンドライン引数のパース処理を自前で行うこともできますが、このような一般的な処理はNode.jsの標準モジュールやサードパーティ製のライブラリを使うことで簡単に実装できます。
 今回利用する<code>node:util</code>モジュールは、Node.js自体に同梱されている標準モジュールであるため、npmを使って別途インストールする必要はありません。</p>
-<h3 id="esmodule"><a name="esmodule" class="plugin-anchor" href="#esmodule"><i class="fa fa-link" aria-hidden="true"></i></a>ECMAScriptモジュールを使う </h3>
+<h3 id="esmodule"><a name="esmodule" class="plugin-anchor" href="#esmodule"><i class="fa fa-link" aria-hidden="true"></i></a>ECMAScriptモジュールを使う</h3>
 <p>今回のユースケースでは、<code>node:util</code>モジュールを利用するにあたって、基本文法で学んだ<a href="../../../basic/module/">ECMAScriptモジュール</a>を使います。
 <code>node:util</code>モジュールは、次のように<code>import</code>文を使ってインポートできます。</p>
 <!-- doctest:disable -->
@@ -1653,9 +1652,7 @@
 <p>コマンドが実行できたら<code>package.json</code>ファイルに <code>type</code> フィールドが追加されていることを確認してください。</p>
 <div class="code-filename-block">
     <p class="code-filename">package.json</p>
-</div>
-
-<pre><code class="lang-json">{
+</div><pre><code class="lang-json">{
   <span class="hljs-string">"name"</span>: <span class="hljs-string">"nodecli"</span>,
   <span class="hljs-string">"version"</span>: <span class="hljs-string">"1.0.0"</span>,
   <span class="hljs-string">"description"</span>: <span class="hljs-string">""</span>,
@@ -1670,7 +1667,7 @@
   <span class="hljs-string">"dependencies"</span>: {}
 }
 </code></pre>
-<h4 id="commonjs-module"><a name="commonjs-module" class="plugin-anchor" href="#commonjs-module"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] CommonJSモジュール </h4>
+<h4 id="commonjs-module"><a name="commonjs-module" class="plugin-anchor" href="#commonjs-module"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] CommonJSモジュール</h4>
 <p><a href="https://nodejs.org/docs/latest/api/modules.html" target="_blank">CommonJSモジュール</a>とは、Node.js環境で利用されているJavaScriptのモジュール化の仕組みです。
 CommonJSモジュールは<a href="../../../basic/module/">ECMAScriptモジュール</a>の仕様が策定されるより前からNode.jsで使われています。</p>
 <p>現在はNode.jsでもECMAScriptモジュールがサポートされていますが、<code>fs</code> などの標準モジュールはCommonJSモジュールとして提供されています。
@@ -1689,7 +1686,7 @@ Node.jsの標準モジュールはECMAScriptモジュールのJavaScriptファ�
 <p>一方で、CommonJSモジュールからECMAScriptモジュールをインポートする方向の相互運用性はサポートされていません。
 もし既存のライブラリから提供されるモジュールがECMAScriptモジュールであれば、それを使うアプリケーションもECMAScriptモジュールで書かれている必要があります。
 複数のパッケージを利用しながらNode.jsアプリケーションを開発する際には、相互運用性に注意しておく必要があるでしょう。</p>
-<h3 id="get-file-path"><a name="get-file-path" class="plugin-anchor" href="#get-file-path"><i class="fa fa-link" aria-hidden="true"></i></a>コマンドライン引数からファイルパスを取得する </h3>
+<h3 id="get-file-path"><a name="get-file-path" class="plugin-anchor" href="#get-file-path"><i class="fa fa-link" aria-hidden="true"></i></a>コマンドライン引数からファイルパスを取得する</h3>
 <p><code>node:util</code>モジュールを使って、コマンドライン引数として渡されたファイルパスを取得しましょう。
 このCLIアプリケーションでは、処理の対象とするファイルパスを次のようなコマンドの形式で受け取ります。</p>
 <pre><code class="lang-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">node main.js ./sample.md</span>
@@ -1718,9 +1715,7 @@ Node.jsの標準モジュールはECMAScriptモジュールのJavaScriptファ�
 それでは<code>main.js</code>を次のように変更し、コマンドライン引数で渡されたファイルパスを取得しましょう。</p>
 <div class="code-filename-block">
     <p class="code-filename">main.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> util <span class="hljs-keyword">from</span> <span class="hljs-string">"node:util"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> util <span class="hljs-keyword">from</span> <span class="hljs-string">"node:util"</span>;
 
 <span class="hljs-comment">// コマンドライン引数をparseArgs関数でパースする</span>
 <span class="hljs-keyword">const</span> {
@@ -1740,7 +1735,7 @@ Node.jsの標準モジュールはECMAScriptモジュールのJavaScriptファ�
 </code></pre>
 <p>このように、<code>process.argv</code>配列を直接扱うよりも、<code>node:util</code>の<code>parseArgs</code>関数を利用すると、コマンドライン引数をより扱いやすい形にパースできます。
 次のセクションではコマンドライン引数から取得したファイルパスを元に、ファイルを読み込む処理を追加していきます。</p>
-<h4 id="syntax-error-import-statement"><a name="syntax-error-import-statement" class="plugin-anchor" href="#syntax-error-import-statement"><i class="fa fa-link" aria-hidden="true"></i></a>[エラー例] SyntaxError: Cannot use import statement outside a module </h4>
+<h4 id="syntax-error-import-statement"><a name="syntax-error-import-statement" class="plugin-anchor" href="#syntax-error-import-statement"><i class="fa fa-link" aria-hidden="true"></i></a>[エラー例] SyntaxError: Cannot use import statement outside a module</h4>
 <p>「<code>import</code>文をECMAScriptモジュールの外で使うことはできません」というエラーが出ています。<code>main.js</code> の実行でこのエラーが出る場合は、Node.jsが<code>main.js</code>ファイルをECMAScriptモジュールだと判別できていないことを意味します。</p>
 <!-- doctest:disable -->
 <pre><code class="lang-shell">import * as util from "node:util";
@@ -1749,7 +1744,7 @@ Node.jsの標準モジュールはECMAScriptモジュールのJavaScriptファ�
 SyntaxError: Cannot use import statement outside a module
 </code></pre>
 <p><a href="#esmodule">ECMAScriptモジュールを使う</a>で述べたように、<code>package.json</code>の<code>type</code>フィールドを<code>module</code>に設定しましょう。</p>
-<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト </h2>
+<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト</h2>
 <ul>
 <li><code>process.argv</code>配列に<code>node</code>コマンドのコマンドライン引数が格納されていることを確認した</li>
 <li>ECMAScriptモジュールを使ってパッケージを読み込めることを確認した</li>
@@ -1792,7 +1787,7 @@ SyntaxError: Cannot use import statement outside a module
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"コマンドライン引数を受け取り、アプリケーションから使いやすい形にパースする方法を学びます。","sponsors":[],"title":"コマンドライン引数を処理する","level":"1.4.3.2","depth":3,"next":{"title":"ファイルを読み込む","level":"1.4.3.3","depth":3,"path":"use-case/nodecli/read-file/README.md","ref":"./use-case/nodecli/read-file/README.md","articles":[]},"previous":{"title":"Node.jsでHello World","level":"1.4.3.1","depth":3,"path":"use-case/nodecli/helloworld/README.md","ref":"./use-case/nodecli/helloworld/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/nodecli/argument-parse/README.md","mtime":"2026-11-22T12:00:03.753Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"コマンドライン引数を受け取り、アプリケーションから使いやすい形にパースする方法を学びます。","sponsors":[],"title":"コマンドライン引数を処理する","level":"1.4.3.2","depth":3,"next":{"title":"ファイルを読み込む","level":"1.4.3.3","depth":3,"path":"use-case/nodecli/read-file/README.md","ref":"./use-case/nodecli/read-file/README.md","articles":[]},"previous":{"title":"Node.jsでHello World","level":"1.4.3.1","depth":3,"path":"use-case/nodecli/helloworld/README.md","ref":"./use-case/nodecli/helloworld/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/nodecli/argument-parse/README.md","mtime":"2026-11-29T12:23:09.361Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../../..","book":{"language":""}}</script>
 </div>
 
         

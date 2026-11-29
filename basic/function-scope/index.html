@@ -6,7 +6,7 @@
         <title>関数とスコープ · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="スコープという変数などを参照できる範囲を決める概念を紹介します。ブロックスコープや関数スコープなどがどのような働きをしているのかや複数のスコープが重なったときにどのように変数の参照先が決まるのかを紹介します。また、スコープに関係する動作としてクロージャーという性質を紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="function-and-scope"><a name="function-and-scope" class="plugin-anchor" href="#function-and-scope"><i class="fa fa-link" aria-hidden="true"></i></a>関数とスコープ </h1>
+                                <html><head></head><body><h1 id="function-and-scope"><a name="function-and-scope" class="plugin-anchor" href="#function-and-scope"><i class="fa fa-link" aria-hidden="true"></i></a>関数とスコープ</h1>
 <p>定義された関数はそれぞれのスコープを持っています。スコープとは変数や関数の引数などを参照できる範囲を決めるものです。
 JavaScriptでは、新しい関数を定義するとその関数にひもづけられた新しいスコープが作成されます。関数を定義するということは処理をまとめるというだけではなく、変数が有効な範囲を決める新しいスコープを作っていると言えます。</p>
 <p>スコープの仕組みを理解することは関数をより深く理解することにつながります。なぜなら関数とスコープは密接な関係を持っているからです。
@@ -1607,7 +1607,7 @@ JavaScriptでは、新しい関数を定義するとその関数にひもづけ�
 なぜなら、既存のコードは古い仕組みを使って書かれていることもあるためです。
 また、JavaScriptでは古い仕組みと新しい仕組みを混在して書くことができます。
 古い仕組みによるスコープは直感的でない挙動も多いため、古い仕組みについても補足していきます。</p>
-<h2 id="what-is-scope"><a name="what-is-scope" class="plugin-anchor" href="#what-is-scope"><i class="fa fa-link" aria-hidden="true"></i></a>スコープとは </h2>
+<h2 id="what-is-scope"><a name="what-is-scope" class="plugin-anchor" href="#what-is-scope"><i class="fa fa-link" aria-hidden="true"></i></a>スコープとは</h2>
 <p>スコープとは変数の名前や関数などの参照できる範囲を決めるものです。
 スコープの中で定義された変数はスコープの内側でのみ参照でき、スコープの外側からは参照できません。</p>
 <p>身近なスコープの例として関数によるスコープを見ていきます。</p>
@@ -1642,8 +1642,7 @@ JavaScriptでは、新しい関数を定義するとその関数にひもづけ�
 - つまり、仮引数はvarで宣言しているのと同じになる
 - スコープという意味では内側のみから参照でき、外からは参照できないという点で同じ
 
- -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+ --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">fn</span>(<span class="hljs-params">arg</span>) {
     <span class="hljs-comment">// fn関数のスコープ内から仮引数`arg`は参照できる</span>
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arg); <span class="hljs-comment">// =&gt; 1</span>
@@ -1673,7 +1672,7 @@ JavaScriptでは、新しい関数を定義するとその関数にひもづけ�
 <p>このように、スコープが異なれば同じ名前の変数を定義できます。
 スコープの仕組みがないと、グローバルな空間内で一意な変数名を考える必要があります。
 スコープがあることで同じ名前の変数をスコープごとに定義できるため、スコープの役割は重要です。</p>
-<h2 id="block-scope"><a name="block-scope" class="plugin-anchor" href="#block-scope"><i class="fa fa-link" aria-hidden="true"></i></a>ブロックスコープ </h2>
+<h2 id="block-scope"><a name="block-scope" class="plugin-anchor" href="#block-scope"><i class="fa fa-link" aria-hidden="true"></i></a>ブロックスコープ</h2>
 <p><code>{</code>と<code>}</code>で囲んだ範囲をブロックと呼びます（「<a href="../statement-expression/">文と式</a>」の章を参照）。
 ブロックもスコープを作成します。
 ブロック内で宣言された変数は、スコープ内でのみ参照でき、スコープの外側からは参照できません。</p>
@@ -1695,8 +1694,7 @@ JavaScriptでは、新しい関数を定義するとその関数にひもづけ�
 - そして評価する際に、そのブロック内に宣言されている変数をスコープに対してひもづけている
 - https://tc39.es/ecma262/#sec-blockdeclarationinstantiation
 
- -->
-<p>if文やwhile文などもブロックスコープを作成します。
+ --><p>if文やwhile文などもブロックスコープを作成します。
 単独のブロックと同じく、ブロックの中で宣言した変数は外から参照できません。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// if文のブロック内で定義した変数はブロックスコープの中でのみ参照できる</span>
@@ -1726,8 +1724,7 @@ JavaScriptでは、新しい関数を定義するとその関数にひもづけ�
 - [9. Variables and scoping](http://exploringjs.com/es6/ch_variables.html#sec_let-const-loop-heads)
 - [ECMAScript 2015 Language Specification – ECMA-262 6th Edition](http://www.ecma-international.org/ecma-262/6.0/#sec-createperiterationenvironment)
 
- -->
-<h2 id="scope-chain"><a name="scope-chain" class="plugin-anchor" href="#scope-chain"><i class="fa fa-link" aria-hidden="true"></i></a>スコープチェーン </h2>
+ --><h2 id="scope-chain"><a name="scope-chain" class="plugin-anchor" href="#scope-chain"><i class="fa fa-link" aria-hidden="true"></i></a>スコープチェーン</h2>
 <p>関数やブロックはネスト（入れ子）して書けますが、同様にスコープもネストできます。
 次のコードではブロックの中にブロックを書いています。
 このとき外側のブロックスコープのことを<code>OUTER</code>、内側のブロックスコープのことを<code>INNER</code>と呼ぶことにします。</p>
@@ -1796,7 +1793,7 @@ JavaScriptでは、新しい関数を定義するとその関数にひもづけ�
 }
 </code></pre>
 <p>このようにスコープは階層的な構造となっており、変数を参照する際にどの変数が参照できるかはスコープチェーンによって解決されています。</p>
-<h2 id="global-scope"><a name="global-scope" class="plugin-anchor" href="#global-scope"><i class="fa fa-link" aria-hidden="true"></i></a>グローバルスコープ </h2>
+<h2 id="global-scope"><a name="global-scope" class="plugin-anchor" href="#global-scope"><i class="fa fa-link" aria-hidden="true"></i></a>グローバルスコープ</h2>
 <p>今までコードをプログラム直下に書いていましたが、ここにも暗黙的な<strong>グローバルスコープ</strong>（大域スコープ）と呼ばれるスコープが存在します。
 グローバルスコープとは名前のとおりもっとも外側にあるスコープで、プログラム実行時に暗黙的に作成されます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1821,8 +1818,7 @@ JavaScriptでは、新しい関数を定義するとその関数にひもづけ�
 }
 <span class="hljs-title function_">fn</span>();
 </code></pre>
-<!-- textlint-disable preset-ja-technical-writing/sentence-length -->
-<p>グローバルスコープには自分で定義したグローバル変数以外に、プログラム実行時に自動的に定義される<strong>ビルトインオブジェクト</strong>があります。</p>
+<!-- textlint-disable preset-ja-technical-writing/sentence-length --><p>グローバルスコープには自分で定義したグローバル変数以外に、プログラム実行時に自動的に定義される<strong>ビルトインオブジェクト</strong>があります。</p>
 <p>ビルトインオブジェクトには、大きく分けて2種類のものがあります。
 1つ目はECMAScript仕様が定義する<code>undefined</code>のような変数（「<a href="../data-type/#undefined-is-not-literal">undefinedはリテラルではない</a>」を参照）や<code>isNaN</code>のような関数、<code>Array</code>や<code>RegExp</code>などのコンストラクタ関数です。2つ目は実行環境（ブラウザやNode.jsなど）が定義するオブジェクトで<code>document</code>や<code>module</code>などがあります。
 どちらもグローバルスコープに自動的に定義されているという点で大きな使い分けはないため、この章ではどちらも<strong>ビルトインオブジェクト</strong>と呼ぶことにします。</p>
@@ -1836,9 +1832,7 @@ JavaScriptでは、新しい関数を定義するとその関数にひもづけ�
 - 仕様どおりの定義で言えば、紹介してる`undefined`などはあくまでglobal objectのプロパティ
 - `global`を使ってプロパティとしてアクセスする方法は言及していないので省略している
 
- -->
-<!-- textlint-enable preset-ja-technical-writing/sentence-length -->
-<p>ビルトインオブジェクトは、プログラム開始時にグローバルスコープへ自動的に定義されているためどのスコープからも参照できます。</p>
+ --><!-- textlint-enable preset-ja-technical-writing/sentence-length --><p>ビルトインオブジェクトは、プログラム開始時にグローバルスコープへ自動的に定義されているためどのスコープからも参照できます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// ビルトインオブジェクトは実行環境が自動的に定義している</span>
 <span class="hljs-comment">// どこのスコープから参照してもReferenceErrorにはならない</span>
@@ -1859,7 +1853,7 @@ JavaScriptでは、新しい関数を定義するとその関数にひもづけ�
 <p>ビルトインオブジェクトと同じ名前を避けることは難しいです。
 なぜならビルトインオブジェクトには実行環境（ブラウザやNode.jsなど）がそれぞれ独自に定義したものが多く存在するためです。
 関数などを活用して小さなスコープを中心にしてプログラムを書くことで、ビルトインオブジェクトと同じ名前の変数があっても影響範囲を限定できます。</p>
-<h2 id="reduce-scope"><a name="reduce-scope" class="plugin-anchor" href="#reduce-scope"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] 変数を参照できる範囲を小さくする </h2>
+<h2 id="reduce-scope"><a name="reduce-scope" class="plugin-anchor" href="#reduce-scope"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] 変数を参照できる範囲を小さくする</h2>
 <p>グローバル変数に限らず、特定の変数を参照できる範囲を小さくするのはよいことです。
 なぜなら、現在のスコープの変数を参照するつもりがグローバル変数を参照したり、その逆も起きることがあるからです。
 あらゆる変数がグローバルスコープにあると、どこでその変数が参照されているのかを把握できなくなります。
@@ -1897,9 +1891,8 @@ JavaScriptでは、新しい関数を定義するとその関数にひもづけ�
 <p>コードの量が増えていくにつれ、人が一度に把握できる量にも限界がやってきます。
 そのため、人が一度に把握できる範囲のサイズに処理をまとめていくことが必要です。
 この問題を解決するアプローチとして、変数を参照できる範囲を小さくするために、処理を関数にまとめるという手法がよく利用されます。</p>
-<h2 id="hoisting-var"><a name="hoisting-var" class="plugin-anchor" href="#hoisting-var"><i class="fa fa-link" aria-hidden="true"></i></a>関数スコープとvarの巻き上げ </h2>
-<!-- textlint-disable eslint -->
-<p>変数宣言には<code>var</code>、<code>let</code>、<code>const</code>が利用できます。
+<h2 id="hoisting-var"><a name="hoisting-var" class="plugin-anchor" href="#hoisting-var"><i class="fa fa-link" aria-hidden="true"></i></a>関数スコープとvarの巻き上げ</h2>
+<!-- textlint-disable eslint --><p>変数宣言には<code>var</code>、<code>let</code>、<code>const</code>が利用できます。
 「<a href="../variables/">変数と宣言</a>」の章において、「<code>let</code>は<code>var</code>を改善したバージョン」と紹介したように、<code>let</code>は<code>var</code>を改善する目的で導入された構文です。<code>const</code>は再代入できないという点以外は<code>let</code>と同じ動作になります。そのため、<code>let</code>が使える場合に<code>var</code>を使う理由はありませんが、既存のコードや既存のライブラリなどでは<code>var</code>が利用されている場面もあるため、<code>var</code>の動作を理解する必要があります。</p>
 <p>まず最初に、<code>let</code>と<code>var</code>で共通する動作を見ていきます。
 <code>let</code>と<code>var</code>どちらも、初期値を指定せずに宣言した変数の評価結果は暗黙的に<code>undefined</code>になります。
@@ -1976,10 +1969,8 @@ x = <span class="hljs-string">"varのx"</span>;
 <p>このように<code>var</code>は<code>let</code>、<code>const</code>とは異なった動作をしています。
 <code>var</code>は巻き上げによりブロックスコープを無視して、宣言部分を自動的に関数スコープの先頭に移動するという予測しにくい問題を持っています。
 この問題のもっとも簡単な回避方法は<code>var</code>を使わないことですが、<code>var</code>を含んだコードではこの動作に気をつける必要があります。</p>
-<!-- textlint-enable eslint -->
-<h2 id="function-declaration-hoisting"><a name="function-declaration-hoisting" class="plugin-anchor" href="#function-declaration-hoisting"><i class="fa fa-link" aria-hidden="true"></i></a>関数宣言と巻き上げ </h2>
-<!-- textlint-disable eslint -->
-<p><code>function</code>キーワードを使った関数宣言も<code>var</code>と同様に、もっとも近い関数またはグローバルスコープの先頭に<strong>巻き上げ</strong>られます。
+<!-- textlint-enable eslint --><h2 id="function-declaration-hoisting"><a name="function-declaration-hoisting" class="plugin-anchor" href="#function-declaration-hoisting"><i class="fa fa-link" aria-hidden="true"></i></a>関数宣言と巻き上げ</h2>
+<!-- textlint-disable eslint --><p><code>function</code>キーワードを使った関数宣言も<code>var</code>と同様に、もっとも近い関数またはグローバルスコープの先頭に<strong>巻き上げ</strong>られます。
 次のコードでは、実際に<code>hello</code>関数を宣言した行より前に関数を呼び出せます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// `hello`関数の宣言より前に呼び出せる</span>
@@ -2002,13 +1993,12 @@ x = <span class="hljs-string">"varのx"</span>;
 <p><code>function</code>キーワードによる関数宣言も巻き上げられます。
 しかし、<code>var</code>による変数宣言の巻き上げとは異なり、問題となることはほとんどありません。
 なぜなら、実際に巻き上げられた関数を呼び出せるためです。</p>
-<p>注意点として、<code>var</code>で宣言された変数へ関数を代入した場合は<code>var</code>のルールで巻き上げられます。
+<p>注意点として、<code>var</code>で宣言された変数へ関数を代入した場合は<code>var</code>のルールで巻き上げられます。</p>
 <!-- textlint-enable eslint -->
 <!-- textlint-disable -->
-そのため、<code>var</code>で変数へ関数を代入する関数式では、<code>hello</code>変数が巻き上げにより<code>undefined</code>となるため呼び出せません（「<a href="../function-declaration/#function-expression">関数と宣言（関数式）</a>」を参照）。
+<p>そのため、<code>var</code>で変数へ関数を代入する関数式では、<code>hello</code>変数が巻き上げにより<code>undefined</code>となるため呼び出せません（「<a href="../function-declaration/#function-expression">関数と宣言（関数式）</a>」を参照）。</p>
 <!-- textlint-enable -->
-<!-- textlint-disable eslint --></p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-disable eslint --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// `hello`変数は巻き上げられ、暗黙的に`undefined`となる</span>
 <span class="hljs-title function_">hello</span>(); <span class="hljs-comment">// =&gt; TypeError: hello is not a function</span>
 
@@ -2017,14 +2007,12 @@ x = <span class="hljs-string">"varのx"</span>;
     <span class="hljs-keyword">return</span> <span class="hljs-string">"Hello"</span>;
 };
 </code></pre>
-<!-- textlint-enable eslint -->
-<h3 id="immediate-function"><a name="immediate-function" class="plugin-anchor" href="#immediate-function"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] 即時実行関数 </h3>
+<!-- textlint-enable eslint --><h3 id="immediate-function"><a name="immediate-function" class="plugin-anchor" href="#immediate-function"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] 即時実行関数</h3>
 <p>即時実行関数（<strong>IIFE</strong>, <em>Immediately-Invoked Function Expression</em>）は、
 グローバルスコープの汚染を避けるために生まれたイディオムです。</p>
 <p>次のように、無名関数を宣言した直後に呼び出すことで、任意の処理を関数のスコープに閉じて実行できます。
 関数スコープを作ることで<code>foo</code>変数は無名関数の外側からはアクセスできません。</p>
-<!-- textlint-disable eslint -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-disable eslint --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// 無名関数を宣言 + 実行を同時に行っている</span>
 (<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
     <span class="hljs-comment">// 関数のスコープ内でfoo変数を宣言している</span>
@@ -2050,8 +2038,7 @@ x = <span class="hljs-string">"varのx"</span>;
 <p>しかしECMAScript 2015で導入された<code>let</code>と<code>const</code>により、ブロックスコープに対して変数宣言できるようになりました。
 そのため、グローバルスコープの汚染を防ぐための即時実行関数は不要です。
 先ほどの即時実行関数は次のように<code>let</code>や<code>const</code>とブロックスコープで置き換えられます。</p>
-<!-- textlint-enable eslint -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-enable eslint --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js">{
     <span class="hljs-comment">// ブロックスコープ内でfoo変数を宣言している</span>
     <span class="hljs-keyword">const</span> foo = <span class="hljs-string">"foo"</span>;
@@ -2060,7 +2047,7 @@ x = <span class="hljs-string">"varのx"</span>;
 <span class="hljs-comment">// foo変数のスコープ外</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-keyword">typeof</span> foo === <span class="hljs-string">"undefined"</span>); <span class="hljs-comment">// =&gt; true</span>
 </code></pre>
-<h2 id="closure"><a name="closure" class="plugin-anchor" href="#closure"><i class="fa fa-link" aria-hidden="true"></i></a>クロージャー </h2>
+<h2 id="closure"><a name="closure" class="plugin-anchor" href="#closure"><i class="fa fa-link" aria-hidden="true"></i></a>クロージャー</h2>
 <p>最後にこの章ではクロージャーと呼ばれる関数とスコープに関わる性質について見ていきます。
 クロージャーとは「外側のスコープにある変数への参照を保持できる」という関数が持つ性質のことです。</p>
 <p>クロージャーは言葉で説明しただけではわかりにくい性質です。
@@ -2094,7 +2081,7 @@ x = <span class="hljs-string">"varのx"</span>;
 </code></pre>
 <p>このように、まるで関数が状態（ここでは1ずつ増える<code>count</code>という値）を持っているように振る舞える仕組みの背景にはクロージャーがあります。
 クロージャーは直感的に理解しにくいため、まずはクロージャーを理解するために必要な「静的スコープ」と「メモリ管理の仕組み」について見ていきます。</p>
-<h3 id="static-scope"><a name="static-scope" class="plugin-anchor" href="#static-scope"><i class="fa fa-link" aria-hidden="true"></i></a>静的スコープ </h3>
+<h3 id="static-scope"><a name="static-scope" class="plugin-anchor" href="#static-scope"><i class="fa fa-link" aria-hidden="true"></i></a>静的スコープ</h3>
 <p>クロージャーを理解するために、今まで意識してこなかったスコープの性質について見ていきます。
 JavaScriptのスコープには、どの識別子がどの変数を参照するかが静的に決定されるという性質があります。
 つまり、コードを実行する前にどの識別子がどの変数を参照しているかがわかるということです。</p>
@@ -2127,7 +2114,7 @@ JavaScriptのスコープには、どの識別子がどの変数を参照する�
 <p>つまり、<code>printX</code>関数中に書かれた<code>x</code>という識別子は、<code>run</code>関数の実行とは関係なく、静的に＊1で定義された変数<code>x</code>を参照することが決定されます。
 このように、どの識別子がどの変数を参照しているかを静的に決定する性質を<strong>静的スコープ</strong>と呼びます。</p>
 <p>この静的スコープの仕組みは<code>function</code>キーワードを使った関数宣言、メソッド、Arrow Functionなどすべての関数で共通する性質です。</p>
-<h3 id="dynamic-scope"><a name="dynamic-scope" class="plugin-anchor" href="#dynamic-scope"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] 動的スコープ </h3>
+<h3 id="dynamic-scope"><a name="dynamic-scope" class="plugin-anchor" href="#dynamic-scope"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] 動的スコープ</h3>
 <p>JavaScriptは静的スコープです。
 しかし、動的スコープという呼び出し元により識別子がどの変数を参照するかが変わる仕組みを持つ言語もあります。</p>
 <p>次のコードは、動的スコープの動きを説明する<strong>疑似的な言語のコード例</strong>です。
@@ -2151,11 +2138,12 @@ fn run() {
 
 printX(); // ここでは 10 が出力される
 run(); // ここでは 20 が出力される
-</code></pre><p>このように関数呼び出し時に呼び出し元のスコープの変数を参照する仕組みを<strong>動的スコープ</strong>と呼びます。</p>
+</code></pre>
+<p>このように関数呼び出し時に呼び出し元のスコープの変数を参照する仕組みを<strong>動的スコープ</strong>と呼びます。</p>
 <p>JavaScriptは変数や関数の参照先は静的スコープで決まるため、上記のような動的スコープではありません。
 しかし、JavaScriptでも<code>this</code>という特別なキーワードだけは、呼び出し元によって動的に参照先が変わります。
 <code>this</code>というキーワードについては次の章で解説します。</p>
-<h2 id="memory-management"><a name="memory-management" class="plugin-anchor" href="#memory-management"><i class="fa fa-link" aria-hidden="true"></i></a>メモリ管理の仕組み </h2>
+<h2 id="memory-management"><a name="memory-management" class="plugin-anchor" href="#memory-management"><i class="fa fa-link" aria-hidden="true"></i></a>メモリ管理の仕組み</h2>
 <p>プログラミング言語は、使わなくなった変数やデータを解放する仕組みを持っています。
 なぜなら、変数や関数を定義すると定義されたデータはメモリ上に確保されますが、ハードウェアのメモリは有限だからです。
 そのため、メモリからデータがあふれないように、必要なタイミングで不要なデータをメモリから解放する必要があります。</p>
@@ -2208,15 +2196,14 @@ x = <span class="hljs-string">"after text"</span>;
 </code></pre>
 <p>つまり、関数の実行が終了したことと関数内で定義したデータの解放のタイミングは直接関係ないことがわかります。
 そのデータがメモリ上から解放されるかどうかはあくまで、そのデータが参照されているかによって決定されます。</p>
-<h3 id="why-closure-work"><a name="why-closure-work" class="plugin-anchor" href="#why-closure-work"><i class="fa fa-link" aria-hidden="true"></i></a>クロージャーがなぜ動くのか </h3>
+<h3 id="why-closure-work"><a name="why-closure-work" class="plugin-anchor" href="#why-closure-work"><i class="fa fa-link" aria-hidden="true"></i></a>クロージャーがなぜ動くのか</h3>
 <p>ここまでで「静的スコープ」と「メモリ管理の仕組み」について説明してきました。</p>
 <ul>
 <li>静的スコープ: ある変数がどの値を参照するかは静的に決まる</li>
 <li>メモリ管理の仕組み: 参照されなくなったデータはガベージコレクションにより解放される</li>
 </ul>
-<p>クロージャーとはこの２つの仕組みを利用して、関数内から特定の変数を参照し続けることで関数が状態を持てる仕組みのことを言います。
-<!-- クロージャーは関数閉包と呼ばれることがありますが、関数の内側に変数を閉じ込めることで、まるで関数が状態（変数）を持っているように見えます。 --></p>
-<p>最初にクロージャーの例として紹介した<code>createCounter</code>関数の例を改めて見てみましょう。</p>
+<p>クロージャーとはこの２つの仕組みを利用して、関数内から特定の変数を参照し続けることで関数が状態を持てる仕組みのことを言います。</p>
+<!-- クロージャーは関数閉包と呼ばれることがありますが、関数の内側に変数を閉じ込めることで、まるで関数が状態（変数）を持っているように見えます。 --><p>最初にクロージャーの例として紹介した<code>createCounter</code>関数の例を改めて見てみましょう。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">createCounter</span> = (<span class="hljs-params"></span>) =&gt; {
     <span class="hljs-keyword">let</span> count = <span class="hljs-number">0</span>;
@@ -2238,8 +2225,7 @@ x = <span class="hljs-string">"after text"</span>;
 <li><code>myCounter</code>変数は<code>increment</code>関数を経由して<code>count</code>変数を参照している</li>
 <li><code>myCounter</code>変数を実行した後も<code>count</code>変数への参照は保たれている</li>
 </ul>
-<!-- 参照の方向の図 -->
-<blockquote>
+<!-- 参照の方向の図 --><blockquote>
 <p><code>myCounter</code> → <code>increment</code> → <code>count</code></p>
 </blockquote>
 <p><code>count</code>変数を参照するものがいるため、<code>count</code>変数は自動的に解放されません。
@@ -2267,7 +2253,7 @@ x = <span class="hljs-string">"after text"</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">countUp</span>()); <span class="hljs-comment">// =&gt; 1</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">newCountUp</span>()); <span class="hljs-comment">// =&gt; 1</span>
 </code></pre>
-<h3 id="closure-usecase"><a name="closure-usecase" class="plugin-anchor" href="#closure-usecase"><i class="fa fa-link" aria-hidden="true"></i></a>クロージャーの用途 </h3>
+<h3 id="closure-usecase"><a name="closure-usecase" class="plugin-anchor" href="#closure-usecase"><i class="fa fa-link" aria-hidden="true"></i></a>クロージャーの用途</h3>
 <p>クロージャーはさまざまな用途に利用されますが、次のような用途で利用されることが多いです。</p>
 <ul>
 <li>関数に状態を持たせる手段として</li>
@@ -2307,11 +2293,10 @@ x = <span class="hljs-string">"after text"</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">greaterThan5</span>(<span class="hljs-number">6</span>)); <span class="hljs-comment">// =&gt; true</span>
 </code></pre>
 <!-- textlint-disable -->
-<p>クロージャーは、変数が参照する値が静的に決まる静的スコープという性質とデータは参照されていれば保持されるという2つの性質によって成り立っています。
-<!-- textlint-enable --></p>
-<p>JavaScriptには、関数を短く定義できるArrow Functionや高階関数であるArrayの<code>forEach</code>メソッドなどクロージャーを自然と利用しやすい環境があります。
+<p>クロージャーは、変数が参照する値が静的に決まる静的スコープという性質とデータは参照されていれば保持されるという2つの性質によって成り立っています。</p>
+<!-- textlint-enable --><p>JavaScriptには、関数を短く定義できるArrow Functionや高階関数であるArrayの<code>forEach</code>メソッドなどクロージャーを自然と利用しやすい環境があります。
 関数を理解する上ではクロージャーを理解することが大切です。</p>
-<h3 id="closure-vs-function-object"><a name="closure-vs-function-object" class="plugin-anchor" href="#closure-vs-function-object"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] 状態を持つ関数オブジェクト </h3>
+<h3 id="closure-vs-function-object"><a name="closure-vs-function-object" class="plugin-anchor" href="#closure-vs-function-object"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] 状態を持つ関数オブジェクト</h3>
 <p>JavaScriptでは関数はオブジェクトの一種です。オブジェクトであるため直接プロパティに値を代入できます。
 そのため、クロージャーを使わなくても、次のように関数にプロパティとして状態を持たせることが可能です。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2342,7 +2327,7 @@ countUp.<span class="hljs-property">count</span> = <span class="hljs-number">0</
 countUp.<span class="hljs-property">count</span> = <span class="hljs-number">10</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">countUp</span>()); <span class="hljs-comment">// =&gt; 11</span>
 </code></pre>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では関数を中心にスコープについて学びました。</p>
 <ul>
 <li>関数やブロックはスコープを持つ</li>
@@ -2388,7 +2373,7 @@ countUp.<span class="hljs-property">count</span> = <span class="hljs-number">10<
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"スコープという変数などを参照できる範囲を決める概念を紹介します。ブロックスコープや関数スコープなどがどのような働きをしているのかや複数のスコープが重なったときにどのように変数の参照先が決まるのかを紹介します。また、スコープに関係する動作としてクロージャーという性質を紹介します。","sponsors":[],"title":"関数とスコープ","level":"1.3.18","depth":2,"next":{"title":"関数とthis","level":"1.3.19","depth":2,"path":"basic/function-this/README.md","ref":"./basic/function-this/README.md","articles":[]},"previous":{"title":"ラッパーオブジェクト","level":"1.3.17","depth":2,"path":"basic/wrapper-object/README.md","ref":"./basic/wrapper-object/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/function-scope/README.md","mtime":"2026-11-22T12:00:03.737Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"スコープという変数などを参照できる範囲を決める概念を紹介します。ブロックスコープや関数スコープなどがどのような働きをしているのかや複数のスコープが重なったときにどのように変数の参照先が決まるのかを紹介します。また、スコープに関係する動作としてクロージャーという性質を紹介します。","sponsors":[],"title":"関数とスコープ","level":"1.3.18","depth":2,"next":{"title":"関数とthis","level":"1.3.19","depth":2,"path":"basic/function-this/README.md","ref":"./basic/function-this/README.md","articles":[]},"previous":{"title":"ラッパーオブジェクト","level":"1.3.17","depth":2,"path":"basic/wrapper-object/README.md","ref":"./basic/wrapper-object/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/function-scope/README.md","mtime":"2026-11-29T12:23:09.349Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

@@ -6,7 +6,7 @@
         <title>Math · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="数学的な定数や関数を提供するビルトインオブジェクトのMathを紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,9 +1596,9 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="math"><a name="math" class="plugin-anchor" href="#math"><i class="fa fa-link" aria-hidden="true"></i></a>Math </h1>
+                                <html><head></head><body><h1 id="math"><a name="math" class="plugin-anchor" href="#math"><i class="fa fa-link" aria-hidden="true"></i></a>Math</h1>
 <p>この章では、JavaScriptで数学的な定数と関数を提供するビルトインオブジェクトである<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Math" target="_blank">Math</a>について学びます。</p>
-<h2 id="math-object"><a name="math-object" class="plugin-anchor" href="#math-object"><i class="fa fa-link" aria-hidden="true"></i></a>Mathオブジェクト </h2>
+<h2 id="math-object"><a name="math-object" class="plugin-anchor" href="#math-object"><i class="fa fa-link" aria-hidden="true"></i></a>Mathオブジェクト</h2>
 <p><code>Math</code>オブジェクトはビルトインオブジェクトですが、コンストラクタではありません。
 つまり<code>Math</code>オブジェクトはインスタンスを作らず、
 すべての定数や関数は<code>Math</code>オブジェクトの静的なプロパティやメソッドとして提供されています。
@@ -1612,7 +1612,7 @@
 <p>三角関数をはじめとした多くの関数や定数が<code>Math</code>オブジェクトから提供されています。
 この章ではそれらのうちよく使われるものについてユースケースを交えて紹介します。
 網羅的な解説については<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Math" target="_blank">MDNのリファレンス</a>を参照してください。</p>
-<h3 id="create-random-number"><a name="create-random-number" class="plugin-anchor" href="#create-random-number"><i class="fa fa-link" aria-hidden="true"></i></a>乱数を生成する </h3>
+<h3 id="create-random-number"><a name="create-random-number" class="plugin-anchor" href="#create-random-number"><i class="fa fa-link" aria-hidden="true"></i></a>乱数を生成する</h3>
 <p><code>Math</code>オブジェクトの主な用途のひとつは、<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Math/random" target="_blank">Math.random</a>メソッドによる乱数の生成です。
 <code>Math.random</code>静的メソッドは、0以上1未満の範囲内で、疑似ランダムな浮動小数点数を返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1630,7 +1630,7 @@
 <span class="hljs-comment">// 1以上5未満の浮動小数点数を返す</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">getRandom</span>(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>));
 </code></pre>
-<h3 id="compare-number"><a name="compare-number" class="plugin-anchor" href="#compare-number"><i class="fa fa-link" aria-hidden="true"></i></a>数値の大小を比較する </h3>
+<h3 id="compare-number"><a name="compare-number" class="plugin-anchor" href="#compare-number"><i class="fa fa-link" aria-hidden="true"></i></a>数値の大小を比較する</h3>
 <p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Math/max" target="_blank">Math.max</a>メソッドは引数として渡された複数の数値のうち、最大のものを返します。
 同様に、<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Math/min" target="_blank">Math.min</a>メソッドは引数として渡された複数の数値のうち、最小のものを返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1644,7 +1644,7 @@
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">max</span>(...numbers)); <span class="hljs-comment">// =&gt; 5</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">min</span>(...numbers)); <span class="hljs-comment">// =&gt; 1</span>
 </code></pre>
-<h3 id="convert-to-integer"><a name="convert-to-integer" class="plugin-anchor" href="#convert-to-integer"><i class="fa fa-link" aria-hidden="true"></i></a>数値を整数にする </h3>
+<h3 id="convert-to-integer"><a name="convert-to-integer" class="plugin-anchor" href="#convert-to-integer"><i class="fa fa-link" aria-hidden="true"></i></a>数値を整数にする</h3>
 <p><code>Math</code>オブジェクトには数値を整数に丸めるためのメソッドがいくつかあります。
 代表的なものは、小数点以下を切り捨てる<code>Math.floor</code>静的メソッド、小数点以下を切り上げる<code>Math.ceil</code>静的メソッド、そして四捨五入する<code>Math.round</code>静的メソッドです。</p>
 <p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Math/floor" target="_blank">Math.floor</a>メソッドは、引数として渡した数以下で最大の整数を返します。このような関数は<strong>床関数</strong>と呼ばれます。
@@ -1672,7 +1672,7 @@
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">trunc</span>(<span class="hljs-number">1.3</span>)); <span class="hljs-comment">// =&gt; 1</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">trunc</span>(-<span class="hljs-number">1.3</span>)); <span class="hljs-comment">// =&gt; -1</span>
 </code></pre>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では、<code>Math</code>オブジェクトについて学びました。
 紹介したメソッドは<code>Math</code>オブジェクトの一部にすぎないため、そのほかにもメソッドが用意されています。</p>
 <ul>
@@ -1710,7 +1710,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"数学的な定数や関数を提供するビルトインオブジェクトのMathを紹介します。","sponsors":[],"title":"Math","level":"1.3.27","depth":2,"next":{"title":"ECMAScriptモジュール","level":"1.3.28","depth":2,"path":"basic/module/README.md","ref":"./basic/module/README.md","articles":[]},"previous":{"title":"Date","level":"1.3.26","depth":2,"path":"basic/date/README.md","ref":"./basic/date/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/math/README.md","mtime":"2026-11-22T12:00:03.741Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"数学的な定数や関数を提供するビルトインオブジェクトのMathを紹介します。","sponsors":[],"title":"Math","level":"1.3.27","depth":2,"next":{"title":"ECMAScriptモジュール","level":"1.3.28","depth":2,"path":"basic/module/README.md","ref":"./basic/module/README.md","articles":[]},"previous":{"title":"Date","level":"1.3.26","depth":2,"path":"basic/date/README.md","ref":"./basic/date/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/math/README.md","mtime":"2026-11-29T12:23:09.352Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

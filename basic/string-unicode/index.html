@@ -6,7 +6,7 @@
         <title>文字列とUnicode · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptが採用している文字コードであるUnicodeと関連するStringのメソッドについて紹介します。Stringのメソッドや文字列を扱う上で、UTF-16でエンコードされていることを意識する場面について紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="string-unicode"><a name="string-unicode" class="plugin-anchor" href="#string-unicode"><i class="fa fa-link" aria-hidden="true"></i></a>文字列とUnicode </h1>
+                                <html><head></head><body><h1 id="string-unicode"><a name="string-unicode" class="plugin-anchor" href="#string-unicode"><i class="fa fa-link" aria-hidden="true"></i></a>文字列とUnicode</h1>
 <p>「<a href="../string/">文字列</a>」の章で紹介したように、JavaScriptは文字コードとしてUnicodeを採用し、エンコード方式としてUTF-16を採用しています。
 このUTF-16を採用しているのは、あくまでJavaScriptの内部で文字列を扱う際の文字コード（内部コード）です。
 そのため、コードを書いたファイル自体の文字コード（外部コード）は、UTF-8のようにUTF-16以外の文字コードであっても問題ありません。</p>
@@ -1607,7 +1607,7 @@
 また、Unicode自体もECMAScriptと同じように歴史がある仕様であり、Unicodeのすべてを紹介するには膨大な文字列が必要になります。
 そのため、この章はJavaScriptにおけるUnicodeとUTF-16に話を限定しています。</p>
 <p>Unicodeの歴史を含めた文字コード自体について詳しく知りたい方は「<a href="https://gihyo.jp/book/2019/978-4-297-10291-3" target="_blank">プログラマのための文字コード技術入門</a>」や「<a href="https://www.amazon.co.jp/dp/4899772939" target="_blank">文字コード「超」研究</a>」等を参照してください。</p>
-<h2 id="code-point"><a name="code-point" class="plugin-anchor" href="#code-point"><i class="fa fa-link" aria-hidden="true"></i></a>Code Point </h2>
+<h2 id="code-point"><a name="code-point" class="plugin-anchor" href="#code-point"><i class="fa fa-link" aria-hidden="true"></i></a>Code Point</h2>
 <p>Unicodeはすべての文字（制御文字などの画面に表示されない文字も含む）に対してIDを定義する目的で策定されている仕様です。
 この「文字」に対する「一意のID」のことを<strong>Code Point</strong>（符号位置）と呼びます。</p>
 <p>Code Pointを扱うメソッドの多くは、ECMAScript 2015で追加されています。
@@ -1637,7 +1637,7 @@ Numberの<code>toString</code>メソッドの引数に基数となる<code>16</c
 <span class="hljs-comment">// Unicodeエスケープで"あ"を表現できる</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"\u{3042}"</span>); <span class="hljs-comment">// =&gt; "あ"</span>
 </code></pre>
-<h2 id="code-point-is-not-code-unit"><a name="code-point-is-not-code-unit" class="plugin-anchor" href="#code-point-is-not-code-unit"><i class="fa fa-link" aria-hidden="true"></i></a>Code PointとCode Unitの違い </h2>
+<h2 id="code-point-is-not-code-unit"><a name="code-point-is-not-code-unit" class="plugin-anchor" href="#code-point-is-not-code-unit"><i class="fa fa-link" aria-hidden="true"></i></a>Code PointとCode Unitの違い</h2>
 <p>Code Point（符号位置）について紹介しましたが、JavaScriptの文字列の構成要素はUTF-16で変換されたCode Unit（符号単位）です（詳細は「<a href="../string/">文字列</a>」の章を参照）。
 ある範囲の文字列については、Code Point（符号位置）とCode Unit（符号単位）は結果として同じ値となります。</p>
 <p>次のコードでは、<code>アオイ</code>という文字列の各要素をCode PointとCode Unitとして表示しています。
@@ -1697,7 +1697,7 @@ Numberの<code>toString</code>メソッドの引数に基数となる<code>16</c
 <p>ある1つの文字に対応するIDであるCode Pointを、16ビット（2バイト）のCode Unitで表現するのがUTF-16というエンコード方式です。しかし、16ビット（2バイト）で表現できる範囲は、65536種類（2の16乗）です。
 現在、Unicodeに登録されているCode Pointは10万種類を超えているため、すべての文字とCode Unitを1対1の関係で表すことができません。</p>
 <p>このような場合に、UTF-16では2つのCode Unitの組み合わせ（合計4バイト）で1つの文字（1つのCode Point）を表現します。この仕組みを<strong>サロゲートペア</strong>と呼びます。</p>
-<h2 id="surrogate-pair"><a name="surrogate-pair" class="plugin-anchor" href="#surrogate-pair"><i class="fa fa-link" aria-hidden="true"></i></a>サロゲートペア </h2>
+<h2 id="surrogate-pair"><a name="surrogate-pair" class="plugin-anchor" href="#surrogate-pair"><i class="fa fa-link" aria-hidden="true"></i></a>サロゲートペア</h2>
 <p>サロゲートペアでは、2つのCode Unitの組み合わせ（合計4バイト）で1つの文字（1つのCode Point）を表現します。UTF-16では、次の範囲をサロゲートペアに利用する領域としています。</p>
 <ul>
 <li><code>\uD800</code>～<code>\uDBFF</code>：上位サロゲートの範囲</li>
@@ -1735,7 +1735,7 @@ Code Unitのエスケープシーケンス（<code>\uXXXX</code>）を2つ並べ
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"🍎"</span>.<span class="hljs-property">length</span>); <span class="hljs-comment">// =&gt; 2</span>
 </code></pre>
 <p>このような場合には、文字列をCode Pointごとに処理することを考える必要があります。</p>
-<h2 id="handle-code-point"><a name="handle-code-point" class="plugin-anchor" href="#handle-code-point"><i class="fa fa-link" aria-hidden="true"></i></a>Code Pointを扱う </h2>
+<h2 id="handle-code-point"><a name="handle-code-point" class="plugin-anchor" href="#handle-code-point"><i class="fa fa-link" aria-hidden="true"></i></a>Code Pointを扱う</h2>
 <p>文字列をCode Pointが順番に並んだものとして扱うには、Code Pointに対応したメソッドなどを利用する必要があります。</p>
 <p>ES2015から文字列をCode Pointごとに扱うメソッドや構文が追加されています。
 次に紹介するものは、文字列をCode Pointごとに扱います。</p>
@@ -1745,7 +1745,7 @@ Code Unitのエスケープシーケンス（<code>\uXXXX</code>）を2つ並べ
 <li>文字列のIteratorを扱うもの（Destructuring、<code>for...of</code>、<code>Array.from</code>静的メソッドなど）</li>
 </ul>
 <p>これらのCode Pointを扱う処理と具体的な使い方を見ていきます。</p>
-<h3 id="regexp-unicode"><a name="regexp-unicode" class="plugin-anchor" href="#regexp-unicode"><i class="fa fa-link" aria-hidden="true"></i></a>正規表現の<code>.</code>とUnicode </h3>
+<h3 id="regexp-unicode"><a name="regexp-unicode" class="plugin-anchor" href="#regexp-unicode"><i class="fa fa-link" aria-hidden="true"></i></a>正規表現の<code>.</code>とUnicode</h3>
 <p>ES2015では、正規表現に<code>u</code>（Unicode）フラグが追加されました。
 この<code>u</code>フラグをつけた正規表現は、文字列をCode Pointが順番に並んだものとして扱います。</p>
 <p>具体的に<code>u</code>フラグの有無による<code>.</code>（改行文字以外のどの1文字にもマッチする特殊文字）の動作の違いを見ていきます。</p>
@@ -1769,8 +1769,7 @@ Code Unitのエスケープシーケンス（<code>\uXXXX</code>）を2つ並べ
 </code></pre>
 <p>基本的には正規表現に<code>u</code>フラグをつけて問題となるケースは少ないはずです。
 なぜなら、サロゲートペアの片方だけにマッチしたい正規表現を書くケースはまれであるためです。</p>
-<!-- TODO: この文いらない可能性高い -->
-<h3 id="count-of-code-points"><a name="count-of-code-points" class="plugin-anchor" href="#count-of-code-points"><i class="fa fa-link" aria-hidden="true"></i></a>Code Pointの数を数える </h3>
+<!-- TODO: この文いらない可能性高い --><h3 id="count-of-code-points"><a name="count-of-code-points" class="plugin-anchor" href="#count-of-code-points"><i class="fa fa-link" aria-hidden="true"></i></a>Code Pointの数を数える</h3>
 <p>Stringの<code>length</code>プロパティは、文字列を構成するCode Unitの個数を表すプロパティです。
 そのためサロゲートペアを含む文字列では、<code>length</code>の結果が見た目より大きな値となる場合があります。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1795,8 +1794,7 @@ iterableオブジェクトとは<code>Symbol.iterator</code>という特別な�
 <p>しかし、Code Pointの数を数えた場合でも、直感的な結果にならない場合もあります。
 なぜなら、Code Pointには制御文字などの視覚的に見えないものも定義されているためです。
 そのため、文字として数えたくないものは無視するなど、視覚的な<strong>文字列の長さ</strong>を数えるにはさらなる工夫が必要になります。</p>
-<!-- TODO: Intl.Segmenter を使った方法について言及するにはIntl自体の紹介が必要 -->
-<h3 id="loop-each-code-point"><a name="loop-each-code-point" class="plugin-anchor" href="#loop-each-code-point"><i class="fa fa-link" aria-hidden="true"></i></a>Code Pointごとに反復処理をする </h3>
+<!-- TODO: Intl.Segmenter を使った方法について言及するにはIntl自体の紹介が必要 --><h3 id="loop-each-code-point"><a name="loop-each-code-point" class="plugin-anchor" href="#loop-each-code-point"><i class="fa fa-link" aria-hidden="true"></i></a>Code Pointごとに反復処理をする</h3>
 <p>先ほど紹介した<code>Array.from</code>静的メソッドを使えば、文字列をCode Pointで区切った文字の配列へと変換できます。
 配列にすれば、あとは「<a href="../loop/">ループと反復処理</a>」の章で学んだ方法を使って、Code Pointごとに反復処理ができます。</p>
 <p>次のコードでは、文字列中に登場する<code>🍎</code>の個数を数えています。
@@ -1826,7 +1824,7 @@ iterableオブジェクトとは<code>Symbol.iterator</code>という特別な�
 }
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">countOfCodePoints</span>(<span class="hljs-string">"🍎🍇🍎🥕🍒"</span>, <span class="hljs-string">"🍎"</span>)); <span class="hljs-comment">// =&gt; 2</span>
 </code></pre>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>終わりに </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>終わりに</h2>
 <p>この章では、文字列とUnicodeの関係について簡潔に紹介しました。
 Unicodeにはこの章で紹介しきれなかった表現もあります。
 また、JavaScriptにはUnicodeをキレイに扱うAPIが用意されているとは言い切れない部分もあります。</p>
@@ -1865,7 +1863,7 @@ Unicodeにはこの章で紹介しきれなかった表現もあります。
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptが採用している文字コードであるUnicodeと関連するStringのメソッドについて紹介します。Stringのメソッドや文字列を扱う上で、UTF-16でエンコードされていることを意識する場面について紹介します。","sponsors":[],"title":"文字列とUnicode","level":"1.3.16","depth":2,"next":{"title":"ラッパーオブジェクト","level":"1.3.17","depth":2,"path":"basic/wrapper-object/README.md","ref":"./basic/wrapper-object/README.md","articles":[]},"previous":{"title":"文字列","level":"1.3.15","depth":2,"path":"basic/string/README.md","ref":"./basic/string/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/string-unicode/README.md","mtime":"2026-11-22T12:00:03.745Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptが採用している文字コードであるUnicodeと関連するStringのメソッドについて紹介します。Stringのメソッドや文字列を扱う上で、UTF-16でエンコードされていることを意識する場面について紹介します。","sponsors":[],"title":"文字列とUnicode","level":"1.3.16","depth":2,"next":{"title":"ラッパーオブジェクト","level":"1.3.17","depth":2,"path":"basic/wrapper-object/README.md","ref":"./basic/wrapper-object/README.md","articles":[]},"previous":{"title":"文字列","level":"1.3.15","depth":2,"path":"basic/string/README.md","ref":"./basic/string/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/string-unicode/README.md","mtime":"2026-11-29T12:23:09.356Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

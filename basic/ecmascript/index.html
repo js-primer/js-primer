@@ -6,7 +6,7 @@
         <title>ECMAScript · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptの仕様であるECMAScriptについてを紹介します。ECMAScriptの歴史や仕様策定がどのようなプロセスで行われているかを紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,13 +1596,13 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="ecmascript"><a name="ecmascript" class="plugin-anchor" href="#ecmascript"><i class="fa fa-link" aria-hidden="true"></i></a>ECMAScript </h1>
+                                <html><head></head><body><h1 id="ecmascript"><a name="ecmascript" class="plugin-anchor" href="#ecmascript"><i class="fa fa-link" aria-hidden="true"></i></a>ECMAScript</h1>
 <p>ここまでJavaScriptの基本文法について見てきましたが、その文法を定めるECMAScriptという仕様自体がどのように変化していくのかを見ていきましょう。</p>
 <p>ECMAScriptは<a href="https://www.ecma-international.org/" title="Ecma International" target="_blank">Ecma International</a>という団体によって標準化されている仕様です。
 Ecma InternationalはECMAScript以外にもC#やDartなどの標準化作業をしています。
 Ecma Internationalの中のTechnical Committee 39（TC39）という技術委員会が中心となって、ECMAScript仕様について議論しています。
 この技術委員会はMicrosoft、Mozilla、Google、AppleといったブラウザベンダーやECMAScriptに関心のある企業などによって構成されます。</p>
-<h2 id="history"><a name="history" class="plugin-anchor" href="#history"><i class="fa fa-link" aria-hidden="true"></i></a>ECMAScriptのバージョンの歴史 </h2>
+<h2 id="history"><a name="history" class="plugin-anchor" href="#history"><i class="fa fa-link" aria-hidden="true"></i></a>ECMAScriptのバージョンの歴史</h2>
 <p>ここで、簡単にECMAScriptのバージョンの歴史を振り返ってみましょう。</p>
 <table>
 <thead>
@@ -1611,8 +1611,7 @@ Ecma Internationalの中のTechnical Committee 39（TC39）という技術委員
 <th>リリース時期</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>1</td>
 <td>1997年6月</td>
 </tr>
@@ -1650,14 +1649,12 @@ Ecma Internationalの中のTechnical Committee 39（TC39）という技術委員
 </tr>
 <tr>
 <td>以降毎年リリース</td>
+<td></td>
 </tr>
-</tbody>
-</table>
-<!-- textlint-disable -->
-<p>ES5.1からES2015がでるまで4年もの歳月がかかっているのに対して、ES2015以降は毎年リリースされています。
+</tbody></table>
+<!-- textlint-disable --><p>ES5.1からES2015がでるまで4年もの歳月がかかっているのに対して、ES2015以降は毎年リリースされています。
 毎年安定したリリースを行えるようになったのは、ES2015以降に仕様策定プロセスの変更が行われたためです。</p>
-<!-- textlint-enable -->
-<h2 id="living-standard"><a name="living-standard" class="plugin-anchor" href="#living-standard"><i class="fa fa-link" aria-hidden="true"></i></a>Living StandardとなるECMAScript </h2>
+<!-- textlint-enable --><h2 id="living-standard"><a name="living-standard" class="plugin-anchor" href="#living-standard"><i class="fa fa-link" aria-hidden="true"></i></a>Living StandardとなるECMAScript</h2>
 <p>現在、ECMAScriptの仕様書のドラフトはGitHub上の<a href="https://github.com/tc39/ecma262" title="tc39/ecma262: Status, process, and documents for ECMA262" target="_blank">tc39/ecma262</a>で管理されており、日々更新されています。
 そのため、本当の意味での最新のECMAScript仕様は<a href="https://tc39.es/ecma262/" target="_blank">https://tc39.es/ecma262/</a>となります。
 このように更新ごとにバージョン番号をつけずに、常に最新版を公開する仕様のことを<strong>Living Standard</strong>と呼びます。</p>
@@ -1665,7 +1662,7 @@ Ecma Internationalの中のTechnical Committee 39（TC39）という技術委員
 このバージョンつきECMAScriptは、毎年決まった時期のドラフトを元にしたスナップショットのようなものです。</p>
 <p>ブラウザなどに実際にJavaScriptとして実装される際には、Living StandardのECMAScriptを参照しています。
 これは、ブラウザ自体も日々更新されるものであり、決まった時期にしかリリースされないバージョンつきよりもLiving Standardのほうが適切であるためです。</p>
-<h2 id="specification-process"><a name="specification-process" class="plugin-anchor" href="#specification-process"><i class="fa fa-link" aria-hidden="true"></i></a>仕様策定のプロセス </h2>
+<h2 id="specification-process"><a name="specification-process" class="plugin-anchor" href="#specification-process"><i class="fa fa-link" aria-hidden="true"></i></a>仕様策定のプロセス</h2>
 <p>ES2015以前はすべての仕様の合意が取れるまで延々と議論を続け、すべてが決まってからリリースされていました。
 そのため、ES2015がリリースされるまでには長い時間がかかり、言語の進化が停滞していました。
 この問題を解消するために、TC39は毎年リリースする形へとECMAScriptの策定プロセスを変更しました。</p>
@@ -1681,8 +1678,7 @@ ES2016以降では、次のような仕様策定のプロセスで議論を進�
 <th>ステージの概要</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td style="text-align:center">0</td>
 <td>アイデアの段階</td>
 </tr>
@@ -1706,8 +1702,7 @@ ES2016以降では、次のような仕様策定のプロセスで議論を進�
 <td style="text-align:center">4</td>
 <td>仕様策定が完了し、2つ以上の実装が存在している<br></br>正式にECMAScriptにマージできる段階</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>元々は、<code>0</code>/<code>1</code>/<code>2</code>/<code>3</code>/<code>4</code>の5段階でしたが、2023年に<code>2.7</code>が追加されています。
 これは、ブラウザが実装しはじめて見つかる問題などによりステージ2と3を行き来してしまうことがあったためです。
 そのため、実装の前のテストと検証のためのステージとして<code>2.7</code>が追加されました。</p>
@@ -1726,7 +1721,7 @@ ES4ではECMAScriptに多くの変更を入れることを試みましたが、T
 別の代替プロポーザルが出た場合や後方互換性を保てない場合などにプロポーザルの策定を中断する場合があります。
 しかし、この場合でもプロポーザルという単位であるため策定作業の無駄は最小限で済みます。
 このようにモジュール化されたプロポーザルは入れ替えがしやすいという性質もあります。</p>
-<h2 id="try-proposal"><a name="try-proposal" class="plugin-anchor" href="#try-proposal"><i class="fa fa-link" aria-hidden="true"></i></a>プロポーザルの機能を試す </h2>
+<h2 id="try-proposal"><a name="try-proposal" class="plugin-anchor" href="#try-proposal"><i class="fa fa-link" aria-hidden="true"></i></a>プロポーザルの機能を試す</h2>
 <p>ECMAScriptの策定プロセスのステージ4に「2つ以上の実装が存在している」という項目があります。
 そのためブラウザのJavaScriptエンジンには、策定中のプロポーザルが実装されている場合があります。
 多くの場合は試験的なフラグつきで実装されておりフラグを有効化することで、試すことができるようになっています。</p>
@@ -1748,20 +1743,19 @@ Polyfillを提供するものとしては<a href="https://github.com/zloirock/co
 また、PolyfillやTranspilerといった手段で、タグづけされたECMAScript 20XXがリリースされる前にその機能が利用できることも多いです。
 ECMAScriptのバージョンとしてES6ではなくES2015のように西暦をバージョンとして使うようになったのも、Living Standardを意識しての試みです。
 
--->
-<h2 id="meaning-specification-process"><a name="meaning-specification-process" class="plugin-anchor" href="#meaning-specification-process"><i class="fa fa-link" aria-hidden="true"></i></a>仕様や策定プロセスを知る意味 </h2>
+--><h2 id="meaning-specification-process"><a name="meaning-specification-process" class="plugin-anchor" href="#meaning-specification-process"><i class="fa fa-link" aria-hidden="true"></i></a>仕様や策定プロセスを知る意味</h2>
 <p>こうしたECMAScriptという仕様や策定プロセスを知る意味は何があるのでしょうか？　主に次のような理由で知る意味があると考えています。</p>
 <ul>
 <li>言語を学ぶため</li>
 <li>言語が進化しているため</li>
 <li>情報の正しい状態を調べるため</li>
 </ul>
-<h3 id="to-learn"><a name="to-learn" class="plugin-anchor" href="#to-learn"><i class="fa fa-link" aria-hidden="true"></i></a>言語を学ぶため </h3>
+<h3 id="to-learn"><a name="to-learn" class="plugin-anchor" href="#to-learn"><i class="fa fa-link" aria-hidden="true"></i></a>言語を学ぶため</h3>
 <p>もっとも単純な理由はJavaScriptという言語そのものを学ぶためです。
 言語の詳細を知りたい場合にはECMAScriptという仕様を参照できます。</p>
 <p>しかしながら、JavaScriptの言語機能に関しては<a href="https://developer.mozilla.org/ja/" title="MDN Web Docs" target="_blank">MDN Web Docs</a>という優れたリファレンスサイトなどがあります。
 そのため、使い方を覚えたいなどの範囲ではECMAScriptの仕様そのものを参照する機会は少ないでしょう。</p>
-<h3 id="to-progress"><a name="to-progress" class="plugin-anchor" href="#to-progress"><i class="fa fa-link" aria-hidden="true"></i></a>言語が進化しているため </h3>
+<h3 id="to-progress"><a name="to-progress" class="plugin-anchor" href="#to-progress"><i class="fa fa-link" aria-hidden="true"></i></a>言語が進化しているため</h3>
 <p>ECMAScriptはLiving Standardであり、日々更新されています。
 これは、言語仕様に新しい機能や修正などが常に行われていることを表しています。</p>
 <p>ECMAScriptは後方互換性を尊重するため、今学んでいることが無駄になるわけではありません。
@@ -1771,7 +1765,7 @@ ECMAScriptのバージョンとしてES6ではなくES2015のように西暦を�
 その際には、ECMAScriptの策定プロセスを知っておくことが役立ちます。</p>
 <p>この仕様はなぜこうなったのかということを知りたいと思ったときに、その機能がどのような経緯で入ったのかを調べる手段を持つことは大切です。
 特にES2015以降は策定プロセスもGitHubを利用したオープンなものとなり、過去の記録なども探しやすくなっています。</p>
-<h3 id="to-search"><a name="to-search" class="plugin-anchor" href="#to-search"><i class="fa fa-link" aria-hidden="true"></i></a>情報の正しい状態を調べるため </h3>
+<h3 id="to-search"><a name="to-search" class="plugin-anchor" href="#to-search"><i class="fa fa-link" aria-hidden="true"></i></a>情報の正しい状態を調べるため</h3>
 <p>JavaScriptは幅広く使われている言語であるため、世の中には膨大な情報があります。
 そして、検索して見つかる情報には正しいものや間違ったものが混在しています。</p>
 <p>その中においてECMAScriptの仕様やその策定中のプロポーザルに関する情報は状態が明確です。
@@ -1780,7 +1774,7 @@ ECMAScriptのバージョンとしてES6ではなくES2015のように西暦を�
 <p>そのため、問題を見つけた際に該当する仕様やプロポーザルを確認してみることが重要です。</p>
 <p>これはECMAScriptに限らず、ウェブやブラウザに関する情報については同じことが言えます。
 ブラウザに関してはHTML、DOM API、CSSなどのオープンな仕様とそれぞれの策定プロセスが存在しています。</p>
-<h3 id="ecmascript-summary"><a name="ecmascript-summary" class="plugin-anchor" href="#ecmascript-summary"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h3>
+<h3 id="ecmascript-summary"><a name="ecmascript-summary" class="plugin-anchor" href="#ecmascript-summary"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h3>
 <p>JavaScriptと一言に言ってもECMAScript、ウェブブラウザ、Node.js、WebAssembly、WebGL、WebRTCなど幅広い分野があります。
 すべてのことを知っている必要はありませんし、知っている人もおそらくいないでしょう。
 このような状況下においては知識そのものよりも、それについて知りたいと思ったときに調べる方法を持っていることが大切です。</p>
@@ -1830,7 +1824,7 @@ ECMAScriptにおいては策定プロセスという形でどのような段階�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptの仕様であるECMAScriptについてを紹介します。ECMAScriptの歴史や仕様策定がどのようなプロセスで行われているかを紹介します。","sponsors":[],"title":"ECMAScript","level":"1.3.29","depth":2,"next":{"title":"第一部: おわりに","level":"1.3.30","depth":2,"path":"basic/other-parts/README.md","ref":"./basic/other-parts/README.md","articles":[]},"previous":{"title":"ECMAScriptモジュール","level":"1.3.28","depth":2,"path":"basic/module/README.md","ref":"./basic/module/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/ecmascript/README.md","mtime":"2026-11-22T12:00:03.735Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptの仕様であるECMAScriptについてを紹介します。ECMAScriptの歴史や仕様策定がどのようなプロセスで行われているかを紹介します。","sponsors":[],"title":"ECMAScript","level":"1.3.29","depth":2,"next":{"title":"第一部: おわりに","level":"1.3.30","depth":2,"path":"basic/other-parts/README.md","ref":"./basic/other-parts/README.md","articles":[]},"previous":{"title":"ECMAScriptモジュール","level":"1.3.28","depth":2,"path":"basic/module/README.md","ref":"./basic/module/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/ecmascript/README.md","mtime":"2026-11-29T12:23:09.348Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

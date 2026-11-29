@@ -6,7 +6,7 @@
         <title>暗黙的な型変換 · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptの暗黙的な型変換は意図しない挙動を発生する原因の1つです。暗黙的な型変換が発生する具体的なコード例や予測が難しいことについてを紹介します。逆に明示的に変換する方法についても紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="implicit-coercion"><a name="implicit-coercion" class="plugin-anchor" href="#implicit-coercion"><i class="fa fa-link" aria-hidden="true"></i></a>暗黙的な型変換 </h1>
+                                <html><head></head><body><h1 id="implicit-coercion"><a name="implicit-coercion" class="plugin-anchor" href="#implicit-coercion"><i class="fa fa-link" aria-hidden="true"></i></a>暗黙的な型変換</h1>
 <p>この章では、明示的な型変換と暗黙的な型変換について学んでいきます。</p>
 <p>「<a href="../operator/" title="演算子について解説した章">演算子</a>」の章にて、 等価演算子（<code>==</code>）ではなく厳密等価演算子（<code>===</code>）の利用を推奨していました。
 これは厳密等価演算子（<code>===</code>）が<strong>暗黙的な型変換</strong>をせずに、値同士を比較できるためです。</p>
@@ -1614,8 +1614,7 @@
 - Number == String は Number == ToNumber(String) される
 - Step 4: https://tc39.es/ecma262/#sec-abstract-equality-comparison
 
--->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+--><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// `==`では、異なるデータ型は暗黙的な型変換をしてから比較される</span>
 <span class="hljs-comment">// 暗黙的な型変換によって 1 == 1 のように変換されてから比較される</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">1</span> == <span class="hljs-string">"1"</span>); <span class="hljs-comment">// =&gt; true</span>
@@ -1640,14 +1639,14 @@
 <li>暗黙的ではない明示的な型変換の方法</li>
 <li>明示的な変換だけでは解決しないこと</li>
 </ul>
-<h2 id="what-is-implicit-coercion"><a name="what-is-implicit-coercion" class="plugin-anchor" href="#what-is-implicit-coercion"><i class="fa fa-link" aria-hidden="true"></i></a>暗黙的な型変換とは </h2>
+<h2 id="what-is-implicit-coercion"><a name="what-is-implicit-coercion" class="plugin-anchor" href="#what-is-implicit-coercion"><i class="fa fa-link" aria-hidden="true"></i></a>暗黙的な型変換とは</h2>
 <p>暗黙的な型変換とは次のことを言います。</p>
 <ul>
 <li>ある処理において、その処理過程で行われる明示的ではない型変換のこと</li>
 </ul>
 <p>暗黙的な型変換は、演算子による演算や関数の処理過程で行われます。
 ここでは、演算子における暗黙的な型変換を中心に見ていきます。</p>
-<h3 id="implicit-coercion-of-equal-operator"><a name="implicit-coercion-of-equal-operator" class="plugin-anchor" href="#implicit-coercion-of-equal-operator"><i class="fa fa-link" aria-hidden="true"></i></a>等価演算子の暗黙的な型変換 </h3>
+<h3 id="implicit-coercion-of-equal-operator"><a name="implicit-coercion-of-equal-operator" class="plugin-anchor" href="#implicit-coercion-of-equal-operator"><i class="fa fa-link" aria-hidden="true"></i></a>等価演算子の暗黙的な型変換</h3>
 <p>もっとも有名な暗黙的な型変換は、先ほども出てきた等価演算子（<code>==</code>）です。
 等価演算子は、オペランド同士が同じ型となるように暗黙的な型変換をしてから、比較します。</p>
 <p>次のように等価演算子（<code>==</code>）による比較は、驚くような結果を作り出します。</p>
@@ -1670,7 +1669,7 @@
 </code></pre>
 <p>厳密等価演算子（<code>===</code>）を使うことで、意図しない比較結果を避けることができます。
 そのため、比較には等価演算子（<code>==</code>）ではなく厳密等価演算子（<code>===</code>）を使うことを推奨します。</p>
-<h3 id="various-implicit-coercion"><a name="various-implicit-coercion" class="plugin-anchor" href="#various-implicit-coercion"><i class="fa fa-link" aria-hidden="true"></i></a>さまざまな暗黙的な型変換 </h3>
+<h3 id="various-implicit-coercion"><a name="various-implicit-coercion" class="plugin-anchor" href="#various-implicit-coercion"><i class="fa fa-link" aria-hidden="true"></i></a>さまざまな暗黙的な型変換</h3>
 <p>他の演算子についても、具体的な例を見てみましょう。</p>
 <p>次のコードでは、数値の<code>1</code>と文字列の<code>"2"</code>をプラス演算子で処理しています。
 プラス演算子（<code>+</code>）は、数値の加算と文字列の結合を両方実行できるように多重定義されています。
@@ -1705,9 +1704,9 @@
 自動的に変換されることを<strong>暗黙的な型変換</strong>と呼んでいます。</p>
 <p>暗黙的な型変換では、結果の値の型はオペランドの型に依存しています。
 それを避けるには、暗黙的ではない変換 ーー つまり明示的な型変換をする必要があります。</p>
-<h2 id="explicit-coercion"><a name="explicit-coercion" class="plugin-anchor" href="#explicit-coercion"><i class="fa fa-link" aria-hidden="true"></i></a>明示的な型変換 </h2>
+<h2 id="explicit-coercion"><a name="explicit-coercion" class="plugin-anchor" href="#explicit-coercion"><i class="fa fa-link" aria-hidden="true"></i></a>明示的な型変換</h2>
 <p>プリミティブ型へ明示的な型変換をする方法を見ていきます。</p>
-<h3 id="any-to-boolean"><a name="any-to-boolean" class="plugin-anchor" href="#any-to-boolean"><i class="fa fa-link" aria-hidden="true"></i></a>任意の値 → 真偽値 </h3>
+<h3 id="any-to-boolean"><a name="any-to-boolean" class="plugin-anchor" href="#any-to-boolean"><i class="fa fa-link" aria-hidden="true"></i></a>任意の値 → 真偽値</h3>
 <p>JavaScriptでは<code>Boolean</code>コンストラクタ関数を使うことで、任意の値を<code>true</code>または<code>false</code>の真偽値に変換できます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-title class_">Boolean</span>(<span class="hljs-string">"string"</span>); <span class="hljs-comment">// =&gt; true</span>
@@ -1746,7 +1745,7 @@ falsyではない値は、<code>true</code>へと変換されます。</p>
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"xがundefinedなら表示"</span>, x);
 }
 </code></pre>
-<h3 id="number-to-string"><a name="number-to-string" class="plugin-anchor" href="#number-to-string"><i class="fa fa-link" aria-hidden="true"></i></a>数値 → 文字列 </h3>
+<h3 id="number-to-string"><a name="number-to-string" class="plugin-anchor" href="#number-to-string"><i class="fa fa-link" aria-hidden="true"></i></a>数値 → 文字列</h3>
 <p>数値から文字列へ明示的に変換する場合は、<code>String</code>コンストラクタ関数を使います。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-title class_">String</span>(<span class="hljs-number">1</span>); <span class="hljs-comment">// =&gt; "1"</span>
@@ -1763,14 +1762,13 @@ falsyではない値は、<code>true</code>へと変換されます。</p>
 <span class="hljs-title class_">String</span>({ <span class="hljs-attr">key</span>: <span class="hljs-string">"value"</span> }); <span class="hljs-comment">// =&gt; "[object Object]"</span>
 <span class="hljs-title class_">String</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {}); <span class="hljs-comment">// "function() {}"</span>
 </code></pre>
-<!-- Note: ES2018からFunction.prototype.toStringの結果は標準化された -->
-<p>上記の結果からもわかるように<code>String</code>コンストラクタ関数での明示的な変換は、万能な方法ではありません。
+<!-- Note: ES2018からFunction.prototype.toStringの結果は標準化された --><p>上記の結果からもわかるように<code>String</code>コンストラクタ関数での明示的な変換は、万能な方法ではありません。
 真偽値、数値、文字列、undefined、null、シンボルのプリミティブ型の値に対して変換は見た目どおりの文字列を得ることができます。</p>
 <p>一方、オブジェクトに対しては、あまり意味のある文字列を返しません。
 オブジェクトに対しては<code>String</code>コンストラクタ関数より適切な方法があるためです。
 配列には<code>join</code>メソッド、オブジェクトには<code>JSON.stringify</code>静的メソッドなど、より適切な方法があります。
 そのため、<code>String</code>コンストラクタ関数での変換は、あくまでプリミティブ型に対してのみに留めるべきです。</p>
-<h3 id="symbol-to-string"><a name="symbol-to-string" class="plugin-anchor" href="#symbol-to-string"><i class="fa fa-link" aria-hidden="true"></i></a>シンボル → 文字列 </h3>
+<h3 id="symbol-to-string"><a name="symbol-to-string" class="plugin-anchor" href="#symbol-to-string"><i class="fa fa-link" aria-hidden="true"></i></a>シンボル → 文字列</h3>
 <p>プラス演算子を文字列に利用した場合、文字列の結合を優先します。
 「片方が文字列なら、もう片方のオペランドとは関係なく、結果は文字列となるのでは？」と考えるかもしれません。</p>
 <!-- doctest:disable -->
@@ -1787,13 +1785,13 @@ falsyではない値は、<code>true</code>へと変換されます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-string">"文字列と"</span> + <span class="hljs-title class_">String</span>(<span class="hljs-title class_">Symbol</span>(<span class="hljs-string">"シンボルの説明"</span>)); <span class="hljs-comment">// =&gt; "文字列とSymbol(シンボルの説明)"</span>
 </code></pre>
-<h3 id="string-to-number"><a name="string-to-number" class="plugin-anchor" href="#string-to-number"><i class="fa fa-link" aria-hidden="true"></i></a>文字列 → 数値 </h3>
+<h3 id="string-to-number"><a name="string-to-number" class="plugin-anchor" href="#string-to-number"><i class="fa fa-link" aria-hidden="true"></i></a>文字列 → 数値</h3>
 <p>文字列から数値に変換する典型的なケースとしては、ユーザー入力として数字を受け取ることがあげられます。
 ユーザー入力は文字列でしか受け取ることができないため、それを数値に変換してから利用する必要があります。</p>
 <p>文字列から数値へ明示的に変換するには<code>Number</code>コンストラクタ関数が利用できます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <!-- window.promptはないため -->
-<!-- doctest: ReferenceError --></p>
+<!-- doctest: ReferenceError -->
 <pre><code class="lang-js"><span class="hljs-comment">// ユーザー入力を文字列として受け取る</span>
 <span class="hljs-keyword">const</span> input = <span class="hljs-variable language_">window</span>.<span class="hljs-title function_">prompt</span>(<span class="hljs-string">"数字を入力してください"</span>, <span class="hljs-string">"42"</span>);
 <span class="hljs-comment">// 文字列を数値に変換する</span>
@@ -1833,7 +1831,7 @@ falsyではない値は、<code>true</code>へと変換されます。</p>
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"パースした結果NaNになった"</span>, num);
 }
 </code></pre>
-<h3 id="nan-is-number-type"><a name="nan-is-number-type" class="plugin-anchor" href="#nan-is-number-type"><i class="fa fa-link" aria-hidden="true"></i></a>NaNはNot a NumberだけどNumber型 </h3>
+<h3 id="nan-is-number-type"><a name="nan-is-number-type" class="plugin-anchor" href="#nan-is-number-type"><i class="fa fa-link" aria-hidden="true"></i></a>NaNはNot a NumberだけどNumber型</h3>
 <p>ここで、数値への型変換でたびたび現れる<code>NaN</code>という値について詳しく見ていきます。
 <code>NaN</code>はNot a Numberの略称で、特殊な性質を持つNumber型のデータです。</p>
 <p>この<code>NaN</code>というデータの性質については<a href="https://ja.wikipedia.org/wiki/IEEE_754" target="_blank">IEEE 754</a>で規定されており、
@@ -1954,13 +1952,13 @@ JavaScriptだけの性質ではありません。</p>
 この場合は、<code>sum</code>関数へ<code>undefined</code>な値を渡している呼び出し側に問題があります。</p>
 <p>JavaScriptは、型エラーに対して暗黙的な型変換をしてしまうなど、驚くほど曖昧さを許容しています。
 そのため、大きなアプリケーションを書く場合は、このような検出しにくいバグを見つけられるように書くことが重要です。</p>
-<h2 id="unsolved-problem"><a name="unsolved-problem" class="plugin-anchor" href="#unsolved-problem"><i class="fa fa-link" aria-hidden="true"></i></a>明示的な変換でも解決しないこと </h2>
+<h2 id="unsolved-problem"><a name="unsolved-problem" class="plugin-anchor" href="#unsolved-problem"><i class="fa fa-link" aria-hidden="true"></i></a>明示的な変換でも解決しないこと</h2>
 <p>先ほどの例からもわかるように、あらゆるケースが明示的な変換で解決できるわけではありません。
 Number型と互換性がない値を数値にしても、<code>NaN</code>となってしまいます。
 一度、<code>NaN</code>になってしまうと<code>Number.isNaN(x)</code>で判定して処理を終えるしかありません。</p>
 <p>JavaScriptの型変換は基本的に情報が減る方向へしか変換できません。
 そのため、明示的な変換をする前に、まず変換がそもそも必要なのかを考える必要があります。</p>
-<h3 id="judge-empty-string"><a name="judge-empty-string" class="plugin-anchor" href="#judge-empty-string"><i class="fa fa-link" aria-hidden="true"></i></a>空文字列かどうかを判定する </h3>
+<h3 id="judge-empty-string"><a name="judge-empty-string" class="plugin-anchor" href="#judge-empty-string"><i class="fa fa-link" aria-hidden="true"></i></a>空文字列かどうかを判定する</h3>
 <p>たとえば、文字列が空文字列なのかを判定したい場合を考えてみましょう。
 <code>""</code>（空文字列）はfalsyな値であるため、明示的に<code>Boolean</code>コンストラクタ関数で真偽値へ変換できます。
 しかし、falsyな値は空文字列以外にもあるため、明示的に変換したからといって空文字列だけを判定できるわけではありません。</p>
@@ -1994,7 +1992,7 @@ Number型と互換性がない値を数値にしても、<code>NaN</code>とな�
 </code></pre>
 <p><code>Boolean</code>を使った型変換は、楽をするための型変換であり、正確に真偽値を得るための方法ではありません。
 そのため、型変換をする前にまず別の方法で解決できないかを考えることも大切です。</p>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では暗黙的な型変換と明示的な型変換について学びました。</p>
 <ul>
 <li>暗黙的な型変換は意図しない結果となりやすいため避ける</li>
@@ -2035,7 +2033,7 @@ Number型と互換性がない値を数値にしても、<code>NaN</code>とな�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptの暗黙的な型変換は意図しない挙動を発生する原因の1つです。暗黙的な型変換が発生する具体的なコード例や予測が難しいことについてを紹介します。逆に明示的に変換する方法についても紹介します。","sponsors":[],"title":"暗黙的な型変換","level":"1.3.7","depth":2,"next":{"title":"関数と宣言","level":"1.3.8","depth":2,"path":"basic/function-declaration/README.md","ref":"./basic/function-declaration/README.md","articles":[]},"previous":{"title":"演算子","level":"1.3.6","depth":2,"path":"basic/operator/README.md","ref":"./basic/operator/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/implicit-coercion/README.md","mtime":"2026-11-22T12:00:03.737Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptの暗黙的な型変換は意図しない挙動を発生する原因の1つです。暗黙的な型変換が発生する具体的なコード例や予測が難しいことについてを紹介します。逆に明示的に変換する方法についても紹介します。","sponsors":[],"title":"暗黙的な型変換","level":"1.3.7","depth":2,"next":{"title":"関数と宣言","level":"1.3.8","depth":2,"path":"basic/function-declaration/README.md","ref":"./basic/function-declaration/README.md","articles":[]},"previous":{"title":"演算子","level":"1.3.6","depth":2,"path":"basic/operator/README.md","ref":"./basic/operator/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/implicit-coercion/README.md","mtime":"2026-11-29T12:23:09.349Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

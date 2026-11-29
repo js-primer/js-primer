@@ -6,7 +6,7 @@
         <title>ラッパーオブジェクト · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptのプリミティブ型の値がビルトインオブジェクトのメソッドなどを呼び出せる仕組みとしてのラッパーオブジェクトを紹介します。プリミティブ型からオブジェクトとどのように実行時に変換されているのを確認できます。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="wrapper-object"><a name="wrapper-object" class="plugin-anchor" href="#wrapper-object"><i class="fa fa-link" aria-hidden="true"></i></a>ラッパーオブジェクト </h1>
+                                <html><head></head><body><h1 id="wrapper-object"><a name="wrapper-object" class="plugin-anchor" href="#wrapper-object"><i class="fa fa-link" aria-hidden="true"></i></a>ラッパーオブジェクト</h1>
 <p>JavaScriptのデータ型はプリミティブ型とオブジェクトに分けられます（詳細は「<a href="../data-type/" title="データ型とリテラル">データ型とリテラル</a>」を参照）。</p>
 <p>次のコードでは文字列リテラルでプリミティブ型の値である文字列を定義しています。
 プリミティブ型の値である文字列は<code>String</code>オブジェクトのインスタンスではありません。
@@ -1607,12 +1607,10 @@
 </code></pre>
 <p>プリミティブ型である文字列が<code>String</code>のインスタンスメソッドを呼び出せるのは一見不思議です。</p>
 <p>この章では、プリミティブ型の値がなぜオブジェクトのメソッドを呼び出せるのかについて解説します。</p>
-<h2 id="primitive-type-and-wrapper-object"><a name="primitive-type-and-wrapper-object" class="plugin-anchor" href="#primitive-type-and-wrapper-object"><i class="fa fa-link" aria-hidden="true"></i></a>プリミティブ型とラッパーオブジェクト </h2>
-<!--　textlint-disable preset-ja-technical-writing/max-ten -->
-<p>プリミティブ型のデータのうち、真偽値（Boolean）、数値（Number） 、BigInt、文字列（String）、シンボル（Symbol）にはそれぞれ対応するオブジェクトが存在します。たとえば、文字列に対応するオブジェクトとして、<code>String</code>オブジェクトがあります。</p>
+<h2 id="primitive-type-and-wrapper-object"><a name="primitive-type-and-wrapper-object" class="plugin-anchor" href="#primitive-type-and-wrapper-object"><i class="fa fa-link" aria-hidden="true"></i></a>プリミティブ型とラッパーオブジェクト</h2>
+<!--　textlint-disable preset-ja-technical-writing/max-ten --><p>プリミティブ型のデータのうち、真偽値（Boolean）、数値（Number） 、BigInt、文字列（String）、シンボル（Symbol）にはそれぞれ対応するオブジェクトが存在します。たとえば、文字列に対応するオブジェクトとして、<code>String</code>オブジェクトがあります。</p>
 <p>この<code>String</code>オブジェクトを<code>new</code>することで<code>String</code>オブジェクトのインスタンスを作れます。</p>
-<!-- textlint-enable -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-enable --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// "input value"の値をラップしたStringのインスタンスを生成</span>
 <span class="hljs-keyword">const</span> str = <span class="hljs-keyword">new</span> <span class="hljs-title class_">String</span>(<span class="hljs-string">"input value"</span>);
 <span class="hljs-comment">// StringのインスタンスメソッドであるtoUpperCaseを呼び出す</span>
@@ -1629,8 +1627,7 @@ str.<span class="hljs-title function_">toUpperCase</span>(); <span class="hljs-c
 <th>例</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td><code>Boolean</code></td>
 <td>真偽値</td>
 <td><code>true</code>や<code>false</code></td>
@@ -1655,16 +1652,14 @@ str.<span class="hljs-title function_">toUpperCase</span>(); <span class="hljs-c
 <td>シンボル</td>
 <td><code>Symbol("説明")</code></td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>注記: <code>undefined</code>と<code>null</code>に対応するラッパーオブジェクトはありません。</p>
 <!-- 出典: ToStringの対応するオブジェクト
 
 - https://tc39.es/ecma262/#sec-toobject
 - https://tc39.es/ecma262/#sec-get-o-p
 
- -->
-<p>注意点として、ラッパーオブジェクトは名前のとおりオブジェクトです。
+ --><p>注意点として、ラッパーオブジェクトは名前のとおりオブジェクトです。
 そのため、次のように<code>typeof</code>演算子でラッパーオブジェクトを見ると<code>"object"</code>です。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// プリミティブの文字列は"string"型</span>
@@ -1674,7 +1669,7 @@ str.<span class="hljs-title function_">toUpperCase</span>(); <span class="hljs-c
 <span class="hljs-keyword">const</span> stringWrapper = <span class="hljs-keyword">new</span> <span class="hljs-title class_">String</span>(<span class="hljs-string">"文字列"</span>);
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-keyword">typeof</span> stringWrapper); <span class="hljs-comment">// =&gt; "object"</span>
 </code></pre>
-<h2 id="convert-primitive-to-wrapper"><a name="convert-primitive-to-wrapper" class="plugin-anchor" href="#convert-primitive-to-wrapper"><i class="fa fa-link" aria-hidden="true"></i></a>プリミティブ型の値からラッパーオブジェクトへの自動変換 </h2>
+<h2 id="convert-primitive-to-wrapper"><a name="convert-primitive-to-wrapper" class="plugin-anchor" href="#convert-primitive-to-wrapper"><i class="fa fa-link" aria-hidden="true"></i></a>プリミティブ型の値からラッパーオブジェクトへの自動変換</h2>
 <p>JavaScriptでは、プリミティブ型の値に対してプロパティアクセスするとき、自動で対応するラッパーオブジェクトに変換されます。
 たとえば<code>"string"</code>という文字列は、自動的に<code>new String("string")</code>のようなラッパーオブジェクトへ変換されています。
 これにより、プリミティブ型の値である文字列が<code>String</code>のインスタンスメソッドを呼び出せるようになります。</p>
@@ -1710,7 +1705,7 @@ str.<span class="hljs-title function_">toUpperCase</span>();
 <span class="hljs-comment">// NG: ラッパーオブジェクトを使う</span>
 <span class="hljs-keyword">const</span> stringWrapper = <span class="hljs-keyword">new</span> <span class="hljs-title class_">String</span>(<span class="hljs-string">"文字列"</span>);
 </code></pre>
-<h2 id="wrapper-object-summary"><a name="wrapper-object-summary" class="plugin-anchor" href="#wrapper-object-summary"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="wrapper-object-summary"><a name="wrapper-object-summary" class="plugin-anchor" href="#wrapper-object-summary"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では、プリミティブ型の値がなぜメソッド呼び出しできるのかについて解説しました。
 その仕組みの背景にはプリミティブ型に対応したラッパーオブジェクトの存在があります。
 プリミティブ型の値のプロパティへアクセスする際に、自動的にラッパーオブジェクトへ変換されることでメソッド呼び出しなどが可能となっています。</p>
@@ -1750,7 +1745,7 @@ str.<span class="hljs-title function_">toUpperCase</span>();
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptのプリミティブ型の値がビルトインオブジェクトのメソッドなどを呼び出せる仕組みとしてのラッパーオブジェクトを紹介します。プリミティブ型からオブジェクトとどのように実行時に変換されているのを確認できます。","sponsors":[],"title":"ラッパーオブジェクト","level":"1.3.17","depth":2,"next":{"title":"関数とスコープ","level":"1.3.18","depth":2,"path":"basic/function-scope/README.md","ref":"./basic/function-scope/README.md","articles":[]},"previous":{"title":"文字列とUnicode","level":"1.3.16","depth":2,"path":"basic/string-unicode/README.md","ref":"./basic/string-unicode/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/wrapper-object/README.md","mtime":"2026-11-22T12:00:03.747Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptのプリミティブ型の値がビルトインオブジェクトのメソッドなどを呼び出せる仕組みとしてのラッパーオブジェクトを紹介します。プリミティブ型からオブジェクトとどのように実行時に変換されているのを確認できます。","sponsors":[],"title":"ラッパーオブジェクト","level":"1.3.17","depth":2,"next":{"title":"関数とスコープ","level":"1.3.18","depth":2,"path":"basic/function-scope/README.md","ref":"./basic/function-scope/README.md","articles":[]},"previous":{"title":"文字列とUnicode","level":"1.3.16","depth":2,"path":"basic/string-unicode/README.md","ref":"./basic/string-unicode/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/wrapper-object/README.md","mtime":"2026-11-29T12:23:09.357Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

@@ -6,7 +6,7 @@
         <title>プロトタイプオブジェクト · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptにはプロトタイプオブジェクトという特殊なオブジェクトがあります。プロトタイプオブジェクトによってメソッドなどの特性をあるオブジェクトから別のオブジェクトへと継承しています。このプロトタイプオブジェクトによる継承の動きを紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="prototype-object"><a name="prototype-object" class="plugin-anchor" href="#prototype-object"><i class="fa fa-link" aria-hidden="true"></i></a>プロトタイプオブジェクト </h1>
+                                <html><head></head><body><h1 id="prototype-object"><a name="prototype-object" class="plugin-anchor" href="#prototype-object"><i class="fa fa-link" aria-hidden="true"></i></a>プロトタイプオブジェクト</h1>
 <p>「<a href="../object/">オブジェクト</a>」の章では、オブジェクトの処理方法について見てきました。
 その中で、空のオブジェクトであっても<code>toString</code>メソッドなどを呼び出せていました。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1609,13 +1609,13 @@
 これらのオブジェクトに組み込まれたメソッドをビルトインメソッドと呼びます。</p>
 <p>この章では、これらのビルトインメソッドがどこに実装され、なぜ<code>Object</code>のインスタンスから呼び出せるのかを確認していきます。
 詳しい仕組みについては「<a href="../class/">クラス</a>」の章で改めて解説するため、この章では大まかな動作の流れを理解することが目的です。</p>
-<h2 id="object-is-origin"><a name="object-is-origin" class="plugin-anchor" href="#object-is-origin"><i class="fa fa-link" aria-hidden="true"></i></a><code>Object</code>はすべての元 </h2>
+<h2 id="object-is-origin"><a name="object-is-origin" class="plugin-anchor" href="#object-is-origin"><i class="fa fa-link" aria-hidden="true"></i></a><code>Object</code>はすべての元</h2>
 <p><code>Object</code>には、他の<code>Array</code>、<code>String</code>、<code>Function</code>などのオブジェクトとは異なる特徴があります。
 それは、他のオブジェクトはすべて<code>Object</code>を継承しているという点です。</p>
 <p>正確には、ほとんどすべてのオブジェクトは<code>Object.prototype</code>プロパティに定義された<code>prototype</code>オブジェクトを継承しています。
 <code>prototype</code>オブジェクトとは、すべてのオブジェクトの作成時に自動的に追加される特殊なオブジェクトです。
 <code>Object</code>の<code>prototype</code>オブジェクトは、すべてのオブジェクトから利用できるメソッドなどを提供するベースオブジェクトとも言えます。</p>
-<p><img src="img/object-prototype.png" alt="すべてのオブジェクトは`Object`の`prototype`を継承している"></img></p>
+<p><img src="img/object-prototype.png" alt="すべてのオブジェクトはObjectのprototypeを継承している"></img></p>
 <p>具体的にどういうことかを見てみます。</p>
 <p>先ほども登場した<code>toString</code>メソッドは、<code>Object</code>の<code>prototype</code>オブジェクトに定義があります。
 次のように、<code>Object.prototype.toString</code>メソッドの実装自体も参照できます。</p>
@@ -1643,16 +1643,14 @@
 これによりオブジェクトリテラルで作成した空のオブジェクトでも、<code>Object.prototype.toString</code>メソッドなどを呼び出せるようになっています。</p>
 <p>このインスタンスから<code>prototype</code>オブジェクト上に定義されたメソッドを参照できる仕組みを<strong>プロトタイプチェーン</strong>と呼びます。
 プロトタイプチェーンの仕組みについては「<a href="../class/">クラス</a>」の章で扱うため、ここではインスタンスからプロトタイプメソッドを呼び出せるということがわかっていれば問題ありません。</p>
-<!-- textlint-disable no-use-prototype-hash,ja-technical-writing/sentence-length -->
-<h3 id="prototype-shorthand-syntax"><a name="prototype-shorthand-syntax" class="plugin-anchor" href="#prototype-shorthand-syntax"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] <code>Object#toString</code>という短縮した表記について </h3>
+<!-- textlint-disable no-use-prototype-hash,ja-technical-writing/sentence-length --><h3 id="prototype-shorthand-syntax"><a name="prototype-shorthand-syntax" class="plugin-anchor" href="#prototype-shorthand-syntax"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] <code>Object#toString</code>という短縮した表記について</h3>
 <p>この書籍では、<code>Object.prototype.toString</code>のように<code>prototype</code>を含めて毎回書くと冗長なため、「Objectの<code>toString</code>メソッド」と短縮して書く場合があります。
 この書籍以外の文章では、<code>Object.prototype.toString</code>を<code>Object#toString</code>のように<code>prototype</code>の代わりに<code>#</code>を利用して表しているケースがあります。</p>
 <p><code>#</code>が<code>prototype</code>の短縮表現として使われていたのは、<code>#</code>がJavaScriptの構文として使われていない記号でもあったためです。
 詳細は「<a href="../class/">クラス</a>」の章で解説しますが、ES2022では<code>#</code>がJavaScriptの構文として追加され、<code>#</code>という記号が意味をもつようになりました。
 ES2022以降では、説明のために<code>#</code>を<code>prototype</code>の短縮表現に使うと、人によっては異なる意味に見えてしまう可能性があります。</p>
 <p>そのため、この書籍は<code>Object.prototype.toString</code>を<code>Object#toString</code>のように<code>#</code>を使って表す短縮表記は利用していません。</p>
-<!-- textlint-enable no-use-prototype-hash,ja-technical-writing/sentence-length -->
-<h3 id="same-method-name-order"><a name="same-method-name-order" class="plugin-anchor" href="#same-method-name-order"><i class="fa fa-link" aria-hidden="true"></i></a>プロトタイプメソッドとインスタンスメソッドの優先順位 </h3>
+<!-- textlint-enable no-use-prototype-hash,ja-technical-writing/sentence-length --><h3 id="same-method-name-order"><a name="same-method-name-order" class="plugin-anchor" href="#same-method-name-order"><i class="fa fa-link" aria-hidden="true"></i></a>プロトタイプメソッドとインスタンスメソッドの優先順位</h3>
 <p>プロトタイプメソッドと同じ名前のメソッドがインスタンスオブジェクトに定義されている場合もあります。
 その場合には、インスタンスに定義したメソッドが優先して呼び出されます。</p>
 <p>次のコードでは、<code>Object</code>のインスタンスである<code>customObject</code>に<code>toString</code>メソッドを定義しています。
@@ -1667,7 +1665,7 @@ ES2022以降では、説明のために<code>#</code>を<code>prototype</code>�
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(customObject.<span class="hljs-title function_">toString</span>()); <span class="hljs-comment">// =&gt; "custom value"</span>
 </code></pre>
 <p>このように、インスタンスとプロトタイプオブジェクトで同じ名前のメソッドがある場合には、インスタンスのメソッドが優先されます。</p>
-<h3 id="diff-in-operator-and-object-hasown"><a name="diff-in-operator-and-object-hasown" class="plugin-anchor" href="#diff-in-operator-and-object-hasown"><i class="fa fa-link" aria-hidden="true"></i></a><code>Object.hasOwn</code>静的メソッドと<code>in</code>演算子との違い </h3>
+<h3 id="diff-in-operator-and-object-hasown"><a name="diff-in-operator-and-object-hasown" class="plugin-anchor" href="#diff-in-operator-and-object-hasown"><i class="fa fa-link" aria-hidden="true"></i></a><code>Object.hasOwn</code>静的メソッドと<code>in</code>演算子との違い</h3>
 <p>「<a href="../object/">オブジェクト</a>」の章で学んだ<code>Object.hasOwn</code>静的メソッドと<code>in</code>演算子の挙動の違いについて見ていきます。
 2つの挙動の違いはこの章で紹介したプロトタイプオブジェクトに関係しています。</p>
 <p><code>Object.hasOwn</code>静的メソッドは、指定したオブジェクト自体が指定したプロパティを持っているかを判定します。
@@ -1675,8 +1673,8 @@ ES2022以降では、説明のために<code>#</code>を<code>prototype</code>�
 つまり、<code>in</code>演算子はインスタンスに実装されたメソッドなのか、プロトタイプオブジェクトに実装されたメソッドなのかを区別しません。</p>
 <p>次のコードでは、空のオブジェクトが<code>toString</code>メソッドを持っているかを<code>Object.hasOwn</code>静的メソッドと<code>in</code>演算子でそれぞれ判定しています。
 <code>Object.hasOwn</code>静的メソッドは<code>false</code>を返し、<code>in</code>演算子は<code>toString</code>メソッドがプロトタイプオブジェクトに存在するため<code>true</code>を返します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> obj = {};
 <span class="hljs-comment">// `obj`というオブジェクト自体に`toString`メソッドが定義されているわけではない</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">hasOwn</span>(obj, <span class="hljs-string">"toString"</span>)); <span class="hljs-comment">// =&gt; false</span>
@@ -1684,8 +1682,8 @@ ES2022以降では、説明のために<code>#</code>を<code>prototype</code>�
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"toString"</span> <span class="hljs-keyword">in</span> obj); <span class="hljs-comment">// =&gt; true</span>
 </code></pre>
 <p>次のように、インスタンスが<code>toString</code>メソッドを持っている場合は、<code>Object.hasOwn</code>静的メソッドも<code>true</code>を返します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// オブジェクトのインスタンスにtoStringメソッドを定義</span>
 <span class="hljs-keyword">const</span> obj = {
     <span class="hljs-title function_">toString</span>(<span class="hljs-params"></span>) {
@@ -1696,7 +1694,7 @@ ES2022以降では、説明のために<code>#</code>を<code>prototype</code>�
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">hasOwn</span>(obj, <span class="hljs-string">"toString"</span>)); <span class="hljs-comment">// =&gt; true</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"toString"</span> <span class="hljs-keyword">in</span> obj); <span class="hljs-comment">// =&gt; true</span>
 </code></pre>
-<h3 id="create-method"><a name="create-method" class="plugin-anchor" href="#create-method"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトの継承元を明示する<code>Object.create</code>静的メソッド </h3>
+<h3 id="create-method"><a name="create-method" class="plugin-anchor" href="#create-method"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトの継承元を明示する<code>Object.create</code>静的メソッド</h3>
 <p><code>Object.create</code>静的メソッドを使うと、第一引数に指定した<code>prototype</code>オブジェクトを継承した新しいオブジェクトを作成できます。</p>
 <p>これまでの説明で、オブジェクトリテラルは<code>Object.prototype</code>オブジェクトを自動的に継承したオブジェクトを作成していることがわかりました。
 オブジェクトリテラルで作成する新しいオブジェクトは、<code>Object.create</code>静的メソッドを使うことで次のように書けます。</p>
@@ -1707,7 +1705,7 @@ ES2022以降では、説明のために<code>#</code>を<code>prototype</code>�
 <span class="hljs-comment">// そのため、`obj.toString`と`Object.prototype.toString`は同じとなる</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(obj.<span class="hljs-property">toString</span> === <span class="hljs-title class_">Object</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>.<span class="hljs-property">toString</span>); <span class="hljs-comment">// =&gt; true</span>
 </code></pre>
-<h3 id="inherit-object"><a name="inherit-object" class="plugin-anchor" href="#inherit-object"><i class="fa fa-link" aria-hidden="true"></i></a>ArrayもObjectを継承している </h3>
+<h3 id="inherit-object"><a name="inherit-object" class="plugin-anchor" href="#inherit-object"><i class="fa fa-link" aria-hidden="true"></i></a>ArrayもObjectを継承している</h3>
 <p><code>Object</code>と<code>Object.prototype</code>の関係と同じように、ビルトインオブジェクト<code>Array</code>も<code>Array.prototype</code>を持っています。
 同じように、配列（<code>Array</code>）のインスタンスは<code>Array.prototype</code>を継承します。
 さらに、<code>Array.prototype</code>は<code>Object.prototype</code>を継承しているため、<code>Array</code>のインスタンスは<code>Object.prototype</code>も継承しています。</p>
@@ -1745,7 +1743,7 @@ ES2022以降では、説明のために<code>#</code>を<code>prototype</code>�
 <span class="hljs-comment">// `Array.prototype.toString`が定義されているため、`Object.prototype.toString`とは異なる出力形式となる</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(numbers.<span class="hljs-title function_">toString</span>()); <span class="hljs-comment">// =&gt; "1,2,3"</span>
 </code></pre>
-<h2 id="not-inherit-object"><a name="not-inherit-object" class="plugin-anchor" href="#not-inherit-object"><i class="fa fa-link" aria-hidden="true"></i></a><code>Object.prototype</code>を継承しないオブジェクト </h2>
+<h2 id="not-inherit-object"><a name="not-inherit-object" class="plugin-anchor" href="#not-inherit-object"><i class="fa fa-link" aria-hidden="true"></i></a><code>Object.prototype</code>を継承しないオブジェクト</h2>
 <p><code>Object</code>はすべてのオブジェクトの親になるオブジェクトであると言いましたが、例外もあります。</p>
 <p>イディオム（慣習的な書き方）ですが、<code>Object.create(null)</code>とすることで<code>Object.prototype</code>を継承しないオブジェクトを作成できます。
 これにより、プロパティやメソッドをまったく持たない本当に<strong>空のオブジェクト</strong>を作れます。</p>
@@ -1783,15 +1781,15 @@ Mapとはキーと値の組み合わせを保持するためのオブジェク�
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(mapLike.<span class="hljs-title function_">hasOwnProperty</span>(<span class="hljs-string">"key"</span>)); <span class="hljs-comment">// =&gt; Error: hasOwnPropertyメソッドは呼び出せない</span>
 </code></pre>
 <p>ES2022から導入された<code>Object.hasOwn</code>静的メソッドは、対象のオブジェクトが<code>Object.prototype</code>を継承していないかは関係なく利用できます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// Mapのような空オブジェクト</span>
 <span class="hljs-keyword">const</span> mapLike = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">create</span>(<span class="hljs-literal">null</span>);
 <span class="hljs-comment">// keyは存在しない</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">hasOwn</span>(mapLike, <span class="hljs-string">"key"</span>)); <span class="hljs-comment">// =&gt; false</span>
 </code></pre>
 <p>このように、対象となるオブジェクトに依存しない<code>Object.hasOwn</code>静的メソッドは、<code>hasOwnProperty</code>メソッドの欠点を修正しています。</p>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では、プロトタイプオブジェクトについて学びました。</p>
 <ul>
 <li>プロトタイプオブジェクトはオブジェクトの作成時に自動的に作成される</li>
@@ -1832,7 +1830,7 @@ Mapとはキーと値の組み合わせを保持するためのオブジェク�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptにはプロトタイプオブジェクトという特殊なオブジェクトがあります。プロトタイプオブジェクトによってメソッドなどの特性をあるオブジェクトから別のオブジェクトへと継承しています。このプロトタイプオブジェクトによる継承の動きを紹介します。","sponsors":[],"title":"プロトタイプオブジェクト","level":"1.3.13","depth":2,"next":{"title":"配列","level":"1.3.14","depth":2,"path":"basic/array/README.md","ref":"./basic/array/README.md","articles":[]},"previous":{"title":"オブジェクト","level":"1.3.12","depth":2,"path":"basic/object/README.md","ref":"./basic/object/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/prototype-object/README.md","mtime":"2026-11-22T12:00:03.744Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptにはプロトタイプオブジェクトという特殊なオブジェクトがあります。プロトタイプオブジェクトによってメソッドなどの特性をあるオブジェクトから別のオブジェクトへと継承しています。このプロトタイプオブジェクトによる継承の動きを紹介します。","sponsors":[],"title":"プロトタイプオブジェクト","level":"1.3.13","depth":2,"next":{"title":"配列","level":"1.3.14","depth":2,"path":"basic/array/README.md","ref":"./basic/array/README.md","articles":[]},"previous":{"title":"オブジェクト","level":"1.3.12","depth":2,"path":"basic/object/README.md","ref":"./basic/object/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/prototype-object/README.md","mtime":"2026-11-29T12:23:09.354Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

@@ -6,7 +6,7 @@
         <title>ECMAScriptモジュール · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptのモジュール（ECMAScriptモジュール）について紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="module"><a name="module" class="plugin-anchor" href="#module"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] ECMAScriptモジュール </h1>
+                                <html><head></head><body><h1 id="module"><a name="module" class="plugin-anchor" href="#module"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] ECMAScriptモジュール</h1>
 <p>モジュールとは、変数や関数などをまとめたものです。
 JavaScriptにおいては、1つのモジュールは1つのJavaScriptファイルに対応します。</p>
 <p>モジュールについては<a href="../../use-case/nodecli/">Node.jsでCLIアプリのユースケース</a>や<a href="../../use-case/todoapp/">Todoアプリのユースケース</a>で実際に動かしながら学ぶため、ここでは構文の説明とモジュールのイメージをつかむのが目的です。
@@ -1613,29 +1613,25 @@ JavaScriptにおいては、1つのモジュールは1つのJavaScriptファイ�
 それによって、コードの行数が増えてきた場合にも、一度にみるコードの量をモジュールで分割できるようになり、メンテナンス性がよくなります。</p>
 <p>この章では、<strong>ECMAScriptモジュール（ESモジュール、JavaScriptモジュールとも呼ばれる）</strong> について見ていきます。
 ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルをモジュール化する言語標準の機能です。</p>
-<h2 id="es-module-syntax"><a name="es-module-syntax" class="plugin-anchor" href="#es-module-syntax"><i class="fa fa-link" aria-hidden="true"></i></a>ECMAScriptモジュールの構文 </h2>
+<h2 id="es-module-syntax"><a name="es-module-syntax" class="plugin-anchor" href="#es-module-syntax"><i class="fa fa-link" aria-hidden="true"></i></a>ECMAScriptモジュールの構文</h2>
 <p>ECMAScriptモジュールは、<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/export" target="_blank">export文</a>によって変数や関数などをエクスポートできます。
 また、<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/import" target="_blank">import文</a>を使って別のモジュールからエクスポートされたものをインポートできます。
 インポートとエクスポートはそれぞれに <strong>名前つき</strong> と <strong>デフォルト</strong> という2種類の方法があります。</p>
 <p>まずは名前つきエクスポート／インポート文について見ていきましょう。</p>
-<h3 id="named-export-import"><a name="named-export-import" class="plugin-anchor" href="#named-export-import"><i class="fa fa-link" aria-hidden="true"></i></a>名前つきエクスポート／インポート </h3>
+<h3 id="named-export-import"><a name="named-export-import" class="plugin-anchor" href="#named-export-import"><i class="fa fa-link" aria-hidden="true"></i></a>名前つきエクスポート／インポート</h3>
 <p><strong>名前つきエクスポート</strong>は、モジュールごとに複数の変数や関数などをエクスポートできます。
 次の例では、<code>foo</code>変数と<code>bar</code>関数をそれぞれ名前つきエクスポートしています。
 <code>export</code>文のあとに続けて<code>{}</code>を書き、その中にエクスポートする変数を入れることで、宣言済みの変数を名前つきエクスポートできます。</p>
 <div class="code-filename-block">
     <p class="code-filename">named-export.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> foo = <span class="hljs-string">"foo"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">const</span> foo = <span class="hljs-string">"foo"</span>;
 <span class="hljs-comment">// 宣言済みのオブジェクトを名前つきエクスポートする</span>
 <span class="hljs-keyword">export</span> { foo };
 </code></pre>
 <p>また、名前つきエクスポートでは<code>export</code>文を宣言の前につけると、宣言と同時に名前つきエクスポートできます。</p>
 <div class="code-filename-block">
     <p class="code-filename">named-export-declare.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-comment">// 宣言と同時に名前つきエクスポートする</span>
+</div><pre><code class="lang-javascript"><span class="hljs-comment">// 宣言と同時に名前つきエクスポートする</span>
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">bar</span>(<span class="hljs-params"></span>) { };
 </code></pre>
 <p><strong>名前つきインポート</strong>は、指定したモジュールから名前を指定して選択的にインポートできます。
@@ -1644,29 +1640,23 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
 複数の値をインポートしたい場合は、それぞれの名前をカンマで区切ります。</p>
 <div class="code-filename-block">
     <p class="code-filename">my-module.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> foo = <span class="hljs-string">"foo"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> foo = <span class="hljs-string">"foo"</span>;
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">bar</span>(<span class="hljs-params"></span>) { }
 </code></pre>
 <div class="code-filename-block">
     <p class="code-filename">named-import.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-comment">// 名前つきエクスポートされたfooとbarをインポートする</span>
+</div><pre><code class="lang-javascript"><span class="hljs-comment">// 名前つきエクスポートされたfooとbarをインポートする</span>
 <span class="hljs-keyword">import</span> { foo, bar } <span class="hljs-keyword">from</span> <span class="hljs-string">"./my-module.js"</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(foo); <span class="hljs-comment">// =&gt; "foo"</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(bar); <span class="hljs-comment">// =&gt; function bar()</span>
 </code></pre>
-<h4 id="named-export-import-alias"><a name="named-export-import-alias" class="plugin-anchor" href="#named-export-import-alias"><i class="fa fa-link" aria-hidden="true"></i></a>名前つきエクスポート／インポートのエイリアス </h4>
+<h4 id="named-export-import-alias"><a name="named-export-import-alias" class="plugin-anchor" href="#named-export-import-alias"><i class="fa fa-link" aria-hidden="true"></i></a>名前つきエクスポート／インポートのエイリアス</h4>
 <p>名前つきエクスポート／インポートには<strong>エイリアス</strong>の仕組みがあります。
 エイリアスを使うと、宣言済みの変数を違う名前で名前つきエクスポートできます。
 エイリアスをつけるには、次のように<code>as</code>のあとにエクスポートしたい名前を記述します。</p>
 <div class="code-filename-block">
     <p class="code-filename">named-export-alias.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> internalFoo = <span class="hljs-string">"foo"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">const</span> internalFoo = <span class="hljs-string">"foo"</span>;
 <span class="hljs-comment">// internalFoo変数をfooとして名前つきエクスポートする</span>
 <span class="hljs-keyword">export</span> { internalFoo <span class="hljs-keyword">as</span> foo };
 </code></pre>
@@ -1674,22 +1664,18 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
 インポートでも同様に、<code>as</code>のあとに別名を記述します。</p>
 <div class="code-filename-block">
     <p class="code-filename">named-import-alias.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-comment">// fooとして名前つきエクスポートされた変数をmyFooとしてインポートする</span>
+</div><pre><code class="lang-javascript"><span class="hljs-comment">// fooとして名前つきエクスポートされた変数をmyFooとしてインポートする</span>
 <span class="hljs-keyword">import</span> { foo <span class="hljs-keyword">as</span> myFoo } <span class="hljs-keyword">from</span> <span class="hljs-string">"./named-export-alias.js"</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(myFoo); <span class="hljs-comment">// =&gt; "foo"</span>
 </code></pre>
-<h3 id="default-export-import"><a name="default-export-import" class="plugin-anchor" href="#default-export-import"><i class="fa fa-link" aria-hidden="true"></i></a>デフォルトエクスポート／インポート </h3>
+<h3 id="default-export-import"><a name="default-export-import" class="plugin-anchor" href="#default-export-import"><i class="fa fa-link" aria-hidden="true"></i></a>デフォルトエクスポート／インポート</h3>
 <p>次に、デフォルトエクスポート／インポートについて見ていきましょう。
 <strong>デフォルトエクスポート</strong>は、モジュールごとに1つしかエクスポートできない特殊なエクスポートです。
 次の例は、すでに宣言されている変数をデフォルトエクスポートしています。
 <code>export default</code>文で、後に続く式の評価結果をデフォルトエクスポートします。</p>
 <div class="code-filename-block">
     <p class="code-filename">default-export.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> foo = <span class="hljs-string">"foo"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">const</span> foo = <span class="hljs-string">"foo"</span>;
 <span class="hljs-comment">// foo変数の値をデフォルトエクスポートする</span>
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> foo;
 </code></pre>
@@ -1700,8 +1686,7 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
 <pre><code class="lang-js"><span class="hljs-comment">// 宣言と同時に関数をデフォルトエクスポートする</span>
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {}
 </code></pre>
-<!-- doctest:enable -->
-<p>ただし、変数宣言は宣言とデフォルトエクスポートを同時に行うことはできません。
+<!-- doctest:enable --><p>ただし、変数宣言は宣言とデフォルトエクスポートを同時に行うことはできません。
 なぜなら、変数宣言はカンマ区切りで複数の変数を定義できてしまうためです。
 次の例は実行できない不正なコードです。</p>
 <pre><code class="lang-javascript"><span class="hljs-comment">// 変数宣言と同時にデフォルトエクスポートはできない</span>
@@ -1712,17 +1697,13 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
 <code>import</code>文のあとに任意の名前をつけることで、デフォルトエクスポートをインポートできます。</p>
 <div class="code-filename-block">
     <p class="code-filename">my-module.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> {
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> {
     <span class="hljs-attr">baz</span>: <span class="hljs-string">"baz"</span>
 };
 </code></pre>
 <div class="code-filename-block">
     <p class="code-filename">default-import.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-comment">// デフォルトエクスポートをmyModuleとしてインポートする</span>
+</div><pre><code class="lang-javascript"><span class="hljs-comment">// デフォルトエクスポートをmyModuleとしてインポートする</span>
 <span class="hljs-keyword">import</span> myModule <span class="hljs-keyword">from</span> <span class="hljs-string">"./my-module.js"</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(myModule); <span class="hljs-comment">// =&gt; { baz: "baz" }</span>
 </code></pre>
@@ -1730,9 +1711,7 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
 そのため、名前つきエクスポートで<code>as default</code>とエイリアスをつけることでデフォルトエクスポートすることもできます。</p>
 <div class="code-filename-block">
     <p class="code-filename">default-export-alias.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> foo = <span class="hljs-string">"foo"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">const</span> foo = <span class="hljs-string">"foo"</span>;
 <span class="hljs-comment">// foo変数の値をデフォルトエクスポートする</span>
 <span class="hljs-keyword">export</span> { foo <span class="hljs-keyword">as</span> <span class="hljs-keyword">default</span> };
 </code></pre>
@@ -1741,9 +1720,7 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
 ただし、<code>default</code>は予約語なので、この方法では必ず<code>as</code>構文を使ってエイリアスをつける必要があります。</p>
 <div class="code-filename-block">
     <p class="code-filename">default-import-alias.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-comment">// デフォルトエクスポートをmyModuleとしてインポートする</span>
+</div><pre><code class="lang-javascript"><span class="hljs-comment">// デフォルトエクスポートをmyModuleとしてインポートする</span>
 <span class="hljs-keyword">import</span> { <span class="hljs-keyword">default</span> <span class="hljs-keyword">as</span> myModule } <span class="hljs-keyword">from</span> <span class="hljs-string">"./my-module.js"</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(myModule); <span class="hljs-comment">// =&gt; { baz: "baz" }</span>
 </code></pre>
@@ -1751,9 +1728,7 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
 次のように2つの構文をカンマでつなげます。</p>
 <div class="code-filename-block">
     <p class="code-filename">default-import-with-named.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-comment">// myModuleとしてデフォルトインポートし、</span>
+</div><pre><code class="lang-javascript"><span class="hljs-comment">// myModuleとしてデフォルトインポートし、</span>
 <span class="hljs-comment">// fooを名前つきインポートする</span>
 <span class="hljs-keyword">import</span> myModule, { foo } <span class="hljs-keyword">from</span> <span class="hljs-string">"./my-module.js"</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(foo); <span class="hljs-comment">// =&gt; "foo"</span>
@@ -1763,9 +1738,9 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
 なぜならECMAScriptモジュールはJavaScriptのパース段階で依存関係が解決され、インポートする対象が存在しない場合はパースエラーとなるためです。
 デフォルトインポートは、インポート先のモジュールがデフォルトエクスポートをしている必要があります。
 同様に名前つきインポートは、インポート先のモジュールが指定した名前つきエクスポートをしている必要があります。</p>
-<h3 id="other-syntax"><a name="other-syntax" class="plugin-anchor" href="#other-syntax"><i class="fa fa-link" aria-hidden="true"></i></a>その他の構文 </h3>
+<h3 id="other-syntax"><a name="other-syntax" class="plugin-anchor" href="#other-syntax"><i class="fa fa-link" aria-hidden="true"></i></a>その他の構文</h3>
 <p>ECMAScriptモジュールには名前つきとデフォルト以外にもいくつかの構文があります。</p>
-<h4 id="re-export"><a name="re-export" class="plugin-anchor" href="#re-export"><i class="fa fa-link" aria-hidden="true"></i></a>再エクスポート </h4>
+<h4 id="re-export"><a name="re-export" class="plugin-anchor" href="#re-export"><i class="fa fa-link" aria-hidden="true"></i></a>再エクスポート</h4>
 <p>再エクスポートとは、別のモジュールからインポートしたものを、改めて自分自身からエクスポートし直すことです。
 複数のモジュールからエクスポートされたものをまとめたモジュールを作るときなどに使われます。</p>
 <p>再エクスポートは次のように<code>export</code>文のあとに<code>from</code>を続けて、別のモジュール名を指定します。</p>
@@ -1784,16 +1759,14 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
 <span class="hljs-comment">// ./my-module.jsの名前つきエクスポートをデフォルトエクスポートとして再エクスポートする</span>
 <span class="hljs-keyword">export</span> { foo <span class="hljs-keyword">as</span> <span class="hljs-keyword">default</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./my-module.js"</span>;
 </code></pre>
-<h4 id="namespace-import"><a name="namespace-import" class="plugin-anchor" href="#namespace-import"><i class="fa fa-link" aria-hidden="true"></i></a>すべてをインポート </h4>
+<h4 id="namespace-import"><a name="namespace-import" class="plugin-anchor" href="#namespace-import"><i class="fa fa-link" aria-hidden="true"></i></a>すべてをインポート</h4>
 <p><code>import * as</code>構文は、すべての名前つきエクスポートをまとめてインポートします。
 この方法では、モジュールごとの <strong>名前空間</strong> となるオブジェクトを宣言します。
 エクスポートされた変数や関数などにアクセスするには、その名前空間オブジェクトのプロパティを使います。
 また、先ほどのとおり、<code>default</code> という固有名を使うとデフォルトエクスポートにもアクセスできます。</p>
 <div class="code-filename-block">
     <p class="code-filename">my-module.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> foo = <span class="hljs-string">"foo"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> foo = <span class="hljs-string">"foo"</span>;
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">bar</span>(<span class="hljs-params"></span>) { }
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> {
     <span class="hljs-attr">baz</span>: <span class="hljs-string">"baz"</span>
@@ -1801,23 +1774,19 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
 </code></pre>
 <div class="code-filename-block">
     <p class="code-filename">namespace-import.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-comment">// すべての名前つきエクスポートをmyModuleオブジェクトとしてまとめてインポートする</span>
+</div><pre><code class="lang-javascript"><span class="hljs-comment">// すべての名前つきエクスポートをmyModuleオブジェクトとしてまとめてインポートする</span>
 <span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> myModule <span class="hljs-keyword">from</span> <span class="hljs-string">"./my-module.js"</span>;
 <span class="hljs-comment">// fooとして名前つきエクスポートされた値にアクセスする</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(myModule.<span class="hljs-property">foo</span>); <span class="hljs-comment">// =&gt; "foo"</span>
 <span class="hljs-comment">// defaultとしてデフォルトエクスポートされた値にアクセスする</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(myModule.<span class="hljs-property">default</span>); <span class="hljs-comment">// =&gt; { baz: "baz" }</span>
 </code></pre>
-<h4 id="import-for-side-effect"><a name="import-for-side-effect" class="plugin-anchor" href="#import-for-side-effect"><i class="fa fa-link" aria-hidden="true"></i></a>副作用のためのインポート </h4>
+<h4 id="import-for-side-effect"><a name="import-for-side-effect" class="plugin-anchor" href="#import-for-side-effect"><i class="fa fa-link" aria-hidden="true"></i></a>副作用のためのインポート</h4>
 <p>モジュールの中には、グローバルのコードを実行するだけで何もエクスポートしないものがあります。
 たとえば次のような、グローバル変数を操作するためのモジュールなどです。</p>
 <div class="code-filename-block">
     <p class="code-filename">side-effects.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-comment">// グローバル変数を操作する(副作用)</span>
+</div><pre><code class="lang-javascript"><span class="hljs-comment">// グローバル変数を操作する(副作用)</span>
 <span class="hljs-variable language_">window</span>.<span class="hljs-property">foo</span> = <span class="hljs-string">"foo"</span>;
 </code></pre>
 <p>このようなモジュールをインポートするには、副作用のためのインポート構文を使います。
@@ -1825,7 +1794,7 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
 <pre><code class="lang-javascript"><span class="hljs-comment">// ./side-effects.jsのグローバルコードが実行される</span>
 <span class="hljs-keyword">import</span> <span class="hljs-string">"./side-effects.js"</span>;
 </code></pre>
-<h4 id="dynamic-import"><a name="dynamic-import" class="plugin-anchor" href="#dynamic-import"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2020] Dynamic Import </h4>
+<h4 id="dynamic-import"><a name="dynamic-import" class="plugin-anchor" href="#dynamic-import"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2020] Dynamic Import</h4>
 <p>Dynamic Importとは、ES2020で追加された、動的にモジュールをインポートできる機能です。
 通常の<code>import</code>文は静的に解析されるため、ファイルの先頭で書く必要があり、条件分岐の中でモジュールをインポートすることはできません。</p>
 <p>Dynamic Importを使うと、ユーザーがボタンをクリックしたときにモジュールを読み込んだり、大きなライブラリを必要になったタイミングで読み込めます。</p>
@@ -1834,9 +1803,7 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
 <p>次のコードでは、<code>condition</code>変数が<code>true</code>のときに、<code>./math-utils.js</code>というモジュールを動的にインポートしています。</p>
 <div class="code-filename-block">
     <p class="code-filename">math-utils.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">add</span> = (<span class="hljs-params">a, b</span>) =&gt; a + b;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">add</span> = (<span class="hljs-params">a, b</span>) =&gt; a + b;
 </code></pre>
 <pre><code class="lang-js"><span class="hljs-comment">// 条件分岐でモジュールを動的にインポート</span>
 <span class="hljs-keyword">const</span> condition = <span class="hljs-literal">true</span>;
@@ -1875,24 +1842,20 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
 <span class="hljs-comment">// 名前つきエクスポートにアクセス</span>
 <span class="hljs-keyword">const</span> namedExport = <span class="hljs-variable language_">module</span>.<span class="hljs-property">namedExport</span>;
 </code></pre>
-<h4 id="import-attributes"><a name="import-attributes" class="plugin-anchor" href="#import-attributes"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2025] インポート属性 </h4>
+<h4 id="import-attributes"><a name="import-attributes" class="plugin-anchor" href="#import-attributes"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2025] インポート属性</h4>
 <p>インポート属性（Import attributes）とは、モジュールをインポートするときに追加の属性情報を指定できる、ES2025で追加された構文です。インポートするモジュールに関する情報をコード上に明示でき、読み込み方法を制御できます。</p>
 <p>インポート属性では任意のオブジェクトを指定できますが、典型的なユースケースとしてモジュールの種類を表す<code>type</code>について紹介します。</p>
 <p>次のコードでは、<code>data.json</code>ファイルをJSONモジュールとしてインポートしています。<code>import ... from ...</code>の後に <code>with { type: "json" }</code> を付けて、読み込むファイルがJSONデータであることを明示します。</p>
 <div class="code-filename-block">
     <p class="code-filename">data.json</p>
-</div>
-
-<pre><code class="lang-json">{
+</div><pre><code class="lang-json">{
   <span class="hljs-string">"name"</span>: <span class="hljs-string">"John"</span>,
   <span class="hljs-string">"age"</span>: <span class="hljs-number">30</span>
 }
 </code></pre>
 <div class="code-filename-block">
     <p class="code-filename">main.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> jsonData <span class="hljs-keyword">from</span> <span class="hljs-string">"./data.json"</span> <span class="hljs-keyword">with</span> { <span class="hljs-attr">type</span>: <span class="hljs-string">"json"</span> };
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> jsonData <span class="hljs-keyword">from</span> <span class="hljs-string">"./data.json"</span> <span class="hljs-keyword">with</span> { <span class="hljs-attr">type</span>: <span class="hljs-string">"json"</span> };
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(jsonData.<span class="hljs-property">name</span>); <span class="hljs-comment">// =&gt; "John"</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(jsonData.<span class="hljs-property">age</span>); <span class="hljs-comment">// =&gt; 30</span>
 </code></pre>
@@ -1901,7 +1864,7 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> jsonData = <span class="hljs-keyword">await</span> <span class="hljs-keyword">import</span>(<span class="hljs-string">"./data.json"</span>, { <span class="hljs-attr">with</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">"json"</span> } });
 </code></pre>
 <p>実行環境によってサポートしているインポート属性の<code>type</code>は異なりますが、ブラウザではJSON以外にCSSなどもサポートしています。</p>
-<h2 id="run-es-modules"><a name="run-es-modules" class="plugin-anchor" href="#run-es-modules"><i class="fa fa-link" aria-hidden="true"></i></a>ECMAScriptモジュールを実行する </h2>
+<h2 id="run-es-modules"><a name="run-es-modules" class="plugin-anchor" href="#run-es-modules"><i class="fa fa-link" aria-hidden="true"></i></a>ECMAScriptモジュールを実行する</h2>
 <p>作成したECMAScriptモジュールを実行するためには、起点となるJavaScriptファイルをECMAScriptモジュールとしてウェブブラウザに読み込ませる必要があります。
 ウェブブラウザは<code>script</code>要素によってJavaScriptファイルを読み込み、実行します。
 次のように<code>script</code>要素に<code>type="module"</code>属性を付与すると、ウェブブラウザはJavaScriptファイルをECMAScriptモジュールとして読み込みます。</p>
@@ -1947,7 +1910,7 @@ ECMAScriptモジュールは、ES2015で導入されたJavaScriptファイルを
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"JavaScriptのモジュール（ECMAScriptモジュール）について紹介します。","sponsors":[],"title":"ECMAScriptモジュール","level":"1.3.28","depth":2,"next":{"title":"ECMAScript","level":"1.3.29","depth":2,"path":"basic/ecmascript/README.md","ref":"./basic/ecmascript/README.md","articles":[]},"previous":{"title":"Math","level":"1.3.27","depth":2,"path":"basic/math/README.md","ref":"./basic/math/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/module/README.md","mtime":"2026-11-22T12:00:03.741Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"JavaScriptのモジュール（ECMAScriptモジュール）について紹介します。","sponsors":[],"title":"ECMAScriptモジュール","level":"1.3.28","depth":2,"next":{"title":"ECMAScript","level":"1.3.29","depth":2,"path":"basic/ecmascript/README.md","ref":"./basic/ecmascript/README.md","articles":[]},"previous":{"title":"Math","level":"1.3.27","depth":2,"path":"basic/math/README.md","ref":"./basic/math/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/module/README.md","mtime":"2026-11-29T12:23:09.352Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

@@ -6,7 +6,7 @@
         <title>Todoアイテムの追加を実装する · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="TodoアプリへTodoアイテムを追加するフォームを作成していきます。フォームに入力された内容されたと送信イベントをどのようにハンドリングしていくかを見ていきます。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,10 +1596,10 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="form-event"><a name="form-event" class="plugin-anchor" href="#form-event"><i class="fa fa-link" aria-hidden="true"></i></a>Todoアイテムの追加を実装する </h1>
+                                <html><head></head><body><h1 id="form-event"><a name="form-event" class="plugin-anchor" href="#form-event"><i class="fa fa-link" aria-hidden="true"></i></a>Todoアイテムの追加を実装する</h1>
 <p>ここからはJavaScriptでTodoアプリの機能を作成していきます。</p>
 <p>このセクションでは、前のセクションでHTMLに目印をつけたTodoリスト（<code>#js-todo-list</code>）に対してTodoアイテムを追加する処理を実装します。</p>
-<h2 id="add-todo-item"><a name="add-todo-item" class="plugin-anchor" href="#add-todo-item"><i class="fa fa-link" aria-hidden="true"></i></a>Todoアイテムの追加 </h2>
+<h2 id="add-todo-item"><a name="add-todo-item" class="plugin-anchor" href="#add-todo-item"><i class="fa fa-link" aria-hidden="true"></i></a>Todoアイテムの追加</h2>
 <p>まず、Todoアプリではどのような操作をしたら、Todoアイテムを追加できるかを見ていきます。</p>
 <p>Todoアプリでは、ユーザーが次のような操作をした場合に、Todoアイテムを追加します。</p>
 <ol>
@@ -1614,7 +1614,7 @@
 <li>入力内容をタイトルにしたTodoアイテムを作成し、Todoリスト（<code>#js-todo-list</code>）にTodoアイテム要素を追加する</li>
 </ul>
 <p>まずは、form要素から送信されたイベントを受け取り、入力内容をコンソールログに表示してみることからはじめてみましょう。</p>
-<h2 id="input-to-console"><a name="input-to-console" class="plugin-anchor" href="#input-to-console"><i class="fa fa-link" aria-hidden="true"></i></a>入力内容をコンソールに表示する </h2>
+<h2 id="input-to-console"><a name="input-to-console" class="plugin-anchor" href="#input-to-console"><i class="fa fa-link" aria-hidden="true"></i></a>入力内容をコンソールに表示する</h2>
 <p>form要素でEnterキーを押して送信すると<code>submit</code>イベントが発生します。
 この<code>submit</code>イベントはHTML要素の<code>addEventListener</code>メソッドを利用することで受け取れます。</p>
 <p>次のコードでは、指定したform要素から<code>submit</code>イベントが発生したときに呼び出されるコールバック関数を登録しています。</p>
@@ -1626,11 +1626,9 @@ formElement.<span class="hljs-title function_">addEventListener</span>(<span cla
     <span class="hljs-comment">// イベントが発生したときに呼ばれるコールバック関数（イベントリスナー）</span>
 });
 </code></pre>
-<!-- textlint-disable prh -->
-<p>このようなイベントが発生した際に呼ばれるコールバック関数のことを<strong>イベントリスナー</strong>（イベントをリッスンするものという意味）と呼びます。
+<!-- textlint-disable prh --><p>このようなイベントが発生した際に呼ばれるコールバック関数のことを<strong>イベントリスナー</strong>（イベントをリッスンするものという意味）と呼びます。
 またイベントリスナーはイベントハンドラーとも呼ばれることがありますが、この書籍ではこの2つの言葉は同じ意味として扱います。</p>
-<!-- textlint-enable prh -->
-<p>フォームが送信されたときに入力内容をコンソールに表示するには、
+<!-- textlint-enable prh --><p>フォームが送信されたときに入力内容をコンソールに表示するには、
 <code>addEventListener</code>コールバック関数内で入力内容をConsole APIで出力すればよいことになります。</p>
 <p>入力内容はinput要素の<code>value</code>プロパティから取得できます。</p>
 <!-- doctest:disable -->
@@ -1642,9 +1640,7 @@ formElement.<span class="hljs-title function_">addEventListener</span>(<span cla
 <p>次のコードでは、フォーム（<code>#js-form</code>）をEnterで送信すると、input要素（<code>#js-form-input</code>）の内容をコンソールへ表示する処理を実装しています。</p>
 <div class="code-filename-block">
     <p class="code-filename">src/App.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">App</span> {
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">App</span> {
     <span class="hljs-title function_">mount</span>(<span class="hljs-params"></span>) {
         <span class="hljs-keyword">const</span> formElement = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">"#js-form"</span>);
         <span class="hljs-keyword">const</span> inputElement = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">"#js-form-input"</span>);
@@ -1660,9 +1656,7 @@ formElement.<span class="hljs-title function_">addEventListener</span>(<span cla
 そのため、<code>index.js</code>も変更して、<code>App</code>クラスの<code>mount</code>メソッドを呼び出すようにします。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">App</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./src/App.js"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">App</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./src/App.js"</span>;
 <span class="hljs-keyword">const</span> app = <span class="hljs-keyword">new</span> <span class="hljs-title class_">App</span>();
 app.<span class="hljs-title function_">mount</span>();
 </code></pre>
@@ -1674,23 +1668,17 @@ app.<span class="hljs-title function_">mount</span>();
 <p>フォームが持つデフォルトの動作とは、フォームの内容を指定したURLへ送信するという動作です。
 ここでは<code>form</code>要素に送信先が指定されていないため、現在のURLに対してフォームの内容を送信します。
 しかしこの動作は邪魔になるため、<code>event.preventDefault</code>メソッドを呼び出すことで、このデフォルトの動作をキャンセルしています。</p>
-<div class="code-filename-block"><p class="code-filename">src/App.jsより抜粋</p></div>
-
-<!-- doctest:disable -->
+<div class="code-filename-block"><p class="code-filename">src/App.jsより抜粋</p></div><!-- doctest:disable -->
 <pre><code class="lang-js">formElement.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">"submit"</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
     <span class="hljs-comment">// submitイベントの本来の動作を止める</span>
     event.<span class="hljs-title function_">preventDefault</span>();
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`入力欄の値: <span class="hljs-subst">${inputElement.value}</span>`</span>);
 });
 </code></pre>
-<!-- textlint-disable no-js-function-paren -->
-<p>現在のURLに対してフォームの送信が行われると、結果的にページがリロードされてしまいます。
+<!-- textlint-disable no-js-function-paren --><p>現在のURLに対してフォームの送信が行われると、結果的にページがリロードされてしまいます。
 そのため、<code>event.preventDefault()</code>を呼び出し、デフォルトの動作をキャンセルしていました。
 <code>event.preventDefault()</code>をコメントアウトすると、ページがリロードされてしまうことが確認できます。</p>
-<!-- textlint-enable no-js-function-paren -->
-<div class="code-filename-block"><p class="code-filename">src/App.jsから一部をコメントアウトした例</p></div>
-
-<!-- doctest:disable -->
+<!-- textlint-enable no-js-function-paren --><div class="code-filename-block"><p class="code-filename">src/App.jsから一部をコメントアウトした例</p></div><!-- doctest:disable -->
 <pre><code class="lang-js">formElement.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">"submit"</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
     <span class="hljs-comment">// preventDefaultしないとページがリロードされてしまう</span>
     <span class="hljs-comment">// event.preventDefault();</span>
@@ -1703,12 +1691,12 @@ app.<span class="hljs-title function_">mount</span>();
 ├── index.js (Appクラスのmountメソッドの呼び出し)
 └── src
     └── App.js (Appクラスのmountメソッドの実装)
-</code></pre><p>ここまでのTodoアプリは次のURLで確認できます。</p>
+</code></pre>
+<p>ここまでのTodoアプリは次のURLで確認できます。</p>
 <ul>
 <li><a href="https://jsprimer.net/use-case/todoapp/form-event/prevent-event/" target="_blank">https://jsprimer.net/use-case/todoapp/form-event/prevent-event/</a></li>
 </ul>
-<!-- sandpack:{"files":{"/src/App.js":{"active":true,"code":"export class App {\n    mount() {\n        const formElement = document.querySelector(\"#js-form\");\n        const inputElement = document.querySelector(\"#js-form-input\");\n        formElement.addEventListener(\"submit\", (event) => {\n            // submitイベントの本来の動作を止める\n            event.preventDefault();\n            console.log(`入力欄の値: ${inputElement.value}`);\n        });\n    }\n}\n"},"/index.js":{"code":"import { App } from \"./src/App.js\";\nconst app = new App();\napp.mount();\n"},"/src/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true},"/index.html":{"active":true,"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Todo App</title>\n    <link\n      href=\"https://jsprimer.net/use-case/todoapp/final/final/index.css\"\n      rel=\"stylesheet\"\n    />\n  </head>\n  <body>\n    <div class=\"todoapp\">\n      <form id=\"js-form\">\n        <input\n          id=\"js-form-input\"\n          class=\"new-todo\"\n          type=\"text\"\n          placeholder=\"What need to be done?\"\n          autocomplete=\"off\"\n        />\n      </form>\n      <div id=\"js-todo-list\" class=\"todo-list\">\n        \\u003c\\u0021\\u002d\\u002d 動的に更新されるTodoリスト \\u002d\\u002d\\u003e\n      </div>\n      <footer class=\"footer\">\n        <span id=\"js-todo-count\">Todoアイテム数: 0</span>\n      </footer>\n    </div>\n    <script src=\"./index.js\" type=\"module\"></script>\n  </body>\n</html>\n"}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":true,"showConsoleButton":true,"externalResources":["https://jsprimer.net/use-case/todoapp/final/final/index.css"]},"honkitSettings":{"isOpen":true,"hideExitButton":true}} -->
-<h2 id="input-to-todolist"><a name="input-to-todolist" class="plugin-anchor" href="#input-to-todolist"><i class="fa fa-link" aria-hidden="true"></i></a>入力内容をTodoリストに表示する </h2>
+<!-- sandpack:{"files":{"/src/App.js":{"active":true,"code":"export class App {\n    mount() {\n        const formElement = document.querySelector(\"#js-form\");\n        const inputElement = document.querySelector(\"#js-form-input\");\n        formElement.addEventListener(\"submit\", (event) => {\n            // submitイベントの本来の動作を止める\n            event.preventDefault();\n            console.log(`入力欄の値: ${inputElement.value}`);\n        });\n    }\n}\n"},"/index.js":{"code":"import { App } from \"./src/App.js\";\nconst app = new App();\napp.mount();\n"},"/src/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true},"/index.html":{"active":true,"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Todo App</title>\n    <link\n      href=\"https://jsprimer.net/use-case/todoapp/final/final/index.css\"\n      rel=\"stylesheet\"\n    />\n  </head>\n  <body>\n    <div class=\"todoapp\">\n      <form id=\"js-form\">\n        <input\n          id=\"js-form-input\"\n          class=\"new-todo\"\n          type=\"text\"\n          placeholder=\"What need to be done?\"\n          autocomplete=\"off\"\n        />\n      </form>\n      <div id=\"js-todo-list\" class=\"todo-list\">\n        \\u003c\\u0021\\u002d\\u002d 動的に更新されるTodoリスト \\u002d\\u002d\\u003e\n      </div>\n      <footer class=\"footer\">\n        <span id=\"js-todo-count\">Todoアイテム数: 0</span>\n      </footer>\n    </div>\n    <script src=\"./index.js\" type=\"module\"></script>\n  </body>\n</html>\n"}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":true,"showConsoleButton":true,"externalResources":["https://jsprimer.net/use-case/todoapp/final/final/index.css"]},"honkitSettings":{"isOpen":true,"hideExitButton":true}} --><h2 id="input-to-todolist"><a name="input-to-todolist" class="plugin-anchor" href="#input-to-todolist"><i class="fa fa-link" aria-hidden="true"></i></a>入力内容をTodoリストに表示する</h2>
 <p>フォーム送信時に入力内容を取得する方法がわかったので、次はその入力内容をTodoリスト（<code>#js-todo-list</code>）に表示します。</p>
 <p>HTMLではリストのアイテムを記述する際には<code>&lt;li&gt;</code>タグを使います。
 また後ほどTodoリストに表示するTodoアイテムの要素には、完了状態を表すチェックボックスや削除ボタンなども含めたいです。
@@ -1721,9 +1709,7 @@ ajaxappでの<code>escapeHTML</code>タグ関数では出力は<strong>HTML文�
 そのため、チェックボックスの状態が変わったことや削除ボタンが押されたことを知る必要があるTodoアプリではHTML要素が必要になります。</p>
 <div class="code-filename-block">
     <p class="code-filename">src/view/html-util.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">escapeSpecialChars</span>(<span class="hljs-params">str</span>) {
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">escapeSpecialChars</span>(<span class="hljs-params">str</span>) {
     <span class="hljs-keyword">return</span> str
         .<span class="hljs-title function_">replace</span>(<span class="hljs-regexp">/&amp;/g</span>, <span class="hljs-string">"&amp;amp;"</span>)
         .<span class="hljs-title function_">replace</span>(<span class="hljs-regexp">/&lt;/g</span>, <span class="hljs-string">"&amp;lt;"</span>)
@@ -1776,9 +1762,7 @@ ajaxappでの<code>escapeHTML</code>タグ関数では出力は<strong>HTML文�
 作成した要素は、<code>appendChild</code>メソッドなどで既存の要素に子要素として追加できます。</p>
 <div class="code-filename-block">
     <p class="code-filename">elementタグ関数のサンプルコード</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { element } <span class="hljs-keyword">from</span> <span class="hljs-string">"./html-util.js"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { element } <span class="hljs-keyword">from</span> <span class="hljs-string">"./html-util.js"</span>;
 <span class="hljs-comment">// HTML文字列からHTML要素を作成</span>
 <span class="hljs-keyword">const</span> newElement = element<span class="hljs-string">`&lt;ul&gt;
     &lt;li&gt;新しい要素&lt;/li&gt;
@@ -1786,15 +1770,12 @@ ajaxappでの<code>escapeHTML</code>タグ関数では出力は<strong>HTML文�
 <span class="hljs-comment">// 作成した要素を`document.body`の子要素として追加（appendChild）する</span>
 <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">appendChild</span>(newElement);
 </code></pre>
-<!-- sandpack:{"files":{"/src/view/html-util.js":{"code":"export function escapeSpecialChars(str) {\n    return str\n        .replace(/&/g, \"&amp;\")\n        .replace(/</g, \"&lt;\")\n        .replace(/>/g, \"&gt;\")\n        .replace(/\"/g, \"&quot;\")\n        .replace(/'/g, \"&#039;\");\n}\n\n/**\n * HTML文字列からHTML要素を作成して返す\n * @param {string} html \n */\nexport function htmlToElement(html) {\n    const template = document.createElement(\"template\");\n    template.innerHTML = html;\n    return template.content.firstElementChild;\n}\n\n/**\n * HTML文字列からDOM Nodeを作成して返すタグ関数\n * @return {Element}\n */\nexport function element(strings, ...values) {\n    const htmlString = strings.reduce((result, str, i) => {\n        const value = values[i - 1];\n        if (typeof value === \"string\") {\n            return result + escapeSpecialChars(value) + str;\n        } else {\n            return result + String(value) + str;\n        }\n    });\n    return htmlToElement(htmlString);\n}\n\n/**\n * コンテナ要素の中身をbodyElementで上書きする\n * @param {Element} bodyElement コンテナ要素の中身となる要素\n * @param {Element} containerElement コンテナ要素\n */\nexport function render(bodyElement, containerElement) {\n    // containerElementの中身を空にする\n    containerElement.innerHTML = \"\";\n    // containerElementの直下にbodyElementを追加する\n    containerElement.appendChild(bodyElement);\n}\n"},"/src/view/html-util-element-sample.js":{"active":true,"code":"import { element } from \"./html-util.js\";\n// HTML文字列からHTML要素を作成\nconst newElement = element`<ul>\n    <li>新しい要素</li>\n</ul>`;\n// 作成した要素を`document.body`の子要素として追加（appendChild）する\ndocument.body.appendChild(newElement);\n"}},"entry":"/src/view/html-util-element-sample.js","main":"/src/view/html-util-element-sample.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550},"honkitSettings":{"isOpen":false}} -->
-<p>ブラウザが提供する<code>appendChild</code>メソッドは子要素を追加するだけなので、すでに別の要素がある場合は末尾に追加されます。</p>
+<!-- sandpack:{"files":{"/src/view/html-util.js":{"code":"export function escapeSpecialChars(str) {\n    return str\n        .replace(/&/g, \"&amp;\")\n        .replace(/</g, \"&lt;\")\n        .replace(/>/g, \"&gt;\")\n        .replace(/\"/g, \"&quot;\")\n        .replace(/'/g, \"&#039;\");\n}\n\n/**\n * HTML文字列からHTML要素を作成して返す\n * @param {string} html \n */\nexport function htmlToElement(html) {\n    const template = document.createElement(\"template\");\n    template.innerHTML = html;\n    return template.content.firstElementChild;\n}\n\n/**\n * HTML文字列からDOM Nodeを作成して返すタグ関数\n * @return {Element}\n */\nexport function element(strings, ...values) {\n    const htmlString = strings.reduce((result, str, i) => {\n        const value = values[i - 1];\n        if (typeof value === \"string\") {\n            return result + escapeSpecialChars(value) + str;\n        } else {\n            return result + String(value) + str;\n        }\n    });\n    return htmlToElement(htmlString);\n}\n\n/**\n * コンテナ要素の中身をbodyElementで上書きする\n * @param {Element} bodyElement コンテナ要素の中身となる要素\n * @param {Element} containerElement コンテナ要素\n */\nexport function render(bodyElement, containerElement) {\n    // containerElementの中身を空にする\n    containerElement.innerHTML = \"\";\n    // containerElementの直下にbodyElementを追加する\n    containerElement.appendChild(bodyElement);\n}\n"},"/src/view/html-util-element-sample.js":{"active":true,"code":"import { element } from \"./html-util.js\";\n// HTML文字列からHTML要素を作成\nconst newElement = element`<ul>\n    <li>新しい要素</li>\n</ul>`;\n// 作成した要素を`document.body`の子要素として追加（appendChild）する\ndocument.body.appendChild(newElement);\n"}},"entry":"/src/view/html-util-element-sample.js","main":"/src/view/html-util-element-sample.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550},"honkitSettings":{"isOpen":false}} --><p>ブラウザが提供する<code>appendChild</code>メソッドは子要素を追加するだけなので、すでに別の要素がある場合は末尾に追加されます。</p>
 <p><code>render</code>関数は指定したコンテナ要素（親となる要素）の子要素を上書きする関数となります。
 動作的には一度子要素をすべて消したあとに<code>appendChild</code>で子要素として追加しています。</p>
 <div class="code-filename-block">
     <p class="code-filename">render関数のサンプルコード</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { element, render } <span class="hljs-keyword">from</span> <span class="hljs-string">"./html-util.js"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { element, render } <span class="hljs-keyword">from</span> <span class="hljs-string">"./html-util.js"</span>;
 <span class="hljs-comment">// renderの前に、要素をdocument.bodyへ追加する</span>
 <span class="hljs-keyword">const</span> oldElement = element<span class="hljs-string">`&lt;ul&gt;
     &lt;li&gt;既存の要素&lt;/li&gt;
@@ -1808,8 +1789,7 @@ ajaxappでの<code>escapeHTML</code>タグ関数では出力は<strong>HTML文�
 <span class="hljs-comment">// すでに`document.body`以下にある要素は上書きされる</span>
 <span class="hljs-title function_">render</span>(newElement, <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>);
 </code></pre>
-<!-- sandpack:{"files":{"/src/view/html-util.js":{"code":"export function escapeSpecialChars(str) {\n    return str\n        .replace(/&/g, \"&amp;\")\n        .replace(/</g, \"&lt;\")\n        .replace(/>/g, \"&gt;\")\n        .replace(/\"/g, \"&quot;\")\n        .replace(/'/g, \"&#039;\");\n}\n\n/**\n * HTML文字列からHTML要素を作成して返す\n * @param {string} html \n */\nexport function htmlToElement(html) {\n    const template = document.createElement(\"template\");\n    template.innerHTML = html;\n    return template.content.firstElementChild;\n}\n\n/**\n * HTML文字列からDOM Nodeを作成して返すタグ関数\n * @return {Element}\n */\nexport function element(strings, ...values) {\n    const htmlString = strings.reduce((result, str, i) => {\n        const value = values[i - 1];\n        if (typeof value === \"string\") {\n            return result + escapeSpecialChars(value) + str;\n        } else {\n            return result + String(value) + str;\n        }\n    });\n    return htmlToElement(htmlString);\n}\n\n/**\n * コンテナ要素の中身をbodyElementで上書きする\n * @param {Element} bodyElement コンテナ要素の中身となる要素\n * @param {Element} containerElement コンテナ要素\n */\nexport function render(bodyElement, containerElement) {\n    // containerElementの中身を空にする\n    containerElement.innerHTML = \"\";\n    // containerElementの直下にbodyElementを追加する\n    containerElement.appendChild(bodyElement);\n}\n"},"/src/view/html-util-render-sample.js":{"active":true,"code":"import { element, render } from \"./html-util.js\";\n// renderの前に、要素をdocument.bodyへ追加する\nconst oldElement = element`<ul>\n    <li>既存の要素</li>\n</ul>`;\ndocument.body.appendChild(oldElement);\n// 新しい要素を作成する\nconst newElement = element`<ul>\n    <li>新しい要素</li>\n</ul>`;\n// `newElement`を`document.body`の子要素として追加する\n// すでに`document.body`以下にある要素は上書きされる\nrender(newElement, document.body);\n"}},"entry":"/src/view/html-util-render-sample.js","main":"/src/view/html-util-render-sample.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550},"honkitSettings":{"isOpen":false}} -->
-<p>実際に、この<code>element</code>タグ関数と<code>render</code>関数を使って、フォームから送信された入力内容をTodoリストに要素として追加してみます。</p>
+<!-- sandpack:{"files":{"/src/view/html-util.js":{"code":"export function escapeSpecialChars(str) {\n    return str\n        .replace(/&/g, \"&amp;\")\n        .replace(/</g, \"&lt;\")\n        .replace(/>/g, \"&gt;\")\n        .replace(/\"/g, \"&quot;\")\n        .replace(/'/g, \"&#039;\");\n}\n\n/**\n * HTML文字列からHTML要素を作成して返す\n * @param {string} html \n */\nexport function htmlToElement(html) {\n    const template = document.createElement(\"template\");\n    template.innerHTML = html;\n    return template.content.firstElementChild;\n}\n\n/**\n * HTML文字列からDOM Nodeを作成して返すタグ関数\n * @return {Element}\n */\nexport function element(strings, ...values) {\n    const htmlString = strings.reduce((result, str, i) => {\n        const value = values[i - 1];\n        if (typeof value === \"string\") {\n            return result + escapeSpecialChars(value) + str;\n        } else {\n            return result + String(value) + str;\n        }\n    });\n    return htmlToElement(htmlString);\n}\n\n/**\n * コンテナ要素の中身をbodyElementで上書きする\n * @param {Element} bodyElement コンテナ要素の中身となる要素\n * @param {Element} containerElement コンテナ要素\n */\nexport function render(bodyElement, containerElement) {\n    // containerElementの中身を空にする\n    containerElement.innerHTML = \"\";\n    // containerElementの直下にbodyElementを追加する\n    containerElement.appendChild(bodyElement);\n}\n"},"/src/view/html-util-render-sample.js":{"active":true,"code":"import { element, render } from \"./html-util.js\";\n// renderの前に、要素をdocument.bodyへ追加する\nconst oldElement = element`<ul>\n    <li>既存の要素</li>\n</ul>`;\ndocument.body.appendChild(oldElement);\n// 新しい要素を作成する\nconst newElement = element`<ul>\n    <li>新しい要素</li>\n</ul>`;\n// `newElement`を`document.body`の子要素として追加する\n// すでに`document.body`以下にある要素は上書きされる\nrender(newElement, document.body);\n"}},"entry":"/src/view/html-util-render-sample.js","main":"/src/view/html-util-render-sample.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550},"honkitSettings":{"isOpen":false}} --><p>実際に、この<code>element</code>タグ関数と<code>render</code>関数を使って、フォームから送信された入力内容をTodoリストに要素として追加してみます。</p>
 <p>まず最初に、<code>App.js</code>から先ほど作成した<code>html-util.js</code>の<code>element</code>タグ関数と<code>render</code>関数を<code>import</code>します。
 次に、Todoアイテムをまとめるリストを<code>todoListElement</code>として定義し、表示されているTodoアイテムの数を<code>todoItemCount</code>として定義します。</p>
 <p><code>submit</code>イベントのリスナー関数で、入力された内容をもとにTodoリストとTodoアイテム数の表示を更新していきます。
@@ -1817,9 +1797,7 @@ Todoアイテムを表現する要素を作成し、Todoリストの子要素と
 最後にTodoアイテムの数を1増やして、Todoアイテム数（<code>#js-todo-count</code>）のテキスト（<code>textContent</code>）を更新します。</p>
 <div class="code-filename-block">
     <p class="code-filename">src/App.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { element, render } <span class="hljs-keyword">from</span> <span class="hljs-string">"./view/html-util.js"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { element, render } <span class="hljs-keyword">from</span> <span class="hljs-string">"./view/html-util.js"</span>;
 
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">App</span> {
     <span class="hljs-title function_">mount</span>(<span class="hljs-params"></span>) {
@@ -1860,21 +1838,21 @@ Todoアイテムを表現する要素を作成し、Todoリストの子要素と
     ├── App.js(Todoアイテムの表示の実装)
     └── view
         └── html-util.js(新規追加)
-</code></pre><p>ここまでのTodoアプリは次のURLで確認できます。</p>
+</code></pre>
+<p>ここまでのTodoアプリは次のURLで確認できます。</p>
 <ul>
 <li><a href="https://jsprimer.net/use-case/todoapp/form-event/add-todo-item/" target="_blank">https://jsprimer.net/use-case/todoapp/form-event/add-todo-item/</a></li>
 </ul>
-<!-- sandpack:{"files":{"/index.html":{"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Todo App</title>\n    <link\n      href=\"https://jsprimer.net/use-case/todoapp/final/final/index.css\"\n      rel=\"stylesheet\"\n    />\n  </head>\n  <body>\n    <div class=\"todoapp\">\n      <form id=\"js-form\">\n        <input\n          id=\"js-form-input\"\n          class=\"new-todo\"\n          type=\"text\"\n          placeholder=\"What need to be done?\"\n          autocomplete=\"off\"\n        />\n      </form>\n      <div id=\"js-todo-list\" class=\"todo-list\">\n        \\u003c\\u0021\\u002d\\u002d 動的に更新されるTodoリスト \\u002d\\u002d\\u003e\n      </div>\n      <footer class=\"footer\">\n        <span id=\"js-todo-count\">Todoアイテム数: 0</span>\n      </footer>\n    </div>\n    <script src=\"./index.js\" type=\"module\"></script>\n  </body>\n</html>\n"},"/index.js":{"code":"import { App } from \"./src/App.js\";\nconst app = new App();\napp.mount();\n"},"/src/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true},"/src/App.js":{"active":true,"code":"import { element, render } from \"./view/html-util.js\";\n\nexport class App {\n    mount() {\n        const formElement = document.querySelector(\"#js-form\");\n        const inputElement = document.querySelector(\"#js-form-input\");\n        const containerElement = document.querySelector(\"#js-todo-list\");\n        const todoItemCountElement = document.querySelector(\"#js-todo-count\");\n        // TodoリストをまとめるList要素\n        const todoListElement = element`<ul></ul>`;\n        // Todoアイテム数\n        let todoItemCount = 0;\n        formElement.addEventListener(\"submit\", (event) => {\n            // 本来のsubmitイベントの動作を止める\n            event.preventDefault();\n            // 追加するTodoアイテムの要素(li要素)を作成する\n            const todoItemElement = element`<li>${inputElement.value}</li>`;\n            // TodoアイテムをtodoListElementに追加する\n            todoListElement.appendChild(todoItemElement);\n            // コンテナ要素の中身をTodoリストをまとめるList要素で上書きする\n            render(todoListElement, containerElement);\n            // Todoアイテム数を+1し、表示されてるテキストを更新する\n            todoItemCount += 1;\n            todoItemCountElement.textContent = `Todoアイテム数: ${todoItemCount}`;\n            // 入力欄を空文字列にしてリセットする\n            inputElement.value = \"\";\n        });\n    }\n}\n"},"/src/view/html-util.js":{"code":"export function escapeSpecialChars(str) {\n    return str\n        .replace(/&/g, \"&amp;\")\n        .replace(/</g, \"&lt;\")\n        .replace(/>/g, \"&gt;\")\n        .replace(/\"/g, \"&quot;\")\n        .replace(/'/g, \"&#039;\");\n}\n\n/**\n * HTML文字列からHTML要素を作成して返す\n * @param {string} html \n */\nexport function htmlToElement(html) {\n    const template = document.createElement(\"template\");\n    template.innerHTML = html;\n    return template.content.firstElementChild;\n}\n\n/**\n * HTML文字列からDOM Nodeを作成して返すタグ関数\n * @return {Element}\n */\nexport function element(strings, ...values) {\n    const htmlString = strings.reduce((result, str, i) => {\n        const value = values[i - 1];\n        if (typeof value === \"string\") {\n            return result + escapeSpecialChars(value) + str;\n        } else {\n            return result + String(value) + str;\n        }\n    });\n    return htmlToElement(htmlString);\n}\n\n/**\n * コンテナ要素の中身をbodyElementで上書きする\n * @param {Element} bodyElement コンテナ要素の中身となる要素\n * @param {Element} containerElement コンテナ要素\n */\nexport function render(bodyElement, containerElement) {\n    // containerElementの中身を空にする\n    containerElement.innerHTML = \"\";\n    // containerElementの直下にbodyElementを追加する\n    containerElement.appendChild(bodyElement);\n}\n"}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":false,"showConsoleButton":true,"externalResources":["https://jsprimer.net/use-case/todoapp/final/final/index.css"]},"honkitSettings":{"isOpen":true,"hideExitButton":true}} -->
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<!-- sandpack:{"files":{"/index.html":{"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Todo App</title>\n    <link\n      href=\"https://jsprimer.net/use-case/todoapp/final/final/index.css\"\n      rel=\"stylesheet\"\n    />\n  </head>\n  <body>\n    <div class=\"todoapp\">\n      <form id=\"js-form\">\n        <input\n          id=\"js-form-input\"\n          class=\"new-todo\"\n          type=\"text\"\n          placeholder=\"What need to be done?\"\n          autocomplete=\"off\"\n        />\n      </form>\n      <div id=\"js-todo-list\" class=\"todo-list\">\n        \\u003c\\u0021\\u002d\\u002d 動的に更新されるTodoリスト \\u002d\\u002d\\u003e\n      </div>\n      <footer class=\"footer\">\n        <span id=\"js-todo-count\">Todoアイテム数: 0</span>\n      </footer>\n    </div>\n    <script src=\"./index.js\" type=\"module\"></script>\n  </body>\n</html>\n"},"/index.js":{"code":"import { App } from \"./src/App.js\";\nconst app = new App();\napp.mount();\n"},"/src/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true},"/src/App.js":{"active":true,"code":"import { element, render } from \"./view/html-util.js\";\n\nexport class App {\n    mount() {\n        const formElement = document.querySelector(\"#js-form\");\n        const inputElement = document.querySelector(\"#js-form-input\");\n        const containerElement = document.querySelector(\"#js-todo-list\");\n        const todoItemCountElement = document.querySelector(\"#js-todo-count\");\n        // TodoリストをまとめるList要素\n        const todoListElement = element`<ul></ul>`;\n        // Todoアイテム数\n        let todoItemCount = 0;\n        formElement.addEventListener(\"submit\", (event) => {\n            // 本来のsubmitイベントの動作を止める\n            event.preventDefault();\n            // 追加するTodoアイテムの要素(li要素)を作成する\n            const todoItemElement = element`<li>${inputElement.value}</li>`;\n            // TodoアイテムをtodoListElementに追加する\n            todoListElement.appendChild(todoItemElement);\n            // コンテナ要素の中身をTodoリストをまとめるList要素で上書きする\n            render(todoListElement, containerElement);\n            // Todoアイテム数を+1し、表示されてるテキストを更新する\n            todoItemCount += 1;\n            todoItemCountElement.textContent = `Todoアイテム数: ${todoItemCount}`;\n            // 入力欄を空文字列にしてリセットする\n            inputElement.value = \"\";\n        });\n    }\n}\n"},"/src/view/html-util.js":{"code":"export function escapeSpecialChars(str) {\n    return str\n        .replace(/&/g, \"&amp;\")\n        .replace(/</g, \"&lt;\")\n        .replace(/>/g, \"&gt;\")\n        .replace(/\"/g, \"&quot;\")\n        .replace(/'/g, \"&#039;\");\n}\n\n/**\n * HTML文字列からHTML要素を作成して返す\n * @param {string} html \n */\nexport function htmlToElement(html) {\n    const template = document.createElement(\"template\");\n    template.innerHTML = html;\n    return template.content.firstElementChild;\n}\n\n/**\n * HTML文字列からDOM Nodeを作成して返すタグ関数\n * @return {Element}\n */\nexport function element(strings, ...values) {\n    const htmlString = strings.reduce((result, str, i) => {\n        const value = values[i - 1];\n        if (typeof value === \"string\") {\n            return result + escapeSpecialChars(value) + str;\n        } else {\n            return result + String(value) + str;\n        }\n    });\n    return htmlToElement(htmlString);\n}\n\n/**\n * コンテナ要素の中身をbodyElementで上書きする\n * @param {Element} bodyElement コンテナ要素の中身となる要素\n * @param {Element} containerElement コンテナ要素\n */\nexport function render(bodyElement, containerElement) {\n    // containerElementの中身を空にする\n    containerElement.innerHTML = \"\";\n    // containerElementの直下にbodyElementを追加する\n    containerElement.appendChild(bodyElement);\n}\n"}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":false,"showConsoleButton":true,"externalResources":["https://jsprimer.net/use-case/todoapp/final/final/index.css"]},"honkitSettings":{"isOpen":true,"hideExitButton":true}} --><h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>このセクションではform要素の<code>submit</code>イベントをリッスンし、入力内容を元にTodoアイテムを作成し、これをTodoリストに追加する機能を実装しました。
 今回のTodoアイテムの追加のように、多くのウェブアプリは何らかのイベントをリッスンして表示を更新します。
 このような、イベントが発生したことを元に処理を進める方法を<strong>イベント駆動</strong>（イベントドリブン）と呼びます。</p>
-<p>今回のTodoアイテムの追加では、<code>submit</code>イベントを入力にして、Todoリスト要素を<strong>直接HTML要素として追加</strong>するという方法を取っていました。
+<p>今回のTodoアイテムの追加では、<code>submit</code>イベントを入力にして、Todoリスト要素を<strong>直接HTML要素として追加</strong>するという方法を取っていました。</p>
 <!-- textlint-disable -->
-このように直接DOMを更新するという方法はコードが短くなりますが、DOMのみにしか状態が残らないため柔軟性がなくなるという問題があります。
+<p>このように直接DOMを更新するという方法はコードが短くなりますが、DOMのみにしか状態が残らないため柔軟性がなくなるという問題があります。</p>
 <!-- textlint-enable -->
-次のセクションでは、実際に起きる問題やそれを解決するための仕組みを見ていきます。</p>
-<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト </h2>
+<p>次のセクションでは、実際に起きる問題やそれを解決するための仕組みを見ていきます。</p>
+<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト</h2>
 <ul>
 <li>フォームの送信を<code>submit</code>イベントで受け取り、入力内容を確認した</li>
 <li>HTML文字列からHTML要素を作成する<code>html-util.js</code>を実装した</li>
@@ -1920,7 +1898,7 @@ Todoアイテムを表現する要素を作成し、Todoリストの子要素と
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"TodoアプリへTodoアイテムを追加するフォームを作成していきます。フォームに入力された内容されたと送信イベントをどのようにハンドリングしていくかを見ていきます。","sponsors":[],"title":"Todoアイテムの追加を実装する","level":"1.4.4.3","depth":3,"next":{"title":"イベントとモデル","level":"1.4.4.4","depth":3,"path":"use-case/todoapp/event-model/README.md","ref":"./use-case/todoapp/event-model/README.md","articles":[]},"previous":{"title":"アプリの構成要素","level":"1.4.4.2","depth":3,"path":"use-case/todoapp/app-structure/README.md","ref":"./use-case/todoapp/app-structure/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/todoapp/form-event/README.md","mtime":"2026-11-22T12:00:03.759Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"TodoアプリへTodoアイテムを追加するフォームを作成していきます。フォームに入力された内容されたと送信イベントをどのようにハンドリングしていくかを見ていきます。","sponsors":[],"title":"Todoアイテムの追加を実装する","level":"1.4.4.3","depth":3,"next":{"title":"イベントとモデル","level":"1.4.4.4","depth":3,"path":"use-case/todoapp/event-model/README.md","ref":"./use-case/todoapp/event-model/README.md","articles":[]},"previous":{"title":"アプリの構成要素","level":"1.4.4.2","depth":3,"path":"use-case/todoapp/app-structure/README.md","ref":"./use-case/todoapp/app-structure/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/todoapp/form-event/README.md","mtime":"2026-11-29T12:23:09.366Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../../..","book":{"language":""}}</script>
 </div>
 
         

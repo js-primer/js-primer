@@ -6,7 +6,7 @@
         <title>Promiseを活用する · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="Promiseを活用し、ソースコードの整理とエラーハンドリングを行います。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,10 +1596,10 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="use-promise"><a name="use-promise" class="plugin-anchor" href="#use-promise"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseを活用する </h1>
+                                <html><head></head><body><h1 id="use-promise"><a name="use-promise" class="plugin-anchor" href="#use-promise"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseを活用する</h1>
 <p>ここまでのセクションで、Fetch APIを使ってAjax通信を行い、サーバーから取得したデータを表示できました。
 最後に、Fetch APIの返り値でもある<strong>Promise</strong>を活用してソースコードを整理することで、エラーハンドリングをしっかり行います。</p>
-<h2 id="split-function"><a name="split-function" class="plugin-anchor" href="#split-function"><i class="fa fa-link" aria-hidden="true"></i></a>関数の分割 </h2>
+<h2 id="split-function"><a name="split-function" class="plugin-anchor" href="#split-function"><i class="fa fa-link" aria-hidden="true"></i></a>関数の分割</h2>
 <p>まずは、大きくなりすぎた<code>fetchUserInfo</code>関数を整理しましょう。
 この関数では、Fetch APIを使ったデータの取得・HTML文字列の組み立て・組み立てたHTMLの表示をしています。
 そこで、HTML文字列を組み立てる<code>createView</code>関数とHTMLを表示する<code>displayView</code>関数を作り、処理を分割します。</p>
@@ -1648,9 +1648,7 @@
 <p>ボタンのclickイベントで呼び出す関数もこれまでの<code>fetchUserInfo</code>関数から<code>main</code>関数に変更します。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.html</p>
-</div>
-
-<pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+</div><pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"ja"</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"utf-8"</span> /&gt;</span>
@@ -1668,7 +1666,7 @@
   <span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span>
 </code></pre>
-<h2 id="error-handling"><a name="error-handling" class="plugin-anchor" href="#error-handling"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseのエラーハンドリング </h2>
+<h2 id="error-handling"><a name="error-handling" class="plugin-anchor" href="#error-handling"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseのエラーハンドリング</h2>
 <p>次に<code>fetchUserInfo</code>関数を変更し、Fetch APIの返り値でもあるPromiseオブジェクトを<code>return</code>します。
 この変更によって、<code>fetchUserInfo</code>関数を呼び出す<code>main</code>関数のほうで非同期処理の結果を扱えるようになります。
 Promiseチェーンの中で投げられたエラーは、Promiseの<code>catch</code>メソッドを使って一箇所で受け取れます。</p>
@@ -1706,13 +1704,11 @@ Promiseチェーンがエラーとなるため、<code>main</code>関数の<code
         });
 }
 </code></pre>
-<h3 id="refactor-promise-chain"><a name="refactor-promise-chain" class="plugin-anchor" href="#refactor-promise-chain"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseチェーンのリファクタリング </h3>
-<!-- textlint-disable ja-technical-writing/sentence-length -->
-<p>現在の<code>fetchUserInfo</code>関数はデータの取得に加えて、HTMLの組み立て（<code>createView</code>）と表示（<code>displayView</code>）も行っています。
+<h3 id="refactor-promise-chain"><a name="refactor-promise-chain" class="plugin-anchor" href="#refactor-promise-chain"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseチェーンのリファクタリング</h3>
+<!-- textlint-disable ja-technical-writing/sentence-length --><p>現在の<code>fetchUserInfo</code>関数はデータの取得に加えて、HTMLの組み立て（<code>createView</code>）と表示（<code>displayView</code>）も行っています。
 <code>fetchUserInfo</code>関数に処理が集中して見通しが悪いため、<code>fetchUserInfo</code>関数はデータの取得だけを行うように変更します。
 併せて<code>main</code>関数で、データの取得（<code>fetchUserInfo</code>）、HTMLの組み立て（<code>createView</code>）と表示（<code>displayView</code>）という一連の流れをPromiseチェーンで行うように変更していきます。</p>
-<!-- textlint-enable ja-technical-writing/sentence-length -->
-<p>Promiseの<code>then</code>メソッドでつながるPromiseチェーンは、<code>then</code>に渡されたコールバック関数の返り値をそのまま次の<code>then</code>へ渡します。
+<!-- textlint-enable ja-technical-writing/sentence-length --><p>Promiseの<code>then</code>メソッドでつながるPromiseチェーンは、<code>then</code>に渡されたコールバック関数の返り値をそのまま次の<code>then</code>へ渡します。
 ただし、コールバック関数の返り値がPromiseである場合は、そのPromiseで解決された値を次の<code>then</code>に渡します。
 つまり、<code>then</code>のコールバック関数が同期処理から非同期処理に変わったとしても、次の<code>then</code>が受け取る値の型は変わらないということです。</p>
 <p>Promiseチェーンを使って処理を分割する利点は、同期処理と非同期処理を区別せずに連鎖できることです。
@@ -1751,7 +1747,7 @@ Responseの<code>json</code>メソッドの返り値はJSONオブジェクトで
         });
 }
 </code></pre>
-<h3 id="rewrite-to-async-function"><a name="rewrite-to-async-function" class="plugin-anchor" href="#rewrite-to-async-function"><i class="fa fa-link" aria-hidden="true"></i></a>Async Functionへの置き換え </h3>
+<h3 id="rewrite-to-async-function"><a name="rewrite-to-async-function" class="plugin-anchor" href="#rewrite-to-async-function"><i class="fa fa-link" aria-hidden="true"></i></a>Async Functionへの置き換え</h3>
 <p>Promiseチェーンによって、Promiseの非同期処理と同じ見た目で同期処理を記述できるようになりました。
 さらにAsync Functionを使うと、同期処理と同じ見た目でPromiseの非同期処理を記述できるようになります。
 Promiseの<code>then</code>メソッドによるコールバック関数の入れ子がなくなり、手続き的で可読性が高いコードになります。
@@ -1771,14 +1767,12 @@ Promiseの<code>then</code>メソッドによるコールバック関数の入�
     }
 }
 </code></pre>
-<h2 id="changeable-userid"><a name="changeable-userid" class="plugin-anchor" href="#changeable-userid"><i class="fa fa-link" aria-hidden="true"></i></a>ユーザーIDを変更できるようにする </h2>
+<h2 id="changeable-userid"><a name="changeable-userid" class="plugin-anchor" href="#changeable-userid"><i class="fa fa-link" aria-hidden="true"></i></a>ユーザーIDを変更できるようにする</h2>
 <p>仕上げとして、今まで<code>js-primer-example</code>で固定としていたユーザーIDを変更できるようにしましょう。
 index.htmlに<code>&lt;input&gt;</code>タグを追加し、JavaScriptから値を取得するために<code>userId</code>というIDを付与しておきます。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.html</p>
-</div>
-
-<pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+</div><pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"ja"</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"utf-8"</span> /&gt;</span>
@@ -1799,9 +1793,7 @@ index.htmlに<code>&lt;input&gt;</code>タグを追加し、JavaScriptから値�
 <p>index.jsにも<code>&lt;input&gt;</code>タグから値を受け取るための処理を追加すると、最終的に次のようになります。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">main</span>(<span class="hljs-params"></span>) {
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">main</span>(<span class="hljs-params"></span>) {
     <span class="hljs-keyword">try</span> {
         <span class="hljs-keyword">const</span> userId = <span class="hljs-title function_">getUserId</span>();
         <span class="hljs-keyword">const</span> userInfo = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetchUserInfo</span>(userId);
@@ -1868,7 +1860,7 @@ index.htmlに<code>&lt;input&gt;</code>タグを追加し、JavaScriptから値�
 <p>アプリケーションを実行すると、次のようになります。
 要件を満たすことができたので、このアプリケーションはこれで完成です。</p>
 <p><img src="img/fig-1.png" alt="完成したアプリケーション"></img></p>
-<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト </h2>
+<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト</h2>
 <ul>
 <li>HTMLの組み立てと表示の処理を<code>createView</code>関数と<code>displayView</code>関数に分離した</li>
 <li><code>main</code>関数を宣言し、<code>fetchUserInfo</code>関数が返すPromiseのエラーハンドリングを行った</li>
@@ -1880,9 +1872,7 @@ index.htmlに<code>&lt;input&gt;</code>タグを追加し、JavaScriptから値�
 <ul>
 <li><a href="https://jsprimer.net/use-case/ajaxapp/promise/example/" target="_blank">https://jsprimer.net/use-case/ajaxapp/promise/example/</a></li>
 </ul>
-<!-- sandpackの問題でindex.jsがscriptタグとは異なる読み方がされ、globalに関数が追加されない。そのためappendCodeでglobalThisに関数を追加する -->
-<!-- sandpack:{"files":{"/index.js":{"code":"async function main() {\n    try {\n        const userId = getUserId();\n        const userInfo = await fetchUserInfo(userId);\n        const view = createView(userInfo);\n        displayView(view);\n    } catch (error) {\n        console.error(`エラーが発生しました (${error})`);\n    }\n}\n\nfunction fetchUserInfo(userId) {\n    return fetch(`https://api.github.com/users/${encodeURIComponent(userId)}`)\n        .then(response => {\n            if (!response.ok) {\n                return Promise.reject(new Error(`${response.status}: ${response.statusText}`));\n            } else {\n                return response.json();\n            }\n        });\n}\n\nfunction getUserId() {\n    return document.getElementById(\"userId\").value;\n}\n\nfunction createView(userInfo) {\n    return escapeHTML`\n    <h4>${userInfo.name} (@${userInfo.login})</h4>\n    <img src=\"${userInfo.avatar_url}\" alt=\"${userInfo.login}\" height=\"100\">\n    <dl>\n        <dt>Location</dt>\n        <dd>${userInfo.location}</dd>\n        <dt>Repositories</dt>\n        <dd>${userInfo.public_repos}</dd>\n    </dl>\n    `;\n}\n\nfunction displayView(view) {\n    const result = document.getElementById(\"result\");\n    result.innerHTML = view;\n}\n\nfunction escapeSpecialChars(str) {\n    return str\n        .replace(/&/g, \"&amp;\")\n        .replace(/</g, \"&lt;\")\n        .replace(/>/g, \"&gt;\")\n        .replace(/\"/g, \"&quot;\")\n        .replace(/'/g, \"&#039;\");\n}\n\nfunction escapeHTML(strings, ...values) {\n    return strings.reduce((result, str, i) => {\n        const value = values[i - 1];\n        if (typeof value === \"string\") {\n            return result + escapeSpecialChars(value) + str;\n        } else {\n            return result + String(value) + str;\n        }\n    });\n}\n/* この行は本編とは無関係であるため無視してください。 */ window.main = main;"},"/index.html":{"active":true,"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <title>Ajax Example</title>\n  </head>\n  <body>\n    <h2>GitHub User Info</h2>\n\n    <input id=\"userId\" type=\"text\" value=\"js-primer-example\" />\n    <button onclick=\"main();\">Get user info</button>\n\n    <div id=\"result\"></div>\n\n    <script src=\"index.js\"></script>\n  </body>\n</html>\n"},"/example/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":true,"showConsoleButton":true},"honkitSettings":{"isOpen":true,"hideExitButton":true}} -->
-</body></html>
+<!-- sandpackの問題でindex.jsがscriptタグとは異なる読み方がされ、globalに関数が追加されない。そのためappendCodeでglobalThisに関数を追加する --><!-- sandpack:{"files":{"/index.js":{"code":"async function main() {\n    try {\n        const userId = getUserId();\n        const userInfo = await fetchUserInfo(userId);\n        const view = createView(userInfo);\n        displayView(view);\n    } catch (error) {\n        console.error(`エラーが発生しました (${error})`);\n    }\n}\n\nfunction fetchUserInfo(userId) {\n    return fetch(`https://api.github.com/users/${encodeURIComponent(userId)}`)\n        .then(response => {\n            if (!response.ok) {\n                return Promise.reject(new Error(`${response.status}: ${response.statusText}`));\n            } else {\n                return response.json();\n            }\n        });\n}\n\nfunction getUserId() {\n    return document.getElementById(\"userId\").value;\n}\n\nfunction createView(userInfo) {\n    return escapeHTML`\n    <h4>${userInfo.name} (@${userInfo.login})</h4>\n    <img src=\"${userInfo.avatar_url}\" alt=\"${userInfo.login}\" height=\"100\">\n    <dl>\n        <dt>Location</dt>\n        <dd>${userInfo.location}</dd>\n        <dt>Repositories</dt>\n        <dd>${userInfo.public_repos}</dd>\n    </dl>\n    `;\n}\n\nfunction displayView(view) {\n    const result = document.getElementById(\"result\");\n    result.innerHTML = view;\n}\n\nfunction escapeSpecialChars(str) {\n    return str\n        .replace(/&/g, \"&amp;\")\n        .replace(/</g, \"&lt;\")\n        .replace(/>/g, \"&gt;\")\n        .replace(/\"/g, \"&quot;\")\n        .replace(/'/g, \"&#039;\");\n}\n\nfunction escapeHTML(strings, ...values) {\n    return strings.reduce((result, str, i) => {\n        const value = values[i - 1];\n        if (typeof value === \"string\") {\n            return result + escapeSpecialChars(value) + str;\n        } else {\n            return result + String(value) + str;\n        }\n    });\n}\n/* この行は本編とは無関係であるため無視してください。 */ window.main = main;"},"/index.html":{"active":true,"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <title>Ajax Example</title>\n  </head>\n  <body>\n    <h2>GitHub User Info</h2>\n\n    <input id=\"userId\" type=\"text\" value=\"js-primer-example\" />\n    <button onclick=\"main();\">Get user info</button>\n\n    <div id=\"result\"></div>\n\n    <script src=\"index.js\"></script>\n  </body>\n</html>\n"},"/example/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":true,"showConsoleButton":true},"honkitSettings":{"isOpen":true,"hideExitButton":true}} --></body></html>
                                 
 
                                 </section>
@@ -1912,7 +1902,7 @@ index.htmlに<code>&lt;input&gt;</code>タグを追加し、JavaScriptから値�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"Promiseを活用し、ソースコードの整理とエラーハンドリングを行います。","sponsors":[],"title":"Promiseを活用する","level":"1.4.2.4","depth":3,"next":{"title":"Node.jsでCLIアプリ","level":"1.4.3","depth":2,"path":"use-case/nodecli/README.md","ref":"./use-case/nodecli/README.md","articles":[{"title":"Node.jsでHello World","level":"1.4.3.1","depth":3,"path":"use-case/nodecli/helloworld/README.md","ref":"./use-case/nodecli/helloworld/README.md","articles":[]},{"title":"コマンドライン引数を処理する","level":"1.4.3.2","depth":3,"path":"use-case/nodecli/argument-parse/README.md","ref":"./use-case/nodecli/argument-parse/README.md","articles":[]},{"title":"ファイルを読み込む","level":"1.4.3.3","depth":3,"path":"use-case/nodecli/read-file/README.md","ref":"./use-case/nodecli/read-file/README.md","articles":[]},{"title":"MarkdownをHTMLに変換する","level":"1.4.3.4","depth":3,"path":"use-case/nodecli/md-to-html/README.md","ref":"./use-case/nodecli/md-to-html/README.md","articles":[]},{"title":"ユニットテストを記述する","level":"1.4.3.5","depth":3,"path":"use-case/nodecli/refactor-and-unittest/README.md","ref":"./use-case/nodecli/refactor-and-unittest/README.md","articles":[]}]},"previous":{"title":"データを表示する","level":"1.4.2.3","depth":3,"path":"use-case/ajaxapp/display/README.md","ref":"./use-case/ajaxapp/display/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/ajaxapp/promise/README.md","mtime":"2026-11-22T12:00:03.752Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"Promiseを活用し、ソースコードの整理とエラーハンドリングを行います。","sponsors":[],"title":"Promiseを活用する","level":"1.4.2.4","depth":3,"next":{"title":"Node.jsでCLIアプリ","level":"1.4.3","depth":2,"path":"use-case/nodecli/README.md","ref":"./use-case/nodecli/README.md","articles":[{"title":"Node.jsでHello World","level":"1.4.3.1","depth":3,"path":"use-case/nodecli/helloworld/README.md","ref":"./use-case/nodecli/helloworld/README.md","articles":[]},{"title":"コマンドライン引数を処理する","level":"1.4.3.2","depth":3,"path":"use-case/nodecli/argument-parse/README.md","ref":"./use-case/nodecli/argument-parse/README.md","articles":[]},{"title":"ファイルを読み込む","level":"1.4.3.3","depth":3,"path":"use-case/nodecli/read-file/README.md","ref":"./use-case/nodecli/read-file/README.md","articles":[]},{"title":"MarkdownをHTMLに変換する","level":"1.4.3.4","depth":3,"path":"use-case/nodecli/md-to-html/README.md","ref":"./use-case/nodecli/md-to-html/README.md","articles":[]},{"title":"ユニットテストを記述する","level":"1.4.3.5","depth":3,"path":"use-case/nodecli/refactor-and-unittest/README.md","ref":"./use-case/nodecli/refactor-and-unittest/README.md","articles":[]}]},"previous":{"title":"データを表示する","level":"1.4.2.3","depth":3,"path":"use-case/ajaxapp/display/README.md","ref":"./use-case/ajaxapp/display/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/ajaxapp/promise/README.md","mtime":"2026-11-29T12:23:09.360Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../../..","book":{"language":""}}</script>
 </div>
 
         

@@ -6,7 +6,7 @@
         <title>Map/Set · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="データの集合を扱うビルトインオブジェクトであるMapとSetについてを紹介します。オブジェクトの作成方法や更新方法から実際にどのようなケースで使うのかを紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,14 +1596,14 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="map-and-set"><a name="map-and-set" class="plugin-anchor" href="#map-and-set"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] Map/Set </h1>
+                                <html><head></head><body><h1 id="map-and-set"><a name="map-and-set" class="plugin-anchor" href="#map-and-set"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] Map/Set</h1>
 <p>JavaScriptでデータの集まり（コレクション）を扱うビルトインオブジェクトは、ObjectやArrayだけではありません。
 この章では、ES2015で導入されたマップ型のコレクションである<code>Map</code>と、セット型のコレクションである<code>Set</code>について学びます。</p>
-<h2 id="map"><a name="map" class="plugin-anchor" href="#map"><i class="fa fa-link" aria-hidden="true"></i></a>Map </h2>
+<h2 id="map"><a name="map" class="plugin-anchor" href="#map"><i class="fa fa-link" aria-hidden="true"></i></a>Map</h2>
 <p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Map" target="_blank">Map</a>はマップ型のコレクションを扱うためのビルトインオブジェクトです。
 マップとは、キーと値の組み合わせからなる抽象データ型です。
 他のプログラミング言語の文脈では辞書やハッシュマップ、連想配列などと呼ばれることもあります。</p>
-<h3 id="map-new"><a name="map-new" class="plugin-anchor" href="#map-new"><i class="fa fa-link" aria-hidden="true"></i></a>マップの作成と初期化 </h3>
+<h3 id="map-new"><a name="map-new" class="plugin-anchor" href="#map-new"><i class="fa fa-link" aria-hidden="true"></i></a>マップの作成と初期化</h3>
 <p><code>Map</code>オブジェクトを<code>new</code>することで、新しいマップを作成できます。
 作成されたばかりのマップは何も持っていません。
 そのため、マップが持つ要素の数を返す<code>size</code>プロパティは<code>0</code>を返します。</p>
@@ -1620,7 +1620,7 @@
 <span class="hljs-comment">// 2つのエントリーで初期化されている</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(map.<span class="hljs-property">size</span>); <span class="hljs-comment">// =&gt; 2</span>
 </code></pre>
-<h3 id="map-read-and-write"><a name="map-read-and-write" class="plugin-anchor" href="#map-read-and-write"><i class="fa fa-link" aria-hidden="true"></i></a>要素の追加と取り出し </h3>
+<h3 id="map-read-and-write"><a name="map-read-and-write" class="plugin-anchor" href="#map-read-and-write"><i class="fa fa-link" aria-hidden="true"></i></a>要素の追加と取り出し</h3>
 <p><code>Map</code>には新しい要素を<code>set</code>メソッドで追加でき、追加した要素を<code>get</code>メソッドで取り出せます。</p>
 <p><code>set</code>メソッドは特定のキーと値を持つ要素をマップに追加します。
 ただし、同じキーで複数回<code>set</code>メソッドを呼び出した際は、後から追加された値で上書きされます。</p>
@@ -1652,7 +1652,7 @@ map.<span class="hljs-title function_">delete</span>(<span class="hljs-string">"
 map.<span class="hljs-title function_">clear</span>();
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(map.<span class="hljs-property">size</span>); <span class="hljs-comment">// =&gt; 0</span>
 </code></pre>
-<h3 id="map-iteration"><a name="map-iteration" class="plugin-anchor" href="#map-iteration"><i class="fa fa-link" aria-hidden="true"></i></a>マップの反復処理 </h3>
+<h3 id="map-iteration"><a name="map-iteration" class="plugin-anchor" href="#map-iteration"><i class="fa fa-link" aria-hidden="true"></i></a>マップの反復処理</h3>
 <p>マップが持つ要素を列挙するメソッドとして、<code>forEach</code>、<code>keys</code>、<code>values</code>、<code>entries</code>があります。</p>
 <p><code>forEach</code>メソッドはマップが持つすべての要素を、マップへの挿入順に反復処理します。
 コールバック関数には引数として値、キー、マップの3つが渡されます。
@@ -1714,13 +1714,13 @@ map.<span class="hljs-title function_">forEach</span>(<span class="hljs-function
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>([...map.<span class="hljs-title function_">keys</span>()]); <span class="hljs-comment">// =&gt; ["key1", "key2"]</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>([...map.<span class="hljs-title function_">values</span>()]); <span class="hljs-comment">// =&gt; ["value1", "value2"]</span>
 </code></pre>
-<h3 id="map-group-by"><a name="map-group-by" class="plugin-anchor" href="#map-group-by"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2024] <code>Map.groupBy</code>静的メソッド </h3>
+<h3 id="map-group-by"><a name="map-group-by" class="plugin-anchor" href="#map-group-by"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2024] <code>Map.groupBy</code>静的メソッド</h3>
 <p><code>Map.groupBy</code>静的メソッドでは、配列からグループ分けしたマップを作成できます。
 これは配列からグループ分けしたオブジェクトを作成する<a href="../array/#object-group-by"><code>Object.groupBy</code></a>と同じく、ES2024で追加されたメソッドです。</p>
 <p><code>Map.groupBy</code>静的メソッドは、第一引数に配列などのiterableオブジェクト、第二引数にグループ分けの条件を返すコールバック関数を渡します。
 次のコードでは、配列<code>votes</code>の各要素の<code>vote</code>プロパティの値を使って、<code>yes</code>と<code>no</code>にグループ分けしたマップを作成しています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": 2024 } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": 2024 } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> votes = [
     { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">vote</span>: <span class="hljs-string">"yes"</span> },
     { <span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">vote</span>: <span class="hljs-string">"no"</span> },
@@ -1732,11 +1732,11 @@ map.<span class="hljs-title function_">forEach</span>(<span class="hljs-function
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(groupedVotes.<span class="hljs-title function_">get</span>(<span class="hljs-string">"yes"</span>)); <span class="hljs-comment">// =&gt; [{ id: 1, vote: "yes" }, { id: 3, vote: "yes" }, { id: 4, vote: "yes" }]</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(groupedVotes.<span class="hljs-title function_">get</span>(<span class="hljs-string">"no"</span>)); <span class="hljs-comment">// =&gt; [{ id: 2, vote: "no" }, { id: 5, vote: "no" }]</span>
 </code></pre>
-<h3 id="map-get-or-insert"><a name="map-get-or-insert" class="plugin-anchor" href="#map-get-or-insert"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2026] <code>Map.getOrInsert</code> / <code>getOrInsertComputed</code>メソッド </h3>
+<h3 id="map-get-or-insert"><a name="map-get-or-insert" class="plugin-anchor" href="#map-get-or-insert"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2026] <code>Map.getOrInsert</code> / <code>getOrInsertComputed</code>メソッド</h3>
 <p><code>getOrInsert</code>メソッドは、<code>get</code>メソッドと同じく指定したキーに対応する値を取得します。
 ただしキーが存在しない場合は、第二引数のデフォルト値をそのキーに追加したうえで、その値を返却します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2026" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2026" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
 
 <span class="hljs-comment">// キーが存在しない場合は、デフォルト値を追加して返す</span>
@@ -1751,8 +1751,8 @@ map.<span class="hljs-title function_">getOrInsert</span>(<span class="hljs-stri
 そのため、デフォルト値の計算コストが高い場合や副作用を伴う場合には、<code>getOrInsertComputed</code>メソッドが有用です。</p>
 <p><code>getOrInsertComputed</code>メソッドは、指定したキーが存在しない場合にのみコールバック関数を実行し、その返り値を値として追加して返します。
 これによりデフォルト値を遅延評価でき、不要な計算を避けられます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2026" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2026" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
 
 <span class="hljs-keyword">const</span> <span class="hljs-title function_">computeExpensiveValue</span> = (<span class="hljs-params">key</span>) =&gt; {
@@ -1767,7 +1767,7 @@ map.<span class="hljs-title function_">getOrInsertComputed</span>(<span class="h
 map.<span class="hljs-title function_">getOrInsertComputed</span>(<span class="hljs-string">"js"</span>, computeExpensiveValue).<span class="hljs-title function_">push</span>(<span class="hljs-string">"Set"</span>);
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(map.<span class="hljs-title function_">get</span>(<span class="hljs-string">"js"</span>)); <span class="hljs-comment">// =&gt; ["Map", "Set"]</span>
 </code></pre>
-<h3 id="object-and-map"><a name="object-and-map" class="plugin-anchor" href="#object-and-map"><i class="fa fa-link" aria-hidden="true"></i></a>マップとしてのObjectとMap </h3>
+<h3 id="object-and-map"><a name="object-and-map" class="plugin-anchor" href="#object-and-map"><i class="fa fa-link" aria-hidden="true"></i></a>マップとしてのObjectとMap</h3>
 <p>ES2015で<code>Map</code>が導入されるまで、JavaScriptにおいてマップ型を実現するために<code>Object</code>が利用されてきました。
 何かをキーにして値にアクセスするという点で、<code>Map</code>と<code>Object</code>はよく似ています。
 ただし、マップとしての<code>Object</code>にはいくつかの問題があります。</p>
@@ -1775,11 +1775,11 @@ map.<span class="hljs-title function_">getOrInsertComputed</span>(<span class="h
 <li><code>Object</code>の<code>prototype</code>オブジェクトから継承されたプロパティによって、意図しないマッピングを生じる危険性がある</li>
 <li>また、プロパティとしてデータを持つため、キーとして使えるのは文字列か<code>Symbol</code>に限られる</li>
 </ul>
-<p><code>Object</code>には<code>prototype</code>オブジェクトがあるため、いくつかのプロパティは初期化されたときから存在します。
+<p><code>Object</code>には<code>prototype</code>オブジェクトがあるため、いくつかのプロパティは初期化されたときから存在します。</p>
 <!-- textlint-disable -->
-<code>Object</code>をマップとして使うと、そのプロパティと同じ名前のキーを使おうとしたときに問題となります
+<p><code>Object</code>をマップとして使うと、そのプロパティと同じ名前のキーを使おうとしたときに問題となります</p>
 <!-- textlint-enable -->
-（詳細は「<a href="../object/">オブジェクト</a>」の章の「<a href="../object/#confirm-property">プロパティの存在を確認する</a>」を参照）。</p>
+<p>（詳細は「<a href="../object/">オブジェクト</a>」の章の「<a href="../object/#confirm-property">プロパティの存在を確認する</a>」を参照）。</p>
 <p>たとえば<code>constructor</code>という文字列は<code>Object.prototype.constructor</code>プロパティと衝突してしまいます。
 そのため<code>constructor</code>のような文字列をオブジェクトのキーに使うことで意図しないマッピングを生じる危険性があります。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1848,7 +1848,7 @@ map.<span class="hljs-title function_">set</span>(keyObj2, <span class="hljs-str
     <span class="hljs-title function_">sendPOSTRequest</span>(<span class="hljs-string">"/api/login"</span>, data);
 }
 </code></pre>
-<h3 id="weakmap"><a name="weakmap" class="plugin-anchor" href="#weakmap"><i class="fa fa-link" aria-hidden="true"></i></a>WeakMap </h3>
+<h3 id="weakmap"><a name="weakmap" class="plugin-anchor" href="#weakmap"><i class="fa fa-link" aria-hidden="true"></i></a>WeakMap</h3>
 <p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/WeakMap" target="_blank">WeakMap</a>は、<code>Map</code>と同じくマップを扱うためのビルトインオブジェクトです。
 <code>Map</code>と違う点は、キーを<strong>弱い参照</strong>（Weak Reference）で持つことです。</p>
 <p><a href="https://ja.wikipedia.org/wiki/%E5%BC%B1%E3%81%84%E5%8F%82%E7%85%A7" target="_blank">弱い参照</a>とは、ガベージコレクション（GC）によるオブジェクトの解放を妨げないための特殊な参照です。
@@ -1915,7 +1915,7 @@ event = <span class="hljs-literal">null</span>;
     <span class="hljs-keyword">return</span> cache.<span class="hljs-title function_">getOrInsertComputed</span>(element, <span class="hljs-function">(<span class="hljs-params">el</span>) =&gt;</span> el.<span class="hljs-title function_">getBoundingClientRect</span>().<span class="hljs-property">height</span>);
 }
 </code></pre>
-<h3 id="key-and-nan"><a name="key-and-nan" class="plugin-anchor" href="#key-and-nan"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] キーの等価性とNaN </h3>
+<h3 id="key-and-nan"><a name="key-and-nan" class="plugin-anchor" href="#key-and-nan"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] キーの等価性とNaN</h3>
 <p><code>Map</code>に値をセットする際のキーにはあらゆるオブジェクトが使えます。
 このときのマップが特定のキーをすでに持っているか、つまり挿入と上書きの判定は基本的に<code>===</code>演算子と同じです。</p>
 <p>ただし、キーが<code>NaN</code>の扱いだけが例外的に違います。<code>Map</code>におけるキーの比較では、<code>NaN</code>同士は常に等価であるとみなされます。
@@ -1930,12 +1930,12 @@ map.<span class="hljs-title function_">set</span>(<span class="hljs-title class_
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(map.<span class="hljs-title function_">has</span>(<span class="hljs-title class_">NaN</span>)); <span class="hljs-comment">// =&gt; true</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(map.<span class="hljs-title function_">get</span>(<span class="hljs-title class_">NaN</span>)); <span class="hljs-comment">// =&gt; "value"</span>
 </code></pre>
-<h2 id="set"><a name="set" class="plugin-anchor" href="#set"><i class="fa fa-link" aria-hidden="true"></i></a>Set </h2>
+<h2 id="set"><a name="set" class="plugin-anchor" href="#set"><i class="fa fa-link" aria-hidden="true"></i></a>Set</h2>
 <p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Set" target="_blank">Set</a>はセット型のコレクションを扱うためのビルトインオブジェクトです。
 セットとは、重複する値がないことを保証したコレクションのことを言います。
 <code>Set</code>は追加した値を列挙できるので、値が重複しないことを保証する配列のようなものとしてよく使われます。
 ただし、配列と違って要素は順序を持たず、インデックスによるアクセスはできません。</p>
-<h3 id="set-new"><a name="set-new" class="plugin-anchor" href="#set-new"><i class="fa fa-link" aria-hidden="true"></i></a>セットの作成と初期化 </h3>
+<h3 id="set-new"><a name="set-new" class="plugin-anchor" href="#set-new"><i class="fa fa-link" aria-hidden="true"></i></a>セットの作成と初期化</h3>
 <p><code>Set</code>オブジェクトを<code>new</code>することで、新しいセットを作れます。
 作成されたばかりのセットは何も持っていません。
 そのため、セットが持つ要素の数を返す<code>size</code>プロパティは0を返します。</p>
@@ -1953,7 +1953,7 @@ map.<span class="hljs-title function_">set</span>(<span class="hljs-title class_
 <span class="hljs-comment">// セットのサイズは2になる</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(set.<span class="hljs-property">size</span>); <span class="hljs-comment">// =&gt; 2</span>
 </code></pre>
-<h3 id="set-read-and-write"><a name="set-read-and-write" class="plugin-anchor" href="#set-read-and-write"><i class="fa fa-link" aria-hidden="true"></i></a>値の追加と取り出し </h3>
+<h3 id="set-read-and-write"><a name="set-read-and-write" class="plugin-anchor" href="#set-read-and-write"><i class="fa fa-link" aria-hidden="true"></i></a>値の追加と取り出し</h3>
 <p>作成したセットに値を追加するには、<code>add</code>メソッドを使います。
 先述のとおり、セットは重複する値を持たないことが保証されます。
 そのため、すでにセットが持っている値を<code>add</code>メソッドに渡した際は無視されます。</p>
@@ -1983,7 +1983,7 @@ set.<span class="hljs-title function_">delete</span>(<span class="hljs-string">"
 set.<span class="hljs-title function_">clear</span>();
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(set.<span class="hljs-property">size</span>); <span class="hljs-comment">// =&gt; 0</span>
 </code></pre>
-<h3 id="set-iteration"><a name="set-iteration" class="plugin-anchor" href="#set-iteration"><i class="fa fa-link" aria-hidden="true"></i></a>セットの反復処理 </h3>
+<h3 id="set-iteration"><a name="set-iteration" class="plugin-anchor" href="#set-iteration"><i class="fa fa-link" aria-hidden="true"></i></a>セットの反復処理</h3>
 <p>セットが持つ値を反復処理するには、<code>forEach</code>メソッドが利用できます。
 <code>forEach</code>メソッドではセットが持つすべての要素を、セットへの挿入順に反復します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2031,9 +2031,9 @@ set.<span class="hljs-title function_">forEach</span>(<span class="hljs-function
 <span class="hljs-comment">// SetオブジェクトをSpread構文で展開できる</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>([...set]); <span class="hljs-comment">// =&gt; ["a", "b"]</span>
 </code></pre>
-<h3 id="set-operation-methods"><a name="set-operation-methods" class="plugin-anchor" href="#set-operation-methods"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2025] 集合演算メソッド </h3>
+<h3 id="set-operation-methods"><a name="set-operation-methods" class="plugin-anchor" href="#set-operation-methods"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2025] 集合演算メソッド</h3>
 <p>ES2025では、<code>Set</code>オブジェクトに集合演算を行うためのメソッドが追加されました。これらのメソッドは大きく2種類に分けられます。</p>
-<h4 id="set-creation-methods"><a name="set-creation-methods" class="plugin-anchor" href="#set-creation-methods"><i class="fa fa-link" aria-hidden="true"></i></a>新しい集合を返すメソッド </h4>
+<h4 id="set-creation-methods"><a name="set-creation-methods" class="plugin-anchor" href="#set-creation-methods"><i class="fa fa-link" aria-hidden="true"></i></a>新しい集合を返すメソッド</h4>
 <p>次のメソッドは、2つの集合から新しい<code>Set</code>オブジェクトを作成して返します。</p>
 <ul>
 <li><code>Set.prototype.union(other)</code><sup>[ES2025]</sup>: 和集合を返す（両方の集合のすべての要素を含む集合）</li>
@@ -2042,8 +2042,8 @@ set.<span class="hljs-title function_">forEach</span>(<span class="hljs-function
 <li><code>Set.prototype.symmetricDifference(other)</code><sup>[ES2025]</sup>: 対称差集合を返す（どちらか一方の集合にのみ含まれる要素の集合）</li>
 </ul>
 <p>具体的な例を見てみましょう。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2025" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2025" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> setA = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]);
 <span class="hljs-keyword">const</span> setB = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>([<span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>, <span class="hljs-number">7</span>]);
 
@@ -2065,7 +2065,7 @@ set.<span class="hljs-title function_">forEach</span>(<span class="hljs-function
 </code></pre>
 <p>これらの集合演算を視覚的に表すと次のようになります。</p>
 <p><img src="set-creation-methods.excalidraw.svg" alt="集合演算の図：和集合・積集合・差集合・対称差集合"></img></p>
-<h4 id="set-relation-methods"><a name="set-relation-methods" class="plugin-anchor" href="#set-relation-methods"><i class="fa fa-link" aria-hidden="true"></i></a>集合の関係を判定するメソッド </h4>
+<h4 id="set-relation-methods"><a name="set-relation-methods" class="plugin-anchor" href="#set-relation-methods"><i class="fa fa-link" aria-hidden="true"></i></a>集合の関係を判定するメソッド</h4>
 <p>次のメソッドは、2つの集合の関係性を判定し、真偽値を返します。</p>
 <ul>
 <li><code>Set.prototype.isSubsetOf(other)</code><sup>[ES2025]</sup>: このセットが引数のセットの部分集合であるかの真偽値を返す</li>
@@ -2073,8 +2073,8 @@ set.<span class="hljs-title function_">forEach</span>(<span class="hljs-function
 <li><code>Set.prototype.isDisjointFrom(other)</code><sup>[ES2025]</sup>: このセットと引数のセットが互いに素（共通要素がない）であるかの真偽値を返す</li>
 </ul>
 <p>具体的な例を見てみましょう。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2025" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2025" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> superSet = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]);
 <span class="hljs-keyword">const</span> subSet = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>([<span class="hljs-number">2</span>, <span class="hljs-number">3</span>]);
 <span class="hljs-keyword">const</span> overlappingSet = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>([<span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>]);
@@ -2095,14 +2095,14 @@ set.<span class="hljs-title function_">forEach</span>(<span class="hljs-function
 <p>これらの集合演算を視覚的に表すと次のようになります。</p>
 <p><img src="set-relation-methods.excalidraw.svg" alt="集合の関係の図：部分集合・上位集合・互いに素"></img></p>
 <p>これらのメソッドを使うことで、数学的な集合操作をより簡単かつ効率的に行えるようになります。</p>
-<h3 id="weakset"><a name="weakset" class="plugin-anchor" href="#weakset"><i class="fa fa-link" aria-hidden="true"></i></a>WeakSet </h3>
+<h3 id="weakset"><a name="weakset" class="plugin-anchor" href="#weakset"><i class="fa fa-link" aria-hidden="true"></i></a>WeakSet</h3>
 <p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/WeakSet" target="_blank">WeakSet</a>は弱い参照で値を持つセットです。
 <code>WeakSet</code>は<code>Set</code>と似ていますが、iterableではないので追加した値を反復処理できません。
 つまり、<code>WeakSet</code>は値の追加と削除、存在確認以外のことができません。
 また、ES2025で<code>Set</code>に追加された集合演算メソッドも<code>WeakSet</code>では利用できません。
 データの格納ではなく、データの一意性を確認することに特化したセットと言えるでしょう。</p>
 <p>また、弱い参照で値を持つ特性上、<code>WeakSet</code>の値として使えるのは参照型のオブジェクトと<code>Symbol</code><sup><a href="#fn_es2023" id="reffn_es2023">es2023</a></sup>だけです。</p>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章ではMapとSetについて学びました。</p>
 <ul>
 <li><code>Map</code>はキーと値の組み合わせからなるコレクションを扱うビルトインオブジェクト</li>
@@ -2144,7 +2144,7 @@ set.<span class="hljs-title function_">forEach</span>(<span class="hljs-function
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"データの集合を扱うビルトインオブジェクトであるMapとSetについてを紹介します。オブジェクトの作成方法や更新方法から実際にどのようなケースで使うのかを紹介します。","sponsors":[],"title":"Map/Set","level":"1.3.23","depth":2,"next":{"title":"イテレータとジェネレータ","level":"1.3.24","depth":2,"path":"basic/iterator-generator/README.md","ref":"./basic/iterator-generator/README.md","articles":[]},"previous":{"title":"非同期処理:Promise/Async Function","level":"1.3.22","depth":2,"path":"basic/async/README.md","ref":"./basic/async/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/map-and-set/README.md","mtime":"2026-11-22T12:00:03.740Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"データの集合を扱うビルトインオブジェクトであるMapとSetについてを紹介します。オブジェクトの作成方法や更新方法から実際にどのようなケースで使うのかを紹介します。","sponsors":[],"title":"Map/Set","level":"1.3.23","depth":2,"next":{"title":"イテレータとジェネレータ","level":"1.3.24","depth":2,"path":"basic/iterator-generator/README.md","ref":"./basic/iterator-generator/README.md","articles":[]},"previous":{"title":"非同期処理:Promise/Async Function","level":"1.3.22","depth":2,"path":"basic/async/README.md","ref":"./basic/async/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/map-and-set/README.md","mtime":"2026-11-29T12:23:09.351Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

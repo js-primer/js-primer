@@ -6,7 +6,7 @@
         <title>値の評価と表示 · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="ブラウザでJavaScriptコードを実行する方法について紹介します。またプログラムを実行すると遭遇するエラーをどのように解決していくかを紹介します。エラーを大きく2種類に分けて構文エラーと実行時エラーについてそれぞれの問題点と解決の糸口を紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="read-eval-print"><a name="read-eval-print" class="plugin-anchor" href="#read-eval-print"><i class="fa fa-link" aria-hidden="true"></i></a>値の評価と表示 </h1>
+                                <html><head></head><body><h1 id="read-eval-print"><a name="read-eval-print" class="plugin-anchor" href="#read-eval-print"><i class="fa fa-link" aria-hidden="true"></i></a>値の評価と表示</h1>
 <p>変数宣言を使うことで値に名前をつける方法を学びました。
 次はその値をどのように評価するかについてです。</p>
 <p>値の評価とは、入力した値を評価してその結果を返すことを示しています。
@@ -1607,7 +1607,7 @@
 <li><code>const x = 1;</code>という文を評価することで変数を定義するが、この文には返り値はない</li>
 </ul>
 <p>この値の評価方法を確認するために、ウェブブラウザ（以下ブラウザ）を使ってJavaScriptを実行する方法を見ていきます。</p>
-<h2 id="recommended-browser"><a name="recommended-browser" class="plugin-anchor" href="#recommended-browser"><i class="fa fa-link" aria-hidden="true"></i></a>この書籍で利用するブラウザ </h2>
+<h2 id="recommended-browser"><a name="recommended-browser" class="plugin-anchor" href="#recommended-browser"><i class="fa fa-link" aria-hidden="true"></i></a>この書籍で利用するブラウザ</h2>
 <p>まずはブラウザ上でJavaScriptのコードを実行してみましょう。
 この書籍ではブラウザとして<a href="https://www.mozilla.org/ja/firefox/new/" target="_blank">Firefox</a>を利用します。
 次のURLからFirefoxをダウンロードし、インストールしてください。</p>
@@ -1618,11 +1618,11 @@
 <p>また、ブラウザによっては標準化されていないエラーメッセージの細かな違いや開発者ツールの使い方の違いなどもあります。
 この書籍ではFirefoxで実行した結果を記載しています。
 そのため、Firefox以外のブラウザでは細かな違いがあることに注意してください。</p>
-<h2 id="execute-js-on-browser"><a name="execute-js-on-browser" class="plugin-anchor" href="#execute-js-on-browser"><i class="fa fa-link" aria-hidden="true"></i></a>ブラウザでJavaScriptを実行する </h2>
+<h2 id="execute-js-on-browser"><a name="execute-js-on-browser" class="plugin-anchor" href="#execute-js-on-browser"><i class="fa fa-link" aria-hidden="true"></i></a>ブラウザでJavaScriptを実行する</h2>
 <p>ブラウザでJavaScriptを実行する方法としては大きく分けて2つあります。
 1つ目はブラウザの開発者ツールのコンソール上でJavaScriptコードを評価する方法です。
 2つ目はHTMLファイルを作成しJavaScriptコードを読み込む方法です。</p>
-<h3 id="repl-on-browser"><a name="repl-on-browser" class="plugin-anchor" href="#repl-on-browser"><i class="fa fa-link" aria-hidden="true"></i></a>ブラウザの開発者ツールのコンソール上でJavaScriptコードを評価する方法 </h3>
+<h3 id="repl-on-browser"><a name="repl-on-browser" class="plugin-anchor" href="#repl-on-browser"><i class="fa fa-link" aria-hidden="true"></i></a>ブラウザの開発者ツールのコンソール上でJavaScriptコードを評価する方法</h3>
 <p>ブラウザやNode.jsなど多くの実行環境には、コードを評価してその結果を表示するREPL（read–eval–print loop）と呼ばれる開発者向けの機能があります。
 Firefoxでは、開発者ツールの<strong>Webコンソール</strong>と呼ばれるパネルにREPL機能が含まれています。
 REPL機能を使うことで、試したいコードをその場で実行できるため、JavaScriptの動作を理解するのに役立ちます。</p>
@@ -1638,17 +1638,20 @@ REPL機能を使うことで、試したいコードをその場で実行でき�
 <p>REPLに<code>1</code>という値を入力しEnterキーを押すと、その評価結果である<code>1</code>が次の行に表示されます。</p>
 <pre><code>» 1
 1
-</code></pre><p><code>1 + 1</code> という式を入力すると、その評価結果である<code>2</code>が次の行に表示されます。</p>
+</code></pre>
+<p><code>1 + 1</code> という式を入力すると、その評価結果である<code>2</code>が次の行に表示されます。</p>
 <pre><code>» 1 + 1
 2
-</code></pre><p>次に<code>const</code>キーワードを使って<code>bookTitle</code>という変数を宣言してみると、<code>undefined</code>という結果が次の行に表示されます。
+</code></pre>
+<p>次に<code>const</code>キーワードを使って<code>bookTitle</code>という変数を宣言してみると、<code>undefined</code>という結果が次の行に表示されます。
 変数宣言は変数名と値を関連づけるだけであるため、変数宣言自体は何も値を返さないという意味で<code>undefined</code>が結果になります。
 REPLではそのまま次の入力ができるため、<code>bookTitle</code>という入力をすると、先ほど変数に入れた<code>"JavaScript Primer"</code>という結果が次の行に表示されます。</p>
 <pre><code>» const bookTitle = "JavaScript Primer";
 undefined
 » bookTitle
 "JavaScript Primer"
-</code></pre><p>このようにコマンドラインのREPL機能では、JavaScriptのコードを1行ごとに実行できます。
+</code></pre>
+<p>このようにコマンドラインのREPL機能では、JavaScriptのコードを1行ごとに実行できます。
 Shift + Enterで改行して複数行の入力もできます。
 好きな単位でJavaScriptのコードを評価できるため、コードの動きを簡単に試したい場合などに利用できます。</p>
 <p>注意点としては、REPLではそのREPLを終了するまで<code>const</code>キーワードなどで宣言した変数が残り続けます。
@@ -1658,9 +1661,10 @@ Shift + Enterで改行して複数行の入力もできます。
 undefined
 » const bookTitle = "JavaScript Primer";
 SyntaxError: redeclaration of const bookTitle
-</code></pre><p>ブラウザでは、開発者ツールを開いているウェブページでリロードするとREPLの実行状態もリセットされます。
+</code></pre>
+<p>ブラウザでは、開発者ツールを開いているウェブページでリロードするとREPLの実行状態もリセットされます。
 <code>redeclaration</code>（再定義）に関するエラーメッセージが出た際にはページをリロードしてみてください。</p>
-<h3 id="js-in-html"><a name="js-in-html" class="plugin-anchor" href="#js-in-html"><i class="fa fa-link" aria-hidden="true"></i></a>HTMLファイルを作成しJavaScriptコードを読み込む方法 </h3>
+<h3 id="js-in-html"><a name="js-in-html" class="plugin-anchor" href="#js-in-html"><i class="fa fa-link" aria-hidden="true"></i></a>HTMLファイルを作成しJavaScriptコードを読み込む方法</h3>
 <p>REPLはあくまで開発者向けの機能です。
 ウェブサイトではHTMLに記述した<code>&lt;script&gt;</code>タグでJavaScriptを読み込み実行します。
 ここでは、HTMLとJavaScriptファイルを使ったJavaScriptコードの実行方法を見ていきます。</p>
@@ -1672,18 +1676,14 @@ SyntaxError: redeclaration of const bookTitle
 <code>index.js</code>の中には次のようなコードを書いておきます。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-number">1</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-number">1</span>;
 </code></pre>
 <p>次にHTMLファイルとして<code>index.html</code>ファイルを<code>example/index.html</code>というパスに作成します。
 このHTMLファイルから先ほど作成した<code>index.js</code>ファイルを読み込み実行します。
 <code>index.html</code>の中には次のようなコードを書いておきます。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.html</p>
-</div>
-
-<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+</div><pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"UTF-8"</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Example<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
@@ -1700,7 +1700,7 @@ HTMLファイルを開いた際に、ブラウザのアドレスバーには<cod
 <p>先ほどと同じ手順で"Web コンソール"を開いてみると、コンソールには何も表示されていないはずです。
 REPLでは自動で評価結果のコンソール表示まで行いますが、JavaScriptコードとして読み込んだ場合は勝手に評価結果を表示することはありません。
 あくまで自動表示はREPLの機能です。そのため多くの実行環境では<strong>コンソール表示</strong>するためのAPI（機能）が存在しています。</p>
-<h2 id="console-api"><a name="console-api" class="plugin-anchor" href="#console-api"><i class="fa fa-link" aria-hidden="true"></i></a>Console API </h2>
+<h2 id="console-api"><a name="console-api" class="plugin-anchor" href="#console-api"><i class="fa fa-link" aria-hidden="true"></i></a>Console API</h2>
 <p>JavaScriptの多くの実行環境では、Console APIを使って<strong>コンソールに表示</strong>します。
 <code>console.log(引数)</code>の引数にコンソール表示したい値を渡すことで、評価結果がコンソールに表示されます。</p>
 <p>先ほどの<code>index.js</code>の中身を次のように書き換えます。
@@ -1708,27 +1708,21 @@ REPLでは自動で評価結果のコンソール表示まで行いますが、J
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <div class="code-filename-block">
     <p class="code-filename">index.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">1</span>); <span class="hljs-comment">// =&gt; 1</span>
+</div><pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">1</span>); <span class="hljs-comment">// =&gt; 1</span>
 </code></pre>
 <p>次のように引数に式を書いた場合は先に引数（<code>(</code>と<code>)</code>の間に書かれたもの）の式を評価してから、その結果をコンソールに表示します。
 そのため、<code>1 + 1</code> の評価結果として <code>2</code> がコンソールに表示されます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <div class="code-filename-block">
     <p class="code-filename">index.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">1</span> + <span class="hljs-number">1</span>); <span class="hljs-comment">// =&gt; 2</span>
+</div><pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">1</span> + <span class="hljs-number">1</span>); <span class="hljs-comment">// =&gt; 2</span>
 </code></pre>
 <p>同じように引数に変数を渡すこともできます。
 この場合もまず先に引数である変数を評価してから、その結果をコンソールに表示します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <div class="code-filename-block">
     <p class="code-filename">index.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> total = <span class="hljs-number">42</span> + <span class="hljs-number">42</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">const</span> total = <span class="hljs-number">42</span> + <span class="hljs-number">42</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(total); <span class="hljs-comment">// =&gt; 84</span>
 </code></pre>
 <p>Console APIは原始的なプリントデバッグとして利用できます。
@@ -1746,9 +1740,8 @@ total; <span class="hljs-comment">// =&gt; 84</span>
 <span class="hljs-comment">// Console APIでコンソールに表示する例</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"JavaScript"</span>); <span class="hljs-comment">// =&gt; "JavaScript"</span>
 </code></pre>
-<h2 id="execute-on-web"><a name="execute-on-web" class="plugin-anchor" href="#execute-on-web"><i class="fa fa-link" aria-hidden="true"></i></a>ウェブ版の書籍でコードを実行する </h2>
-<!-- TODO: Web版のみ表示する -->
-<p>ウェブ版の書籍では実行できるサンプルコードには<strong>実行</strong>というボタンが配置されています。
+<h2 id="execute-on-web"><a name="execute-on-web" class="plugin-anchor" href="#execute-on-web"><i class="fa fa-link" aria-hidden="true"></i></a>ウェブ版の書籍でコードを実行する</h2>
+<!-- TODO: Web版のみ表示する --><p>ウェブ版の書籍では実行できるサンプルコードには<strong>実行</strong>というボタンが配置されています。
 このボタンでは実行するたびに毎回新しい環境を作成して実行するため、REPLで発生する変数の再定義といった問題はおきません。</p>
 <p>一方で、REPLと同じように<code>1</code>というコードを実行すると<code>1</code>という評価結果を得られます。
 またConsole APIにも対応しています。サンプルコードを改変して実行するなど、よりコードへの理解を深めるために利用できます。</p>
@@ -1757,25 +1750,23 @@ total; <span class="hljs-comment">// =&gt; 84</span>
 <span class="hljs-comment">// 値を評価した場合は最後の結果が表示される</span>
 <span class="hljs-number">42</span>; <span class="hljs-comment">// =&gt; 42</span>
 </code></pre>
-<h2 id="eval-code-and-error"><a name="eval-code-and-error" class="plugin-anchor" href="#eval-code-and-error"><i class="fa fa-link" aria-hidden="true"></i></a>コードの評価とエラー </h2>
+<h2 id="eval-code-and-error"><a name="eval-code-and-error" class="plugin-anchor" href="#eval-code-and-error"><i class="fa fa-link" aria-hidden="true"></i></a>コードの評価とエラー</h2>
 <p>JavaScriptのコードを実行したときにエラーメッセージが表示されて意図したように動かなかった場合もあるはずです。
 プログラムを書くときに一度もエラーを出さずに書き終えることはほとんどありません。
 特に新しいプログラミング言語を学ぶ際にはトライアンドエラー（試行錯誤）することはとても重要です。</p>
 <p>エラーメッセージがWebコンソールに表示された際には、あわてずにそのエラーメッセージを読むことで多くの問題は解決できます。
 またエラーには大きく分けて構文エラーと実行時エラーの2種類があります。
 ここではエラーメッセージの簡単な読み方を知り、そのエラーを修正する足がかりを見ていきます。</p>
-<h3 id="syntax-error"><a name="syntax-error" class="plugin-anchor" href="#syntax-error"><i class="fa fa-link" aria-hidden="true"></i></a>構文エラー </h3>
+<h3 id="syntax-error"><a name="syntax-error" class="plugin-anchor" href="#syntax-error"><i class="fa fa-link" aria-hidden="true"></i></a>構文エラー</h3>
 <p>構文エラーは書かれたコードの文法が間違っている場合に発生するエラーです。</p>
 <p>JavaScriptエンジンは、コードをパース（解釈）してから、プログラムとして実行できる形に変換して実行します。
 コードをパースする際に文法の問題が見つかると、その時点で構文エラーが発生するためプログラムとして実行できません。</p>
 <p>次のコードでは、関数呼び出しに<code>)</code>をつけ忘れているため構文エラーが発生します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:Error --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:Error -->
 <div class="code-filename-block">
     <p class="code-filename">index.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">1</span>; <span class="hljs-comment">// =&gt; SyntaxError: missing ) after argument list</span>
+</div><pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">1</span>; <span class="hljs-comment">// =&gt; SyntaxError: missing ) after argument list</span>
 </code></pre>
 <p><img src="img/syntax-error.png" alt="SyntaxError in Console"></img></p>
 <p>Firefoxでこのコードを実行すると次のようなエラーメッセージがコンソールに表示されます。</p>
@@ -1788,24 +1779,23 @@ total; <span class="hljs-comment">// =&gt; 84</span>
 ^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^      ^^^^^^^^　^^^^
 エラーの種類                |                        | 　行番号:列番号
                   エラー内容の説明                 ファイル名
-</code></pre><table>
+</code></pre>
+<table>
 <thead>
 <tr>
 <th>メッセージ</th>
 <th>意味</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td><code>SyntaxError: missing ) after argument list</code></td>
 <td>エラーの種類は<code>SyntaxError</code>で、関数呼び出しの<code>)</code>が足りないこと</td>
 </tr>
 <tr>
-<td><code>index.js:1:13</code></td>
+<td><code>index.js:1:13 </code></td>
 <td>例外が<code>index.js</code>の1行目13列目で発生したこと</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>Firefoxでは<strong>[詳細]</strong>というリンクがエラーメッセージによっては表示されます。
 この<strong>[詳細]</strong>リンクはエラーメッセージに関するMDNの解説ページへのリンクとなっています。
 この例のエラーメッセージでは次の解説ページへリンクされています。</p>
@@ -1819,13 +1809,11 @@ total; <span class="hljs-comment">// =&gt; 84</span>
 </code></pre>
 <p>構文エラーによっては少しエラーメッセージから意味が読み取りにくいものもあります。</p>
 <p>次のコードでは、<code>const</code>を<code>cosnt</code>とタイプミスしているため構文エラーが発生しています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:Error --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:Error -->
 <div class="code-filename-block">
     <p class="code-filename">index.js</p>
-</div>
-
-<pre><code class="lang-javascript">cosnt a = <span class="hljs-number">1</span>;
+</div><pre><code class="lang-javascript">cosnt a = <span class="hljs-number">1</span>;
 </code></pre>
 <blockquote>
 <p>SyntaxError: unexpected token: identifier[詳細] index.js:1:6</p>
@@ -1837,8 +1825,7 @@ total; <span class="hljs-comment">// =&gt; 84</span>
 <th>意味</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td><code>SyntaxError: unexpected token: identifier</code></td>
 <td>エラーの種類は<code>SyntaxError</code>で、予期しない識別子（変数名 <code>a</code>）が指定されている</td>
 </tr>
@@ -1846,32 +1833,28 @@ total; <span class="hljs-comment">// =&gt; 84</span>
 <td><code>index.js:1:6</code></td>
 <td>例外が<code>index.js</code>の1行目6列目で発生したこと</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>プログラムをパースする際に<code>index.js:1:6</code>で予期しない（構文として解釈できない）識別子が見つかったため、構文エラーが発生したという意味になります。
 1行目6列目（行は1から、列は0からカウントする）である<code>a</code>という文字列がおかしいということになります。
 しかし、実際には<code>cosnt</code>というタイプミスがこの構文エラーの原因です。</p>
 <p>なぜこのようなエラーメッセージになるかというと、<code>cosnt</code>（<code>const</code>のタイプミス）はキーワードではないため、ただの変数名として解釈されます。
 そのため、このコードは次のようなコードであると解釈され、そのような文法は認められないということで構文エラーとなっています。</p>
-<!-- doctest:Error -->
-<pre><code class="lang-javascript">cosntという変数名 aという変数名 = <span class="hljs-number">1</span>;
+<!-- doctest:Error --><pre><code class="lang-javascript">cosntという変数名 aという変数名 = <span class="hljs-number">1</span>;
 </code></pre>
 <p>このようにエラーメッセージとエラーの原因は必ずしも一致しません。
 しかし、構文エラーの原因はコードの書き間違いであることがほとんどです。
 そのため、エラーが発生した位置やその周辺を注意深く見ることで、エラーの原因を特定できます。</p>
-<h3 id="runtime-error"><a name="runtime-error" class="plugin-anchor" href="#runtime-error"><i class="fa fa-link" aria-hidden="true"></i></a>実行時エラー </h3>
+<h3 id="runtime-error"><a name="runtime-error" class="plugin-anchor" href="#runtime-error"><i class="fa fa-link" aria-hidden="true"></i></a>実行時エラー</h3>
 <p>実行時エラーはプログラムを実行している最中に発生するエラーです。
 実行時（ランタイム）におきるエラーであるため、ランタイムエラーと呼ばれることもあります。
 APIに渡す値のデータ型の問題から起きる<code>TypeError</code>や存在しない変数を参照しようとして起きる<code>ReferenceError</code>などさまざまな種類があります。</p>
 <p>実行時エラーが発生した場合は、そのコードは構文としては正しい（構文エラーではない）のですが、別のことが原因でエラーが発生しています。</p>
 <p>次のコードでは<code>x</code>という存在しない変数を参照したため、<code>ReferenceError</code>という実行時エラーが発生しています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:Error --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:Error -->
 <div class="code-filename-block">
     <p class="code-filename">index.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> value = <span class="hljs-string">"値"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">const</span> value = <span class="hljs-string">"値"</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(x); <span class="hljs-comment">// =&gt; ReferenceError: x is not defined</span>
 </code></pre>
 <blockquote>
@@ -1884,8 +1867,7 @@ APIに渡す値のデータ型の問題から起きる<code>TypeError</code>や�
 <th>意味</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td><code>ReferenceError: x is not defined</code></td>
 <td>エラーの種類は<code>ReferenceError</code>で、<code>x</code>という未定義の識別子を参照したため発生</td>
 </tr>
@@ -1893,8 +1875,7 @@ APIに渡す値のデータ型の問題から起きる<code>TypeError</code>や�
 <td><code>index.js:2:1</code></td>
 <td>例外が<code>index.js</code>の2行目1列目で発生したこと</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p><code>x</code>という変数や関数が存在するかは、実行してみないとわかりません。
 そのため、実行して<code>x</code>という識別子を参照したときに、初めて<code>x</code>が存在するかが判明し、<code>x</code>が存在しない場合は<code>ReferenceError</code>となります。</p>
 <p>この例では、<code>value</code>変数を参照しているつもりで、<code>x</code>という存在しない変数を参照していたのが原因のようです。
@@ -1911,7 +1892,7 @@ APIに渡す値のデータ型の問題から起きる<code>TypeError</code>や�
 しかし、JavaScriptはとてもよく使われている言語なので、ウェブ上には類似するエラーを報告している人も多いです。
 エラーメッセージで検索をしてみると、類似するエラーの原因と解消方法が見つかるケースもあります。</p>
 <p>実行時エラーが発生した際には、エラーが発生した行の周辺をよく見ることやエラーメッセージを調べてみることが大切です。</p>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>ブラウザ上でJavaScriptを実行する方法として開発者ツールを使う方法とHTMLからJavaScriptファイルを読み込む方法を紹介しました。
 「第一部 基本文法」で紹介するサンプルコードは基本的にこれらの方法で実行できます。
 サンプルコードを自分なりに改変して実行してみるとより理解が深くなるため、サンプルコードの動作を自分自身で確認してみてください。</p>
@@ -1952,7 +1933,7 @@ APIに渡す値のデータ型の問題から起きる<code>TypeError</code>や�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"ブラウザでJavaScriptコードを実行する方法について紹介します。またプログラムを実行すると遭遇するエラーをどのように解決していくかを紹介します。エラーを大きく2種類に分けて構文エラーと実行時エラーについてそれぞれの問題点と解決の糸口を紹介します。","sponsors":[],"title":"値の評価と表示","level":"1.3.4","depth":2,"next":{"title":"データ型とリテラル","level":"1.3.5","depth":2,"path":"basic/data-type/README.md","ref":"./basic/data-type/README.md","articles":[]},"previous":{"title":"変数と宣言","level":"1.3.3","depth":2,"path":"basic/variables/README.md","ref":"./basic/variables/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/read-eval-print/README.md","mtime":"2026-11-22T12:00:03.744Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"ブラウザでJavaScriptコードを実行する方法について紹介します。またプログラムを実行すると遭遇するエラーをどのように解決していくかを紹介します。エラーを大きく2種類に分けて構文エラーと実行時エラーについてそれぞれの問題点と解決の糸口を紹介します。","sponsors":[],"title":"値の評価と表示","level":"1.3.4","depth":2,"next":{"title":"データ型とリテラル","level":"1.3.5","depth":2,"path":"basic/data-type/README.md","ref":"./basic/data-type/README.md","articles":[]},"previous":{"title":"変数と宣言","level":"1.3.3","depth":2,"path":"basic/variables/README.md","ref":"./basic/variables/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/read-eval-print/README.md","mtime":"2026-11-29T12:23:09.355Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

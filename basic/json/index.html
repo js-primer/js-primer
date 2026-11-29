@@ -6,7 +6,7 @@
         <title>JSON · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptのオブジェクトリテラルをベースに作られたデータフォーマットであるJSONを紹介します。また、JavaScriptからのJSONの読み書きするビルトインオブジェクトの使い方を紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,9 +1596,9 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="json"><a name="json" class="plugin-anchor" href="#json"><i class="fa fa-link" aria-hidden="true"></i></a>JSON </h1>
+                                <html><head></head><body><h1 id="json"><a name="json" class="plugin-anchor" href="#json"><i class="fa fa-link" aria-hidden="true"></i></a>JSON</h1>
 <p>この章では、JavaScriptと密接な関係にあるJSONというデータフォーマットについて見ていきます。</p>
-<h2 id="what-is-json"><a name="what-is-json" class="plugin-anchor" href="#what-is-json"><i class="fa fa-link" aria-hidden="true"></i></a>JSONとは </h2>
+<h2 id="what-is-json"><a name="what-is-json" class="plugin-anchor" href="#what-is-json"><i class="fa fa-link" aria-hidden="true"></i></a>JSONとは</h2>
 <p>JSONはJavaScript Object Notationの略で、JavaScriptのオブジェクトリテラルをベースに作られた軽量なデータフォーマットです。
 JSONの仕様は<a href="https://www.ecma-international.org/publications-and-standards/standards/ecma-404/" target="_blank">ECMA-404</a>として標準化されています。
 JSONは、人間にとって読み書きが容易で、マシンにとっても簡単にパースや生成を行える形式になっています。
@@ -1619,22 +1619,20 @@ JSONは、人間にとって読み書きが容易で、マシンにとっても�
 }
 </code></pre>
 <p>JSONの細かい仕様に関しては<a href="https://www.json.org/json-ja.html" target="_blank">json.orgの日本語ドキュメント</a>にわかりやすくまとまっているので、参考にするとよいでしょう。</p>
-<h2 id="json-object"><a name="json-object" class="plugin-anchor" href="#json-object"><i class="fa fa-link" aria-hidden="true"></i></a><code>JSON</code>オブジェクト </h2>
+<h2 id="json-object"><a name="json-object" class="plugin-anchor" href="#json-object"><i class="fa fa-link" aria-hidden="true"></i></a><code>JSON</code>オブジェクト</h2>
 <p>JavaScriptでJSONを扱うには、ビルトインオブジェクトである<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/JSON" target="_blank">JSONオブジェクト</a>を利用します。
 <code>JSON</code>オブジェクトはJSON形式の文字列とJavaScriptのオブジェクトを相互に変換するための<code>parse</code>メソッドと<code>stringify</code>メソッドを提供します。</p>
-<h3 id="json-parse"><a name="json-parse" class="plugin-anchor" href="#json-parse"><i class="fa fa-link" aria-hidden="true"></i></a>JSON文字列をオブジェクトに変換する </h3>
+<h3 id="json-parse"><a name="json-parse" class="plugin-anchor" href="#json-parse"><i class="fa fa-link" aria-hidden="true"></i></a>JSON文字列をオブジェクトに変換する</h3>
 <p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse" target="_blank">JSON.parseメソッド</a>は引数に与えられた文字列をJSONとしてパースし、その結果をJavaScriptのオブジェクトとして返す関数です。
 次のコードは簡単なJSON形式の文字列をJavaScriptのオブジェクトに変換する例です。</p>
-<!-- textlint-disable eslint -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-disable eslint --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// JSONはダブルクォートのみを許容するため、シングルクォートでJSON文字列を記述</span>
 <span class="hljs-keyword">const</span> json = <span class="hljs-string">'{ "id": 1, "name": "js-primer" }'</span>;
 <span class="hljs-keyword">const</span> obj = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(json);
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(obj.<span class="hljs-property">id</span>); <span class="hljs-comment">// =&gt; 1</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(obj.<span class="hljs-property">name</span>); <span class="hljs-comment">// =&gt; "js-primer"</span>
 </code></pre>
-<!-- textlint-enable eslint -->
-<p>文字列がJSONの配列を表す場合は、<code>JSON.parse</code>静的メソッドの返り値も配列になります。</p>
+<!-- textlint-enable eslint --><p>文字列がJSONの配列を表す場合は、<code>JSON.parse</code>静的メソッドの返り値も配列になります。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> json = <span class="hljs-string">"[1, 2, 3]"</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(json)); <span class="hljs-comment">// =&gt; [1, 2, 3]</span>
@@ -1651,7 +1649,7 @@ JSONは、人間にとって読み書きが容易で、マシンにとっても�
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"パースできませんでした"</span>);
 }
 </code></pre>
-<h3 id="json-format"><a name="json-format" class="plugin-anchor" href="#json-format"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトをJSON文字列に変換する </h3>
+<h3 id="json-format"><a name="json-format" class="plugin-anchor" href="#json-format"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトをJSON文字列に変換する</h3>
 <p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify" target="_blank">JSON.stringifyメソッド</a>は第一引数に与えられたオブジェクトをJSON形式の文字列に変換して返す関数です。
 HTTP通信でサーバーにデータを送信するときや、
 アプリケーションが保持している状態を外部に保存するときなどに必要になります。
@@ -1707,7 +1705,7 @@ replacer引数の関数で<code>undefined</code>が返されたプロパティ�
 }
 */</span>
 </code></pre>
-<h2 id="not-serialization-object"><a name="not-serialization-object" class="plugin-anchor" href="#not-serialization-object"><i class="fa fa-link" aria-hidden="true"></i></a>JSONにシリアライズできないオブジェクト </h2>
+<h2 id="not-serialization-object"><a name="not-serialization-object" class="plugin-anchor" href="#not-serialization-object"><i class="fa fa-link" aria-hidden="true"></i></a>JSONにシリアライズできないオブジェクト</h2>
 <p><code>JSON.stringify</code>静的メソッドはJSONで表現可能な値だけをシリアライズします。
 そのため、値が関数や<code>Symbol</code>、あるいは<code>undefined</code>であるプロパティなどは変換されません。
 ただし、配列の値としてそれらが見つかったときには例外的に<code>null</code>に置き換えられます。
@@ -1720,8 +1718,7 @@ replacer引数の関数で<code>undefined</code>が返されたプロパティ�
 <th>シリアライズ後の値</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>文字列・数値・真偽値</td>
 <td>対応する値</td>
 </tr>
@@ -1761,8 +1758,7 @@ replacer引数の関数で<code>undefined</code>が返されたプロパティ�
 <td>BigInt</td>
 <td>例外が発生する</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// 値が関数のプロパティ</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>({ <span class="hljs-attr">x</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {} })); <span class="hljs-comment">// =&gt; '{}'</span>
@@ -1795,7 +1791,7 @@ obj.<span class="hljs-property">self</span> = obj;
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(error); <span class="hljs-comment">// =&gt; "TypeError: Converting circular structure to JSON"</span>
 }
 </code></pre>
-<h2 id="serialization-by-toJSON"><a name="serialization-by-toJSON" class="plugin-anchor" href="#serialization-by-toJSON"><i class="fa fa-link" aria-hidden="true"></i></a><code>toJSON</code>メソッドを使ったシリアライズ </h2>
+<h2 id="serialization-by-toJSON"><a name="serialization-by-toJSON" class="plugin-anchor" href="#serialization-by-toJSON"><i class="fa fa-link" aria-hidden="true"></i></a><code>toJSON</code>メソッドを使ったシリアライズ</h2>
 <p>オブジェクトが<code>toJSON</code>メソッドを持っている場合、<code>JSON.stringify</code>静的メソッドは既定の文字列変換ではなく<code>toJSON</code>メソッドの返り値を使います。
 次の例のように、引数に直接渡されたときだけでなく引数のプロパティとして登場したときにも再帰的に処理されます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1809,7 +1805,7 @@ obj.<span class="hljs-property">self</span> = obj;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>({ <span class="hljs-attr">x</span>: obj })); <span class="hljs-comment">// =&gt; '{"x":"bar"}'</span>
 </code></pre>
 <p><code>toJSON</code>メソッドは自作のクラスを特殊な形式でシリアライズする目的などに使われます。</p>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では、JSONについて学びました。</p>
 <ul>
 <li>JSONはJavaScriptのオブジェクトリテラルをベースに作られた軽量なデータフォーマット</li>
@@ -1847,7 +1843,7 @@ obj.<span class="hljs-property">self</span> = obj;
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"JavaScriptのオブジェクトリテラルをベースに作られたデータフォーマットであるJSONを紹介します。また、JavaScriptからのJSONの読み書きするビルトインオブジェクトの使い方を紹介します。","sponsors":[],"title":"JSON","level":"1.3.25","depth":2,"next":{"title":"Date","level":"1.3.26","depth":2,"path":"basic/date/README.md","ref":"./basic/date/README.md","articles":[]},"previous":{"title":"イテレータとジェネレータ","level":"1.3.24","depth":2,"path":"basic/iterator-generator/README.md","ref":"./basic/iterator-generator/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/json/README.md","mtime":"2026-11-22T12:00:03.739Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"JavaScriptのオブジェクトリテラルをベースに作られたデータフォーマットであるJSONを紹介します。また、JavaScriptからのJSONの読み書きするビルトインオブジェクトの使い方を紹介します。","sponsors":[],"title":"JSON","level":"1.3.25","depth":2,"next":{"title":"Date","level":"1.3.26","depth":2,"path":"basic/date/README.md","ref":"./basic/date/README.md","articles":[]},"previous":{"title":"イテレータとジェネレータ","level":"1.3.24","depth":2,"path":"basic/iterator-generator/README.md","ref":"./basic/iterator-generator/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/json/README.md","mtime":"2026-11-29T12:23:09.351Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

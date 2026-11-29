@@ -6,7 +6,7 @@
         <title>イベントとモデル · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="操作と更新が密結合になってしまい変更がしにくくなる問題を「モデル」と「イベント」を用いて改善する方法を見ていきます。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,13 +1596,13 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="event-model"><a name="event-model" class="plugin-anchor" href="#event-model"><i class="fa fa-link" aria-hidden="true"></i></a>イベントとモデル </h1>
+                                <html><head></head><body><h1 id="event-model"><a name="event-model" class="plugin-anchor" href="#event-model"><i class="fa fa-link" aria-hidden="true"></i></a>イベントとモデル</h1>
 <p>Todoアイテムを追加する機能を実装しましたが、イベントを受け取って直接DOMを更新する方法には柔軟性がないという問題があります。
 また「Todoアイテムの更新」という機能を実装するには、追加したTodoアイテム要素を識別する方法が必要です。
 具体的には、Todoアイテムごとに<code>id</code>属性などのユニークな識別子がないため、特定のアイテムを指定して更新や削除をする機能が実装できません。</p>
 <p>このセクションでは、まずどのような点で柔軟性の問題が起きやすいのかを見ていきます。
 そして、柔軟性や識別子の問題を解決するために<strong>モデル</strong>という概念を導入し、「Todoアイテムの追加」の機能をリファクタリングしていきます。</p>
-<h2 id="direct-dom-modification-issue"><a name="direct-dom-modification-issue" class="plugin-anchor" href="#direct-dom-modification-issue"><i class="fa fa-link" aria-hidden="true"></i></a>直接DOMを更新する問題 </h2>
+<h2 id="direct-dom-modification-issue"><a name="direct-dom-modification-issue" class="plugin-anchor" href="#direct-dom-modification-issue"><i class="fa fa-link" aria-hidden="true"></i></a>直接DOMを更新する問題</h2>
 <p>「<a href="../form-event/">Todoアイテムの追加を実装する</a>」では、操作した結果発生したイベントという入力に対して、DOM（表示）を直接更新していました。
 そのため、TodoリストにTodoアイテムが何個あるか、どのようなアイテムがあるかという状態がDOM上にしか存在しないことになります。</p>
 <p>この場合にTodoアイテムの状態を更新するには、HTML要素にTodoアイテムの情報（タイトルや識別子となるidなど）をすべて埋め込む必要があります。
@@ -1618,8 +1618,7 @@
 <th>表示</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>Todoアイテムの追加</td>
 <td>フォームを入力して送信</td>
 <td>Todoリスト（<code>#js-todo-list</code>）にTodoアイテム要素を作成して子要素として追加。合わせてTodoアイテム数（<code>#js-todo-count</code>）を更新</td>
@@ -1634,15 +1633,14 @@
 <td>削除ボタンをクリック</td>
 <td>Todoリスト（<code>#js-todo-list</code>）にある指定したTodoアイテム要素を削除。合わせてTodoアイテム数（<code>#js-todo-count</code>）を更新</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>1つの操作に対する表示の更新箇所が増えるほど、操作に対する処理（リスナーの処理）が複雑化していくことが予想できます。</p>
 <p>ここでは、次の2つの問題が見つかりました。</p>
 <ul>
 <li>Todoリストの状態がDOM上にしか存在しないため、状態をすべてDOM上に文字列で埋め込まないといけない</li>
 <li>操作に対して更新する表示箇所が増えてくると、表示の処理が複雑化する</li>
 </ul>
-<h2 id="introduce-model"><a name="introduce-model" class="plugin-anchor" href="#introduce-model"><i class="fa fa-link" aria-hidden="true"></i></a>モデルを導入する </h2>
+<h2 id="introduce-model"><a name="introduce-model" class="plugin-anchor" href="#introduce-model"><i class="fa fa-link" aria-hidden="true"></i></a>モデルを導入する</h2>
 <p>この問題を避けるために、Todoアイテムという情報をJavaScriptクラスとしてモデル化します。
 ここでのモデルとはTodoアイテムやTodoリストなどの<strong>モノの状態や操作方法</strong>を定義したオブジェクトという意味です。
 クラスでは操作方法はメソッドとして実装し、状態はインスタンスのプロパティで管理できるため、今回はクラスでモデルを表現します。</p>
@@ -1665,8 +1663,7 @@ TodoリストにはTodoアイテムを追加できるので、TodoListModelに<c
 <th>表示</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>Todoアイテムの追加</td>
 <td>フォームを入力して送信</td>
 <td><code>TodoListModel</code>へ新しい<code>TodoItemModel</code>を追加</td>
@@ -1684,8 +1681,7 @@ TodoリストにはTodoアイテムを追加できるので、TodoListModelに<c
 <td><code>TodoListModel</code>から指定の<code>TodoItemModel</code>を削除</td>
 <td><code>TodoListModel</code>を元に表示を更新</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>この表を元に改めて先ほどの問題点を見ていきましょう。</p>
 <blockquote>
 <p>Todoリストの状態がDOM上にしか存在しないため、状態をすべてDOM上に文字列で埋め込まないといけない</p>
@@ -1703,7 +1699,7 @@ TodoリストにはTodoアイテムを追加できるので、TodoListModelに<c
 「<code>TodoListModel</code>というモデルの状態が変化」したから表示を更新すればいいはずです。</p>
 <p>そのためには、<code>TodoListModel</code>というモデルの状態が変化したことを表示側から知る必要があります。
 ここで再び出てくるのがイベントです。</p>
-<h2 id="model-and-event"><a name="model-and-event" class="plugin-anchor" href="#model-and-event"><i class="fa fa-link" aria-hidden="true"></i></a>モデルの変化を伝えるイベント </h2>
+<h2 id="model-and-event"><a name="model-and-event" class="plugin-anchor" href="#model-and-event"><i class="fa fa-link" aria-hidden="true"></i></a>モデルの変化を伝えるイベント</h2>
 <p>フォームを送信したらform要素から<code>submit</code>イベントが発生します。
 これと同じように<code>TodoListModel</code>の状態が変化したら自分自身へ<code>change</code>イベントを発生（ディスパッチ）させます。
 表示側はそのイベントをリッスンしてイベントが発生したら表示を更新すればよいはずです。</p>
@@ -1714,7 +1710,7 @@ TodoリストにはTodoアイテムを追加できるので、TodoListModelに<c
 Node.jsでは、<code>events</code>と呼ばれる組み込みのモジュールで同様のイベントの仕組みが利用できます。</p>
 <p>実行環境が提供するイベントの仕組みを利用すると簡単ですが、ここではイベントの仕組みを理解するために、イベントのディスパッチとリッスンする機能を持つクラスを作ってみましょう。</p>
 <p>とても難しく聞こえますが、今まで学んだクラスやコールバック関数などを使えば実現できます。</p>
-<h2 id="event-emitter"><a name="event-emitter" class="plugin-anchor" href="#event-emitter"><i class="fa fa-link" aria-hidden="true"></i></a>EventEmitter </h2>
+<h2 id="event-emitter"><a name="event-emitter" class="plugin-anchor" href="#event-emitter"><i class="fa fa-link" aria-hidden="true"></i></a>EventEmitter</h2>
 <p>イベントの仕組みとは「イベントをディスパッチする側」と「イベントをリッスンする側」の2つの面から成り立ちます。
 場合によっては自分自身へイベントをディスパッチし、自分自身でイベントをリッスンすることもあります。</p>
 <p>このイベントの仕組みを言い換えると「イベントをディスパッチした（イベントを発生させた）ときにイベントをリッスンしているコールバック関数（イベントリスナー）を呼び出す」となります。</p>
@@ -1737,9 +1733,7 @@ Node.jsでは、<code>events</code>と呼ばれる組み込みのモジュール
 <p>次のように<code>src/EventEmitter.js</code>へ<code>EventEmitter</code>クラスを定義します。</p>
 <div class="code-filename-block">
     <p class="code-filename">src/EventEmitter.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">EventEmitter</span> {
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">EventEmitter</span> {
     <span class="hljs-comment">// 登録する [イベント名, Set(リスナー関数)] を管理するMap</span>
     #listeners = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
     <span class="hljs-comment">/**
@@ -1794,9 +1788,7 @@ Node.jsでは、<code>events</code>と呼ばれる組み込みのモジュール
 そのため、<code>emit</code>メソッドで<code>test-event</code>イベントをディスパッチすると、登録済みのイベントリスナーが呼び出されています。</p>
 <div class="code-filename-block">
     <p class="code-filename">EventEmitterの実行サンプル</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">EventEmitter</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./EventEmitter.js"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">EventEmitter</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./EventEmitter.js"</span>;
 <span class="hljs-keyword">const</span> event = <span class="hljs-keyword">new</span> <span class="hljs-title class_">EventEmitter</span>();
 <span class="hljs-comment">// イベントリスナー（コールバック関数）を登録</span>
 event.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">"test-event"</span>, <span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"One!"</span>));
@@ -1807,7 +1799,7 @@ event.<span class="hljs-title function_">emit</span>(<span class="hljs-string">"
 <span class="hljs-comment">// "One!"</span>
 <span class="hljs-comment">// "Two!"</span>
 </code></pre>
-<h2 id="event-emitter-todolist-model"><a name="event-emitter-todolist-model" class="plugin-anchor" href="#event-emitter-todolist-model"><i class="fa fa-link" aria-hidden="true"></i></a>EventEmitterを継承したTodoListモデル </h2>
+<h2 id="event-emitter-todolist-model"><a name="event-emitter-todolist-model" class="plugin-anchor" href="#event-emitter-todolist-model"><i class="fa fa-link" aria-hidden="true"></i></a>EventEmitterを継承したTodoListモデル</h2>
 <p>次は作成した<code>EventEmitter</code>クラスを継承した<code>TodoListModel</code>クラスを作成しています。
 <code>src/model/</code>ディレクトリを新たに作成し、このディレクトリに各モデルクラスを実装したファイルを作成します。</p>
 <p>作成するモデルは、Todoリストを表現する<code>TodoListModel</code>と各Todoアイテムを表現する<code>TodoItemModel</code>です。
@@ -1823,9 +1815,7 @@ event.<span class="hljs-title function_">emit</span>(<span class="hljs-string">"
 <p>次のように<code>src/model/TodoItemModel.js</code>へ<code>TodoItemModel</code>クラスを定義します。</p>
 <div class="code-filename-block">
     <p class="code-filename">src/model/TodoItemModel.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-comment">// ユニークなIDを管理する変数</span>
+</div><pre><code class="lang-javascript"><span class="hljs-comment">// ユニークなIDを管理する変数</span>
 <span class="hljs-keyword">let</span> todoIdx = <span class="hljs-number">0</span>;
 
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">TodoItemModel</span> {
@@ -1851,9 +1841,7 @@ event.<span class="hljs-title function_">emit</span>(<span class="hljs-string">"
 この<code>id</code>は後ほど特定のTodoアイテムを指定して更新する処理のときに、アイテムを区別する識別子として利用します。</p>
 <div class="code-filename-block">
     <p class="code-filename">TodoItemModel.jsを利用するサンプルコード</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">TodoItemModel</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./TodoItemModel.js"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">TodoItemModel</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./TodoItemModel.js"</span>;
 <span class="hljs-keyword">const</span> item = <span class="hljs-keyword">new</span> <span class="hljs-title class_">TodoItemModel</span>({
     <span class="hljs-attr">title</span>: <span class="hljs-string">"未完了のTodoアイテム"</span>,
     <span class="hljs-attr">completed</span>: <span class="hljs-literal">false</span>
@@ -1871,9 +1859,7 @@ event.<span class="hljs-title function_">emit</span>(<span class="hljs-string">"
 このとき<code>TodoListModel</code>の状態が変更したことを通知するために自分自身へ<code>change</code>イベントをディスパッチします。</p>
 <div class="code-filename-block">
     <p class="code-filename">src/model/TodoListModel.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">EventEmitter</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"../EventEmitter.js"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">EventEmitter</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"../EventEmitter.js"</span>;
 
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">TodoListModel</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">EventEmitter</span> {
     #items;
@@ -1930,9 +1916,7 @@ event.<span class="hljs-title function_">emit</span>(<span class="hljs-string">"
 TodoListModelの<code>addTodo</code>メソッドで新しいTodoアイテムを追加したときに、TodoListModelの<code>onChange</code>メソッドで登録したイベントリスナーが呼び出されます。</p>
 <div class="code-filename-block">
     <p class="code-filename">TodoListModel.jsを利用するサンプルコード</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">TodoItemModel</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./TodoItemModel.js"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">TodoItemModel</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./TodoItemModel.js"</span>;
 <span class="hljs-keyword">import</span> { <span class="hljs-title class_">TodoListModel</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./TodoListModel.js"</span>;
 <span class="hljs-comment">// 新しいTodoリストを作成する</span>
 <span class="hljs-keyword">const</span> todoListModel = <span class="hljs-keyword">new</span> <span class="hljs-title class_">TodoListModel</span>();
@@ -1953,7 +1937,7 @@ todoListModel.<span class="hljs-title function_">addTodo</span>(<span class="hlj
 </code></pre>
 <p>これでTodoリストに必要なそれぞれのモデルクラスが作成できました。
 次はこれらのモデルを使って、表示の更新をしてみましょう。</p>
-<h2 id="model-update-view"><a name="model-update-view" class="plugin-anchor" href="#model-update-view"><i class="fa fa-link" aria-hidden="true"></i></a>モデルを使って表示を更新する </h2>
+<h2 id="model-update-view"><a name="model-update-view" class="plugin-anchor" href="#model-update-view"><i class="fa fa-link" aria-hidden="true"></i></a>モデルを使って表示を更新する</h2>
 <p>先ほど作成した<code>TodoListModel</code>と<code>TodoItemModel</code>クラスを使って、「Todoアイテムの追加」を書き直してみます。</p>
 <p>前回のコードでは、フォームを送信すると直接DOMへ要素を追加していました。
 今回のコードでは、フォームを送信すると<code>TodoListModel</code>へ<code>TodoItemModel</code>を追加します。
@@ -1962,9 +1946,7 @@ todoListModel.<span class="hljs-title function_">addTodo</span>(<span class="hlj
 <p>まずは書き換え後の<code>App.js</code>を見ていきます。</p>
 <div class="code-filename-block">
     <p class="code-filename">src/App.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">TodoListModel</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./model/TodoListModel.js"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">TodoListModel</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./model/TodoListModel.js"</span>;
 <span class="hljs-keyword">import</span> { <span class="hljs-title class_">TodoItemModel</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./model/TodoItemModel.js"</span>;
 <span class="hljs-keyword">import</span> { element, render } <span class="hljs-keyword">from</span> <span class="hljs-string">"./view/html-util.js"</span>;
 
@@ -2006,7 +1988,7 @@ todoListModel.<span class="hljs-title function_">addTodo</span>(<span class="hlj
 }
 </code></pre>
 <p>変更後の<code>App.js</code>では大きく分けて3つの部分が変更されているので、順番に見ていきます。</p>
-<h3 id="app-todolist-initialize"><a name="app-todolist-initialize" class="plugin-anchor" href="#app-todolist-initialize"><i class="fa fa-link" aria-hidden="true"></i></a>1. TodoListModelの初期化 </h3>
+<h3 id="app-todolist-initialize"><a name="app-todolist-initialize" class="plugin-anchor" href="#app-todolist-initialize"><i class="fa fa-link" aria-hidden="true"></i></a>1. TodoListModelの初期化</h3>
 <p>作成した<code>TodoListModel</code>と<code>TodoItemModel</code>をインポートしています。</p>
 <!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">TodoListModel</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./model/TodoListModel.js"</span>;
@@ -2015,9 +1997,7 @@ todoListModel.<span class="hljs-title function_">addTodo</span>(<span class="hlj
 <p>そして、<code>App</code>クラスにPrivateクラスフィールドで<code>TodoListModel</code>を初期化したものを定義しています。
 TodoListModelは<code>App</code>クラスの外からは触る必要がないため、<code>#todoListModel</code>というPrivateクラスフィールドとして定義しています。
 このTodoアプリでは、開始時（<code>App</code>クラスのインスタンス化時）にTodoリストの中身が空の状態で開始されるのに合わせるためです。</p>
-<div class="code-filename-block"><p class="code-filename">src/App.jsより抜粋</p></div>
-
-<!-- doctest:disable -->
+<div class="code-filename-block"><p class="code-filename">src/App.jsより抜粋</p></div><!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-comment">// ...省略...</span>
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">App</span> {
     <span class="hljs-comment">// 1. TodoListModelの初期化</span>
@@ -2025,7 +2005,7 @@ TodoListModelは<code>App</code>クラスの外からは触る必要がないた
     <span class="hljs-comment">// ...省略...</span>
 }
 </code></pre>
-<h3 id="app-todolist-onchange"><a name="app-todolist-onchange" class="plugin-anchor" href="#app-todolist-onchange"><i class="fa fa-link" aria-hidden="true"></i></a>2. TodoListModelの状態が更新されたら表示を更新する </h3>
+<h3 id="app-todolist-onchange"><a name="app-todolist-onchange" class="plugin-anchor" href="#app-todolist-onchange"><i class="fa fa-link" aria-hidden="true"></i></a>2. TodoListModelの状態が更新されたら表示を更新する</h3>
 <p><code>mount</code>メソッド内で<code>TodoListModel</code>が更新されたら表示を更新するという処理を実装します。
 TodoListModelの<code>onChange</code>メソッドで登録したリスナー関数は、<code>TodoListModel</code>の状態が更新されたら呼び出されます。</p>
 <p>このリスナー関数内ではTodoListModelの<code>getTodoItems</code>メソッドでTodoアイテムを取得しています。
@@ -2038,15 +2018,13 @@ TodoListModelの<code>onChange</code>メソッドで登録したリスナー関�
 </code></pre>
 <p>この作成した<code>todoListElement</code>要素を、前回作成した<code>html-util.js</code>の<code>render</code>関数を使ってコンテナ要素の中身に上書きしています。
 また、アイテム数はTodoListModelの<code>getTotalCount</code>メソッドで取得できるため、アイテム数を管理していた<code>todoItemCount</code>という変数は削除できます。</p>
-<div class="code-filename-block"><p class="code-filename">src/App.jsより抜粋</p></div>
-
-<!-- doctest:disable -->
+<div class="code-filename-block"><p class="code-filename">src/App.jsより抜粋</p></div><!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">TodoListModel</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">"./model/TodoListModel.js"</span>;
 <span class="hljs-comment">// render関数をimportに追加する</span>
 <span class="hljs-keyword">import</span> { element, render } <span class="hljs-keyword">from</span> <span class="hljs-string">"./view/html-util.js"</span>;
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">App</span> {
     #todoListModel = <span class="hljs-keyword">new</span> <span class="hljs-title class_">TodoListModel</span>();
-
+    
     <span class="hljs-title function_">mount</span>(<span class="hljs-params"></span>) {
         <span class="hljs-comment">// ...省略...</span>
         <span class="hljs-variable language_">this</span>.#todoListModel.<span class="hljs-title function_">onChange</span>(<span class="hljs-function">() =&gt;</span> {
@@ -2060,17 +2038,17 @@ TodoListModelの<code>onChange</code>メソッドで登録したリスナー関�
     }
 }
 </code></pre>
-<h3 id="app-add-new-todoitem"><a name="app-add-new-todoitem" class="plugin-anchor" href="#app-add-new-todoitem"><i class="fa fa-link" aria-hidden="true"></i></a>3. フォームを送信したら、新しいTodoItemを追加する </h3>
+<h3 id="app-add-new-todoitem"><a name="app-add-new-todoitem" class="plugin-anchor" href="#app-add-new-todoitem"><i class="fa fa-link" aria-hidden="true"></i></a>3. フォームを送信したら、新しいTodoItemを追加する</h3>
 <p>前回のコードでは、フォームを送信（<code>submit</code>）すると直接DOMへ要素を追加していました。
 今回のコードでは、<code>TodoListModel</code>の状態が更新されたら表示を更新する仕組みがすでにできています。</p>
 <p>そのため、<code>submit</code>イベントのリスナー関数内では<code>TodoListModel</code>に対して新しい<code>TodoItemModel</code>を追加するだけで表示が更新されます。
 直接DOMへ<code>appendChild</code>していた部分をTodoListModelの<code>addTodo</code>メソッドを使ってモデルを更新する処理へ置き換えるだけです。</p>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>今回のセクションでは、前セクションの「<a href="../form-event/">Todoアイテムの追加を実装する</a>」をモデルとイベントの仕組みを使うようにリファクタリングしました。
 コード量は増えましたが、次に実装する「Todoアイテムの更新」や「Todoアイテムの削除」も同様の仕組みで実装できます。
 前回のセクションのように操作に対してDOMを直接更新した場合、追加は簡単ですが既存の要素を指定する必要がある更新や削除は難しくなります。</p>
 <p>次のセクションでは、残りの機能である「Todoアイテムの更新」や「Todoアイテムの削除」を実装していきます。</p>
-<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト </h2>
+<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト</h2>
 <ul>
 <li>直接DOMを更新する問題について理解した</li>
 <li><code>EventEmitter</code>クラスでイベントの仕組みを実装した</li>
@@ -2082,8 +2060,7 @@ TodoListModelの<code>onChange</code>メソッドで登録したリスナー関�
 <ul>
 <li><a href="https://jsprimer.net/use-case/todoapp/event-model/event-emitter/" target="_blank">https://jsprimer.net/use-case/todoapp/event-model/event-emitter/</a></li>
 </ul>
-<!-- sandpack:{"files":{"/src/App.js":{"active":true,"code":"import { TodoListModel } from \"./model/TodoListModel.js\";\nimport { TodoItemModel } from \"./model/TodoItemModel.js\";\nimport { element, render } from \"./view/html-util.js\";\n\nexport class App {\n    // 1. TodoListModelの初期化\n    #todoListModel = new TodoListModel();\n\n    mount() {\n        const formElement = document.querySelector(\"#js-form\");\n        const inputElement = document.querySelector(\"#js-form-input\");\n        const containerElement = document.querySelector(\"#js-todo-list\");\n        const todoItemCountElement = document.querySelector(\"#js-todo-count\");\n        // 2. TodoListModelの状態が更新されたら表示を更新する\n        this.#todoListModel.onChange(() => {\n            // TodoリストをまとめるList要素\n            const todoListElement = element`<ul></ul>`;\n            // それぞれのTodoItem要素をtodoListElement以下へ追加する\n            const todoItems = this.#todoListModel.getTodoItems();\n            todoItems.forEach(item => {\n                const todoItemElement = element`<li>${item.title}</li>`;\n                todoListElement.appendChild(todoItemElement);\n            });\n            // コンテナ要素の中身をTodoリストをまとめるList要素で上書きする\n            render(todoListElement, containerElement);\n            // アイテム数の表示を更新\n            todoItemCountElement.textContent = `Todoアイテム数: ${this.#todoListModel.getTotalCount()}`;\n        });\n        // 3. フォームを送信したら、新しいTodoItemModelを追加する\n        formElement.addEventListener(\"submit\", (event) => {\n            event.preventDefault();\n            // 新しいTodoItemをTodoListへ追加する\n            this.#todoListModel.addTodo(new TodoItemModel({\n                title: inputElement.value,\n                completed: false\n            }));\n            inputElement.value = \"\";\n        });\n    }\n}\n"},"/src/view/html-util.js":{"code":"export function escapeSpecialChars(str) {\n    return str\n        .replace(/&/g, \"&amp;\")\n        .replace(/</g, \"&lt;\")\n        .replace(/>/g, \"&gt;\")\n        .replace(/\"/g, \"&quot;\")\n        .replace(/'/g, \"&#039;\");\n}\n\nexport function htmlToElement(html) {\n    const template = document.createElement(\"template\");\n    template.innerHTML = html;\n    return template.content.firstElementChild;\n}\n\n/**\n * HTML文字列からDOM Nodeを作成して返すタグ関数\n * @return {Element}\n */\nexport function element(strings, ...values) {\n    const htmlString = strings.reduce((result, str, i) => {\n        const value = values[i - 1];\n        if (typeof value === \"string\") {\n            return result + escapeSpecialChars(value) + str;\n        } else {\n            return result + String(value) + str;\n        }\n    });\n    return htmlToElement(htmlString);\n}\n\n/**\n * コンテナ要素の中身をbodyElementで上書きする\n * @param {Element} bodyElement コンテナ要素の中身となる要素\n * @param {Element} containerElement コンテナ要素\n */\nexport function render(bodyElement, containerElement) {\n    // containerElementの中身を空にする\n    containerElement.innerHTML = \"\";\n    // containerElementの直下にbodyElementを追加する\n    containerElement.appendChild(bodyElement);\n}\n"},"/src/EventEmitter.js":{"code":"export class EventEmitter {\n    // 登録する [イベント名, Set(リスナー関数)] を管理するMap\n    #listeners = new Map();\n    /**\n     * 指定したイベントが実行されたときに呼び出されるリスナー関数を登録する\n     * @param {string} type イベント名\n     * @param {Function} listener イベントリスナー\n     */\n    addEventListener(type, listener) {\n        // 指定したイベントに対応するSetを取り出し、リスナー関数を登録する\n        const listenerSet = this.#listeners.getOrInsertComputed(type, () => new Set());\n        listenerSet.add(listener);\n    }\n\n    /**\n     * 指定したイベントをディスパッチする\n     * @param {string} type イベント名\n     */\n    emit(type) {\n        // 指定したイベントに対応するSetを取り出し、すべてのリスナー関数を呼び出す\n        const listenerSet = this.#listeners.get(type);\n        if (!listenerSet) {\n            return;\n        }\n        listenerSet.forEach(listener => {\n            listener.call(this);\n        });\n    }\n\n    /**\n     * 指定したイベントのイベントリスナーを解除する\n     * @param {string} type イベント名\n     * @param {Function} listener イベントリスナー\n     */\n    removeEventListener(type, listener) {\n        // 指定したイベントに対応するSetを取り出し、該当するリスナー関数を削除する\n        const listenerSet = this.#listeners.get(type);\n        if (!listenerSet) {\n            return;\n        }\n        listenerSet.forEach(ownListener => {\n            if (ownListener === listener) {\n                listenerSet.delete(listener);\n            }\n        });\n    }\n}\n"},"/src/model/TodoItemModel.js":{"code":"// ユニークなIDを管理する変数\nlet todoIdx = 0;\n\nexport class TodoItemModel {\n    /** @type {number} TodoアイテムのID */\n    id;\n    /** @type {string} Todoアイテムのタイトル */\n    title;\n    /** @type {boolean} Todoアイテムが完了済みならばtrue、そうでない場合はfalse */\n    completed;\n\n    /**\n     * @param {{ title: string, completed: boolean }}\n     */\n    constructor({ title, completed }) {\n        // idは連番となり、それぞれのインスタンス毎に異なるものとする\n        this.id = todoIdx++;\n        this.title = title;\n        this.completed = completed;\n    }\n}\n"},"/src/model/TodoListModel.js":{"code":"import { EventEmitter } from \"../EventEmitter.js\";\n\nexport class TodoListModel extends EventEmitter {\n    #items;\n    /**\n     * @param {TodoItemModel[]} [items] 初期アイテム一覧（デフォルトは空の配列）\n     */\n    constructor(items = []) {\n        super();\n        this.#items = items;\n    }\n\n    /**\n     * TodoItemの合計個数を返す\n     * @returns {number}\n     */\n    getTotalCount() {\n        return this.#items.length;\n    }\n\n    /**\n     * 表示できるTodoItemの配列を返す\n     * @returns {TodoItemModel[]}\n     */\n    getTodoItems() {\n        return this.#items;\n    }\n\n    /**\n     * TodoListの状態が更新されたときに呼び出されるリスナー関数を登録する\n     * @param {Function} listener\n     */\n    onChange(listener) {\n        this.addEventListener(\"change\", listener);\n    }\n\n    /**\n     * 状態が変更されたときに呼ぶ。登録済みのリスナー関数を呼び出す\n     */\n    emitChange() {\n        this.emit(\"change\");\n    }\n\n    /**\n     * TodoItemを追加する\n     * @param {TodoItemModel} todoItem\n     */\n    addTodo(todoItem) {\n        this.#items.push(todoItem);\n        this.emitChange();\n    }\n}\n"},"/index.js":{"code":"import { App } from \"./src/App.js\";\nconst app = new App();\napp.mount();\n"},"/src/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true},"/index.html":{"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Todo App</title>\n    <link\n      href=\"https://jsprimer.net/use-case/todoapp/final/final/index.css\"\n      rel=\"stylesheet\"\n    />\n  </head>\n  <body>\n    <div class=\"todoapp\">\n      <form id=\"js-form\">\n        <input\n          id=\"js-form-input\"\n          class=\"new-todo\"\n          type=\"text\"\n          placeholder=\"What need to be done?\"\n          autocomplete=\"off\"\n        />\n      </form>\n      <div id=\"js-todo-list\" class=\"todo-list\">\n        \\u003c\\u0021\\u002d\\u002d 動的に更新されるTodoリスト \\u002d\\u002d\\u003e\n      </div>\n      <footer class=\"footer\">\n        <span id=\"js-todo-count\">Todoアイテム数: 0</span>\n      </footer>\n    </div>\n    <script src=\"./index.js\" type=\"module\"></script>\n  </body>\n</html>\n"}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"externalResources":["https://jsprimer.net/use-case/todoapp/final/final/index.css"]},"honkitSettings":{"isOpen":true,"hideExitButton":true}} -->
-</body></html>
+<!-- sandpack:{"files":{"/src/App.js":{"active":true,"code":"import { TodoListModel } from \"./model/TodoListModel.js\";\nimport { TodoItemModel } from \"./model/TodoItemModel.js\";\nimport { element, render } from \"./view/html-util.js\";\n\nexport class App {\n    // 1. TodoListModelの初期化\n    #todoListModel = new TodoListModel();\n\n    mount() {\n        const formElement = document.querySelector(\"#js-form\");\n        const inputElement = document.querySelector(\"#js-form-input\");\n        const containerElement = document.querySelector(\"#js-todo-list\");\n        const todoItemCountElement = document.querySelector(\"#js-todo-count\");\n        // 2. TodoListModelの状態が更新されたら表示を更新する\n        this.#todoListModel.onChange(() => {\n            // TodoリストをまとめるList要素\n            const todoListElement = element`<ul></ul>`;\n            // それぞれのTodoItem要素をtodoListElement以下へ追加する\n            const todoItems = this.#todoListModel.getTodoItems();\n            todoItems.forEach(item => {\n                const todoItemElement = element`<li>${item.title}</li>`;\n                todoListElement.appendChild(todoItemElement);\n            });\n            // コンテナ要素の中身をTodoリストをまとめるList要素で上書きする\n            render(todoListElement, containerElement);\n            // アイテム数の表示を更新\n            todoItemCountElement.textContent = `Todoアイテム数: ${this.#todoListModel.getTotalCount()}`;\n        });\n        // 3. フォームを送信したら、新しいTodoItemModelを追加する\n        formElement.addEventListener(\"submit\", (event) => {\n            event.preventDefault();\n            // 新しいTodoItemをTodoListへ追加する\n            this.#todoListModel.addTodo(new TodoItemModel({\n                title: inputElement.value,\n                completed: false\n            }));\n            inputElement.value = \"\";\n        });\n    }\n}\n"},"/src/view/html-util.js":{"code":"export function escapeSpecialChars(str) {\n    return str\n        .replace(/&/g, \"&amp;\")\n        .replace(/</g, \"&lt;\")\n        .replace(/>/g, \"&gt;\")\n        .replace(/\"/g, \"&quot;\")\n        .replace(/'/g, \"&#039;\");\n}\n\nexport function htmlToElement(html) {\n    const template = document.createElement(\"template\");\n    template.innerHTML = html;\n    return template.content.firstElementChild;\n}\n\n/**\n * HTML文字列からDOM Nodeを作成して返すタグ関数\n * @return {Element}\n */\nexport function element(strings, ...values) {\n    const htmlString = strings.reduce((result, str, i) => {\n        const value = values[i - 1];\n        if (typeof value === \"string\") {\n            return result + escapeSpecialChars(value) + str;\n        } else {\n            return result + String(value) + str;\n        }\n    });\n    return htmlToElement(htmlString);\n}\n\n/**\n * コンテナ要素の中身をbodyElementで上書きする\n * @param {Element} bodyElement コンテナ要素の中身となる要素\n * @param {Element} containerElement コンテナ要素\n */\nexport function render(bodyElement, containerElement) {\n    // containerElementの中身を空にする\n    containerElement.innerHTML = \"\";\n    // containerElementの直下にbodyElementを追加する\n    containerElement.appendChild(bodyElement);\n}\n"},"/src/EventEmitter.js":{"code":"export class EventEmitter {\n    // 登録する [イベント名, Set(リスナー関数)] を管理するMap\n    #listeners = new Map();\n    /**\n     * 指定したイベントが実行されたときに呼び出されるリスナー関数を登録する\n     * @param {string} type イベント名\n     * @param {Function} listener イベントリスナー\n     */\n    addEventListener(type, listener) {\n        // 指定したイベントに対応するSetを取り出し、リスナー関数を登録する\n        const listenerSet = this.#listeners.getOrInsertComputed(type, () => new Set());\n        listenerSet.add(listener);\n    }\n\n    /**\n     * 指定したイベントをディスパッチする\n     * @param {string} type イベント名\n     */\n    emit(type) {\n        // 指定したイベントに対応するSetを取り出し、すべてのリスナー関数を呼び出す\n        const listenerSet = this.#listeners.get(type);\n        if (!listenerSet) {\n            return;\n        }\n        listenerSet.forEach(listener => {\n            listener.call(this);\n        });\n    }\n\n    /**\n     * 指定したイベントのイベントリスナーを解除する\n     * @param {string} type イベント名\n     * @param {Function} listener イベントリスナー\n     */\n    removeEventListener(type, listener) {\n        // 指定したイベントに対応するSetを取り出し、該当するリスナー関数を削除する\n        const listenerSet = this.#listeners.get(type);\n        if (!listenerSet) {\n            return;\n        }\n        listenerSet.forEach(ownListener => {\n            if (ownListener === listener) {\n                listenerSet.delete(listener);\n            }\n        });\n    }\n}\n"},"/src/model/TodoItemModel.js":{"code":"// ユニークなIDを管理する変数\nlet todoIdx = 0;\n\nexport class TodoItemModel {\n    /** @type {number} TodoアイテムのID */\n    id;\n    /** @type {string} Todoアイテムのタイトル */\n    title;\n    /** @type {boolean} Todoアイテムが完了済みならばtrue、そうでない場合はfalse */\n    completed;\n\n    /**\n     * @param {{ title: string, completed: boolean }}\n     */\n    constructor({ title, completed }) {\n        // idは連番となり、それぞれのインスタンス毎に異なるものとする\n        this.id = todoIdx++;\n        this.title = title;\n        this.completed = completed;\n    }\n}\n"},"/src/model/TodoListModel.js":{"code":"import { EventEmitter } from \"../EventEmitter.js\";\n\nexport class TodoListModel extends EventEmitter {\n    #items;\n    /**\n     * @param {TodoItemModel[]} [items] 初期アイテム一覧（デフォルトは空の配列）\n     */\n    constructor(items = []) {\n        super();\n        this.#items = items;\n    }\n\n    /**\n     * TodoItemの合計個数を返す\n     * @returns {number}\n     */\n    getTotalCount() {\n        return this.#items.length;\n    }\n\n    /**\n     * 表示できるTodoItemの配列を返す\n     * @returns {TodoItemModel[]}\n     */\n    getTodoItems() {\n        return this.#items;\n    }\n\n    /**\n     * TodoListの状態が更新されたときに呼び出されるリスナー関数を登録する\n     * @param {Function} listener\n     */\n    onChange(listener) {\n        this.addEventListener(\"change\", listener);\n    }\n\n    /**\n     * 状態が変更されたときに呼ぶ。登録済みのリスナー関数を呼び出す\n     */\n    emitChange() {\n        this.emit(\"change\");\n    }\n\n    /**\n     * TodoItemを追加する\n     * @param {TodoItemModel} todoItem\n     */\n    addTodo(todoItem) {\n        this.#items.push(todoItem);\n        this.emitChange();\n    }\n}\n"},"/index.js":{"code":"import { App } from \"./src/App.js\";\nconst app = new App();\napp.mount();\n"},"/src/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true},"/index.html":{"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Todo App</title>\n    <link\n      href=\"https://jsprimer.net/use-case/todoapp/final/final/index.css\"\n      rel=\"stylesheet\"\n    />\n  </head>\n  <body>\n    <div class=\"todoapp\">\n      <form id=\"js-form\">\n        <input\n          id=\"js-form-input\"\n          class=\"new-todo\"\n          type=\"text\"\n          placeholder=\"What need to be done?\"\n          autocomplete=\"off\"\n        />\n      </form>\n      <div id=\"js-todo-list\" class=\"todo-list\">\n        \\u003c\\u0021\\u002d\\u002d 動的に更新されるTodoリスト \\u002d\\u002d\\u003e\n      </div>\n      <footer class=\"footer\">\n        <span id=\"js-todo-count\">Todoアイテム数: 0</span>\n      </footer>\n    </div>\n    <script src=\"./index.js\" type=\"module\"></script>\n  </body>\n</html>\n"}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"externalResources":["https://jsprimer.net/use-case/todoapp/final/final/index.css"]},"honkitSettings":{"isOpen":true,"hideExitButton":true}} --></body></html>
                                 
 
                                 </section>
@@ -2113,7 +2090,7 @@ TodoListModelの<code>onChange</code>メソッドで登録したリスナー関�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"操作と更新が密結合になってしまい変更がしにくくなる問題を「モデル」と「イベント」を用いて改善する方法を見ていきます。","sponsors":[],"title":"イベントとモデル","level":"1.4.4.4","depth":3,"next":{"title":"Todoアイテムの更新と削除を実装する","level":"1.4.4.5","depth":3,"path":"use-case/todoapp/update-delete/README.md","ref":"./use-case/todoapp/update-delete/README.md","articles":[]},"previous":{"title":"Todoアイテムの追加を実装する","level":"1.4.4.3","depth":3,"path":"use-case/todoapp/form-event/README.md","ref":"./use-case/todoapp/form-event/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/todoapp/event-model/README.md","mtime":"2026-11-22T12:00:03.757Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"操作と更新が密結合になってしまい変更がしにくくなる問題を「モデル」と「イベント」を用いて改善する方法を見ていきます。","sponsors":[],"title":"イベントとモデル","level":"1.4.4.4","depth":3,"next":{"title":"Todoアイテムの更新と削除を実装する","level":"1.4.4.5","depth":3,"path":"use-case/todoapp/update-delete/README.md","ref":"./use-case/todoapp/update-delete/README.md","articles":[]},"previous":{"title":"Todoアイテムの追加を実装する","level":"1.4.4.3","depth":3,"path":"use-case/todoapp/form-event/README.md","ref":"./use-case/todoapp/form-event/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/todoapp/event-model/README.md","mtime":"2026-11-29T12:23:09.364Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../../..","book":{"language":""}}</script>
 </div>
 
         

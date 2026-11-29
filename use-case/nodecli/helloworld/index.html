@@ -6,7 +6,7 @@
         <title>Node.jsでHello World · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="Hello Worldアプリケーションを通じてNode.jsのCLIアプリケーションの基本を学びます。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,24 +1596,22 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="hello-world-by-nodejs"><a name="hello-world-by-nodejs" class="plugin-anchor" href="#hello-world-by-nodejs"><i class="fa fa-link" aria-hidden="true"></i></a>Node.jsでHello World </h1>
+                                <html><head></head><body><h1 id="hello-world-by-nodejs"><a name="hello-world-by-nodejs" class="plugin-anchor" href="#hello-world-by-nodejs"><i class="fa fa-link" aria-hidden="true"></i></a>Node.jsでHello World</h1>
 <p>実際にアプリケーションを作成する前に、まずはHello Worldアプリケーションを通じてNode.jsのCLIアプリケーションの基本を学びましょう。</p>
-<h2 id="create-project"><a name="create-project" class="plugin-anchor" href="#create-project"><i class="fa fa-link" aria-hidden="true"></i></a>プロジェクトディレクトリの作成 </h2>
+<h2 id="create-project"><a name="create-project" class="plugin-anchor" href="#create-project"><i class="fa fa-link" aria-hidden="true"></i></a>プロジェクトディレクトリの作成</h2>
 <p>今回作成するNode.jsのCLIアプリケーションでは、JavaScriptやMarkdownなどのファイルを扱います。
 そのため、まずそれらのファイルを置くためのディレクトリを作成します。</p>
 <p>ここでは<code>nodecli</code>という名前で新しいディレクトリを作成します。
 ここからは作成した<code>nodecli</code>ディレクトリ以下で作業していきます。</p>
 <p>またこのプロジェクトで作成するファイルは、必ず文字コード（エンコーディング）を<strong>UTF-8</strong>、改行コードを<strong>LF</strong>にしてファイルを保存します。</p>
-<h2 id="hello-world"><a name="hello-world" class="plugin-anchor" href="#hello-world"><i class="fa fa-link" aria-hidden="true"></i></a>Hello World </h2>
+<h2 id="hello-world"><a name="hello-world" class="plugin-anchor" href="#hello-world"><i class="fa fa-link" aria-hidden="true"></i></a>Hello World</h2>
 <p>まずはNode.jsでHello Worldアプリケーションを作ってみましょう。
 具体的には、実行すると標準出力に<code>"Hello World!"</code>という文字列を表示するCLIアプリケーションを記述します。
 はじめに用意するのは、アプリケーションのエントリーポイントとなるJavaScriptファイルです。
 <code>nodecli</code>ディレクトリに<code>main.js</code>という名前でファイルを作成し、次のように記述します。</p>
 <div class="code-filename-block">
     <p class="code-filename">main.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"Hello World!"</span>);
+</div><pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"Hello World!"</span>);
 </code></pre>
 <p>ウェブブラウザの実行環境では、<code>console.log</code>メソッドの出力先はブラウザの開発者ツールのコンソールでした。
 Node.js環境では、<code>console.log</code>メソッドの出力先は標準出力になります。
@@ -1629,7 +1627,7 @@ Hello World!
 </code></pre>
 <p>Node.jsでは、エントリーポイントとなるJavaScriptファイルを作成し、そのファイルを<code>node</code>コマンドの引数に渡して実行するのが基本です。
 また、ウェブブラウザのJavaScriptと同じく、コードは1行目から順に実行されます。</p>
-<h2 id="setup-nodejs-project"><a name="setup-nodejs-project" class="plugin-anchor" href="#setup-nodejs-project"><i class="fa fa-link" aria-hidden="true"></i></a>Node.jsプロジェクトのセットアップ </h2>
+<h2 id="setup-nodejs-project"><a name="setup-nodejs-project" class="plugin-anchor" href="#setup-nodejs-project"><i class="fa fa-link" aria-hidden="true"></i></a>Node.jsプロジェクトのセットアップ</h2>
 <p>今回作成するNode.jsのCLIアプリケーションは、<code>main.js</code>ファイル以外にも複数のファイルが必要になります。
 また、外部のnpmパッケージのインストールやテストスクリプトの実行なども行います。
 そのため、Node.jsプロジェクトのセットアップとして<code>package.json</code>というファイルを作成します。</p>
@@ -1643,9 +1641,7 @@ Hello World!
 <p>生成された<code>package.json</code>ファイルは次のようになっています。</p>
 <div class="code-filename-block">
     <p class="code-filename">package.json</p>
-</div>
-
-<pre><code class="lang-json">{
+</div><pre><code class="lang-json">{
   <span class="hljs-string">"name"</span>: <span class="hljs-string">"nodecli"</span>,
   <span class="hljs-string">"version"</span>: <span class="hljs-string">"1.0.0"</span>,
   <span class="hljs-string">"description"</span>: <span class="hljs-string">""</span>,
@@ -1659,7 +1655,7 @@ Hello World!
 }
 </code></pre>
 <p>現時点では<code>package.json</code>にはあまり情報が記述されていませんが、後ほどアプリケーションの情報や依存パッケージを追加する際に利用します。</p>
-<h2 id="global-objects"><a name="global-objects" class="plugin-anchor" href="#global-objects"><i class="fa fa-link" aria-hidden="true"></i></a>Node.jsとブラウザのグローバルオブジェクト </h2>
+<h2 id="global-objects"><a name="global-objects" class="plugin-anchor" href="#global-objects"><i class="fa fa-link" aria-hidden="true"></i></a>Node.jsとブラウザのグローバルオブジェクト</h2>
 <p>Node.jsは、ウェブブラウザのChromeと同じV8というJavaScriptエンジンを利用しています。
 そのため、ECMAScriptで定義されている基本構文はブラウザと同じように使えます。
 しかし、ブラウザ環境とNode.js環境では利用できるグローバルオブジェクトが違うため、アプリケーションを開発するときにはその違いを理解しなくてはなりません。</p>
@@ -1686,7 +1682,7 @@ Hello World!
 <li><code>setTimeout</code>関数</li>
 </ul>
 <p>これらを踏まえた上で、次のセクションからCLIアプリケーションの開発をはじめていきましょう。</p>
-<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト </h2>
+<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト</h2>
 <ul>
 <li><code>nodecli</code>ディレクトリを作成した</li>
 <li><code>nodecli/main.js</code>ファイルを作成した</li>
@@ -1724,7 +1720,7 @@ Hello World!
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"Hello Worldアプリケーションを通じてNode.jsのCLIアプリケーションの基本を学びます。","sponsors":[],"title":"Node.jsでHello World","level":"1.4.3.1","depth":3,"next":{"title":"コマンドライン引数を処理する","level":"1.4.3.2","depth":3,"path":"use-case/nodecli/argument-parse/README.md","ref":"./use-case/nodecli/argument-parse/README.md","articles":[]},"previous":{"title":"Node.jsでCLIアプリ","level":"1.4.3","depth":2,"path":"use-case/nodecli/README.md","ref":"./use-case/nodecli/README.md","articles":[{"title":"Node.jsでHello World","level":"1.4.3.1","depth":3,"path":"use-case/nodecli/helloworld/README.md","ref":"./use-case/nodecli/helloworld/README.md","articles":[]},{"title":"コマンドライン引数を処理する","level":"1.4.3.2","depth":3,"path":"use-case/nodecli/argument-parse/README.md","ref":"./use-case/nodecli/argument-parse/README.md","articles":[]},{"title":"ファイルを読み込む","level":"1.4.3.3","depth":3,"path":"use-case/nodecli/read-file/README.md","ref":"./use-case/nodecli/read-file/README.md","articles":[]},{"title":"MarkdownをHTMLに変換する","level":"1.4.3.4","depth":3,"path":"use-case/nodecli/md-to-html/README.md","ref":"./use-case/nodecli/md-to-html/README.md","articles":[]},{"title":"ユニットテストを記述する","level":"1.4.3.5","depth":3,"path":"use-case/nodecli/refactor-and-unittest/README.md","ref":"./use-case/nodecli/refactor-and-unittest/README.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/nodecli/helloworld/README.md","mtime":"2026-11-22T12:00:03.753Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"Hello Worldアプリケーションを通じてNode.jsのCLIアプリケーションの基本を学びます。","sponsors":[],"title":"Node.jsでHello World","level":"1.4.3.1","depth":3,"next":{"title":"コマンドライン引数を処理する","level":"1.4.3.2","depth":3,"path":"use-case/nodecli/argument-parse/README.md","ref":"./use-case/nodecli/argument-parse/README.md","articles":[]},"previous":{"title":"Node.jsでCLIアプリ","level":"1.4.3","depth":2,"path":"use-case/nodecli/README.md","ref":"./use-case/nodecli/README.md","articles":[{"title":"Node.jsでHello World","level":"1.4.3.1","depth":3,"path":"use-case/nodecli/helloworld/README.md","ref":"./use-case/nodecli/helloworld/README.md","articles":[]},{"title":"コマンドライン引数を処理する","level":"1.4.3.2","depth":3,"path":"use-case/nodecli/argument-parse/README.md","ref":"./use-case/nodecli/argument-parse/README.md","articles":[]},{"title":"ファイルを読み込む","level":"1.4.3.3","depth":3,"path":"use-case/nodecli/read-file/README.md","ref":"./use-case/nodecli/read-file/README.md","articles":[]},{"title":"MarkdownをHTMLに変換する","level":"1.4.3.4","depth":3,"path":"use-case/nodecli/md-to-html/README.md","ref":"./use-case/nodecli/md-to-html/README.md","articles":[]},{"title":"ユニットテストを記述する","level":"1.4.3.5","depth":3,"path":"use-case/nodecli/refactor-and-unittest/README.md","ref":"./use-case/nodecli/refactor-and-unittest/README.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/nodecli/helloworld/README.md","mtime":"2026-11-29T12:23:09.361Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../../..","book":{"language":""}}</script>
 </div>
 
         

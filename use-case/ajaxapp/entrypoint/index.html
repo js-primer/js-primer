@@ -6,7 +6,7 @@
         <title>エントリーポイント · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="アプリケーションの中で一番最初に呼び出されるエントリーポイントを作成します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,24 +1596,22 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="entrypoint"><a name="entrypoint" class="plugin-anchor" href="#entrypoint"><i class="fa fa-link" aria-hidden="true"></i></a>エントリーポイント </h1>
+                                <html><head></head><body><h1 id="entrypoint"><a name="entrypoint" class="plugin-anchor" href="#entrypoint"><i class="fa fa-link" aria-hidden="true"></i></a>エントリーポイント</h1>
 <p>エントリーポイントとは、アプリケーションの中で一番最初に呼び出される部分のことです。
 アプリケーションを作成するにあたり、まずはエントリーポイントを用意しなければなりません。</p>
 <p>Webアプリケーションにおいては、常にHTMLドキュメントがエントリーポイントとなります。
 ウェブブラウザによりHTMLドキュメントが読み込まれたあとに、HTMLドキュメント中で読み込まれたJavaScriptが実行されます。</p>
-<h2 id="create-project-directory"><a name="create-project-directory" class="plugin-anchor" href="#create-project-directory"><i class="fa fa-link" aria-hidden="true"></i></a>プロジェクトディレクトリを作成 </h2>
+<h2 id="create-project-directory"><a name="create-project-directory" class="plugin-anchor" href="#create-project-directory"><i class="fa fa-link" aria-hidden="true"></i></a>プロジェクトディレクトリを作成</h2>
 <p>今回作成するアプリにはHTMLやJavaScriptなど複数のファイルが必要となります。
 そのため、まずそれらのファイルを置くためのディレクトリを作成します。</p>
 <p>ここでは <code>ajaxapp</code> という名前で新しいディレクトリを作成します。ここからは作成した<code>ajaxapp</code>ディレクトリ以下で作業していきます。</p>
 <p>またこのプロジェクトで作成するファイルは、必ず文字コード（エンコーディング）を<strong>UTF-8</strong>、改行コードを<strong>LF</strong>にしてファイルを保存します。</p>
-<h2 id="preparing-html"><a name="preparing-html" class="plugin-anchor" href="#preparing-html"><i class="fa fa-link" aria-hidden="true"></i></a>HTMLファイルの用意 </h2>
+<h2 id="preparing-html"><a name="preparing-html" class="plugin-anchor" href="#preparing-html"><i class="fa fa-link" aria-hidden="true"></i></a>HTMLファイルの用意</h2>
 <p>エントリーポイントとして、まずは最低限の要素だけを配置したHTMLファイルを<code>index.html</code>というファイル名で作成しましょう。
 <code>body</code>要素の一番下で読み込んでいる<code>index.js</code>が、今回のアプリケーションの処理を記述するJavaScriptファイルです。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.html</p>
-</div>
-
-<pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+</div><pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"ja"</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"utf-8"</span> /&gt;</span>
@@ -1629,16 +1627,15 @@
 <code>index.js</code>にはスクリプトが正しく読み込まれたことを確認できるよう、コンソールにログを出力する処理だけを書いておきます。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"index.js: loaded"</span>);
+</div><pre><code class="lang-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"index.js: loaded"</span>);
 </code></pre>
 <p>ここでの<code>ajaxapp</code>ディレクトリのファイル配置は次のようになっていれば問題ありません。</p>
 <pre><code>ajaxapp
 ├── index.html
 └── index.js
-</code></pre><p>次はこの<code>index.html</code>をブラウザで表示して、コンソールにログが出力されることを確認していきます。</p>
-<h2 id="local-server"><a name="local-server" class="plugin-anchor" href="#local-server"><i class="fa fa-link" aria-hidden="true"></i></a>ローカルサーバーでHTMLを確認する </h2>
+</code></pre>
+<p>次はこの<code>index.html</code>をブラウザで表示して、コンソールにログが出力されることを確認していきます。</p>
+<h2 id="local-server"><a name="local-server" class="plugin-anchor" href="#local-server"><i class="fa fa-link" aria-hidden="true"></i></a>ローカルサーバーでHTMLを確認する</h2>
 <p>ウェブブラウザで<code>index.html</code>を開く前に、開発用のローカルサーバーを準備します。 
 ローカルサーバーを立ち上げずに直接HTMLファイルを開くこともできますが、その場合は<code>file:///</code>からはじまるURLになります。
 <code>file</code>スキーマでは<a href="https://developer.mozilla.org/ja/docs/Web/Security/Same-origin_policy" target="_blank">Same Origin Policy</a>のセキュリティ制限により、多くの場面でアプリケーションは正しく動作しません。
@@ -1661,7 +1658,7 @@ Firefoxの開発者ツールは次のいずれかの方法で開きます。</p>
 </ul>
 <p>詳細は「<a href="https://developer.mozilla.org/ja/docs/Learn/Common_questions/What_are_browser_developer_tools" target="_blank">ブラウザーの開発者ツールとは？</a>」を参照してください。</p>
 <p><img src="img/fig-1.png" alt="ログが表示されているWebコンソール"></img></p>
-<h2 id="web-browsers-and-dom"><a name="web-browsers-and-dom" class="plugin-anchor" href="#web-browsers-and-dom"><i class="fa fa-link" aria-hidden="true"></i></a>ウェブブラウザとDOM </h2>
+<h2 id="web-browsers-and-dom"><a name="web-browsers-and-dom" class="plugin-anchor" href="#web-browsers-and-dom"><i class="fa fa-link" aria-hidden="true"></i></a>ウェブブラウザとDOM</h2>
 <p>HTMLドキュメントをブラウザで読み込むとき、<a href="https://developer.mozilla.org/ja/docs/Web/API/Document_Object_Model/Introduction" target="_blank">DOM</a>と呼ばれるプログラミング用のデータ表現が生成されます。
 <strong>DOM（Document Object Model）</strong> とは、HTMLドキュメントのコンテンツと構造をJavaScriptから操作できるオブジェクトです。
 DOMではHTMLドキュメントのタグの入れ子関係を木構造で表現するため、DOMが表現するHTMLタグの木構造を <strong>DOMツリー</strong> と呼びます。</p>
@@ -1686,7 +1683,7 @@ button.<span class="hljs-property">textContent</span> = <span class="hljs-string
 今回のユースケースでもGitHubのAPIから取得したデータを元に、動的にDOMツリーを操作して画面の表示を更新します。</p>
 <p>しかし、DOMは言語機能（ECMAScript）ではなくブラウザが実装しているAPIです。
 そのため、DOMを持たないNode.jsなどの実行環境では使えず、<code>document</code>のようなグローバルオブジェクトも存在しないことには注意が必要です。</p>
-<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト </h2>
+<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト</h2>
 <p>このセクションでは、エントリーポイントとなるHTMLを作成し、JavaScriptモジュールのエントリーポイントとなるJavaScriptファイルを読み込むところまでを実装しました。</p>
 <ul>
 <li><code>ajaxapp</code>という名前のプロジェクトディレクトリを作成した</li>
@@ -1700,9 +1697,7 @@ button.<span class="hljs-property">textContent</span> = <span class="hljs-string
 <ul>
 <li><a href="https://jsprimer.net/use-case/ajaxapp/entrypoint/example/" target="_blank">https://jsprimer.net/use-case/ajaxapp/entrypoint/example/</a></li>
 </ul>
-<!-- sandpackの問題でindex.jsがscriptタグとは異なる読み方がされ、globalに関数が追加されない。そのためappendCodeでglobalThisに関数を追加する -->
-<!-- sandpack:{"files":{"/index.js":{"code":"console.log(\"index.js: loaded\");"},"/index.html":{"active":true,"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <title>Ajax Example</title>\n  </head>\n  <body>\n    <h2>GitHub User Info</h2>\n    <script src=\"index.js\"></script>\n  </body>\n</html>\n"},"/example/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":true,"showConsoleButton":true},"honkitSettings":{"isOpen":true,"hideExitButton":true}} -->
-</body></html>
+<!-- sandpackの問題でindex.jsがscriptタグとは異なる読み方がされ、globalに関数が追加されない。そのためappendCodeでglobalThisに関数を追加する --><!-- sandpack:{"files":{"/index.js":{"code":"console.log(\"index.js: loaded\");"},"/index.html":{"active":true,"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <title>Ajax Example</title>\n  </head>\n  <body>\n    <h2>GitHub User Info</h2>\n    <script src=\"index.js\"></script>\n  </body>\n</html>\n"},"/example/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":true,"showConsoleButton":true},"honkitSettings":{"isOpen":true,"hideExitButton":true}} --></body></html>
                                 
 
                                 </section>
@@ -1732,7 +1727,7 @@ button.<span class="hljs-property">textContent</span> = <span class="hljs-string
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"アプリケーションの中で一番最初に呼び出されるエントリーポイントを作成します。","sponsors":[],"title":"エントリーポイント","level":"1.4.2.1","depth":3,"next":{"title":"HTTP通信","level":"1.4.2.2","depth":3,"path":"use-case/ajaxapp/http/README.md","ref":"./use-case/ajaxapp/http/README.md","articles":[]},"previous":{"title":"Ajax通信","level":"1.4.2","depth":2,"path":"use-case/ajaxapp/README.md","ref":"./use-case/ajaxapp/README.md","articles":[{"title":"エントリーポイント","level":"1.4.2.1","depth":3,"path":"use-case/ajaxapp/entrypoint/README.md","ref":"./use-case/ajaxapp/entrypoint/README.md","articles":[]},{"title":"HTTP通信","level":"1.4.2.2","depth":3,"path":"use-case/ajaxapp/http/README.md","ref":"./use-case/ajaxapp/http/README.md","articles":[]},{"title":"データを表示する","level":"1.4.2.3","depth":3,"path":"use-case/ajaxapp/display/README.md","ref":"./use-case/ajaxapp/display/README.md","articles":[]},{"title":"Promiseを活用する","level":"1.4.2.4","depth":3,"path":"use-case/ajaxapp/promise/README.md","ref":"./use-case/ajaxapp/promise/README.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/ajaxapp/entrypoint/README.md","mtime":"2026-11-22T12:00:03.750Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"アプリケーションの中で一番最初に呼び出されるエントリーポイントを作成します。","sponsors":[],"title":"エントリーポイント","level":"1.4.2.1","depth":3,"next":{"title":"HTTP通信","level":"1.4.2.2","depth":3,"path":"use-case/ajaxapp/http/README.md","ref":"./use-case/ajaxapp/http/README.md","articles":[]},"previous":{"title":"Ajax通信","level":"1.4.2","depth":2,"path":"use-case/ajaxapp/README.md","ref":"./use-case/ajaxapp/README.md","articles":[{"title":"エントリーポイント","level":"1.4.2.1","depth":3,"path":"use-case/ajaxapp/entrypoint/README.md","ref":"./use-case/ajaxapp/entrypoint/README.md","articles":[]},{"title":"HTTP通信","level":"1.4.2.2","depth":3,"path":"use-case/ajaxapp/http/README.md","ref":"./use-case/ajaxapp/http/README.md","articles":[]},{"title":"データを表示する","level":"1.4.2.3","depth":3,"path":"use-case/ajaxapp/display/README.md","ref":"./use-case/ajaxapp/display/README.md","articles":[]},{"title":"Promiseを活用する","level":"1.4.2.4","depth":3,"path":"use-case/ajaxapp/promise/README.md","ref":"./use-case/ajaxapp/promise/README.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/ajaxapp/entrypoint/README.md","mtime":"2026-11-29T12:23:09.359Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../../..","book":{"language":""}}</script>
 </div>
 
         

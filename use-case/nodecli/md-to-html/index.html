@@ -6,7 +6,7 @@
         <title>MarkdownをHTMLに変換する · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="markedパッケージを使ってMarkdownファイルをHTMLに変換します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,10 +1596,10 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="md-to-html"><a name="md-to-html" class="plugin-anchor" href="#md-to-html"><i class="fa fa-link" aria-hidden="true"></i></a>MarkdownをHTMLに変換する </h1>
+                                <html><head></head><body><h1 id="md-to-html"><a name="md-to-html" class="plugin-anchor" href="#md-to-html"><i class="fa fa-link" aria-hidden="true"></i></a>MarkdownをHTMLに変換する</h1>
 <p>前のセクションではコマンドライン引数で受け取ったファイルを読み込み、標準出力に表示しました。
 次は読み込んだMarkdownファイルをHTMLに変換して、その結果を標準出力に表示してみましょう。</p>
-<h2 id="install-marked"><a name="install-marked" class="plugin-anchor" href="#install-marked"><i class="fa fa-link" aria-hidden="true"></i></a><code>marked</code>パッケージをインストールする </h2>
+<h2 id="install-marked"><a name="install-marked" class="plugin-anchor" href="#install-marked"><i class="fa fa-link" aria-hidden="true"></i></a><code>marked</code>パッケージをインストールする</h2>
 <p>MarkdownをHTMLへ変換するために、今回は<a href="https://github.com/markedjs/marked" target="_blank">marked</a>というライブラリを使用します。
 markedのパッケージは<a href="https://www.npmjs.com/" target="_blank">npm</a>で配布されているので、<code>npm install</code>コマンドを使ってインストールできます。
 まだ、<code>package.json</code>を作成していない場合は、先に「<a href="../helloworld/#setup-nodejs-project">Node.jsプロジェクトのセットアップ</a>」を参照してください。</p>
@@ -1612,9 +1612,7 @@ markedのパッケージは<a href="https://www.npmjs.com/" target="_blank">npm<
 <p>インストールが完了すると、<code>package.json</code>ファイルは次のようになっています。</p>
 <div class="code-filename-block">
     <p class="code-filename">package.json</p>
-</div>
-
-<pre><code class="lang-json">{
+</div><pre><code class="lang-json">{
   <span class="hljs-string">"name"</span>: <span class="hljs-string">"nodecli"</span>,
   <span class="hljs-string">"version"</span>: <span class="hljs-string">"1.0.0"</span>,
   <span class="hljs-string">"description"</span>: <span class="hljs-string">""</span>,
@@ -1642,9 +1640,7 @@ markedのパッケージは<a href="https://www.npmjs.com/" target="_blank">npm<
 <code>marked</code>モジュールからインポートした<code>marked.parse</code>関数は、Markdown文字列を引数にとり、HTML文字列に変換して返します。</p>
 <div class="code-filename-block">
     <p class="code-filename">main.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> util <span class="hljs-keyword">from</span> <span class="hljs-string">"node:util"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> util <span class="hljs-keyword">from</span> <span class="hljs-string">"node:util"</span>;
 <span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> fs <span class="hljs-keyword">from</span> <span class="hljs-string">"node:fs/promises"</span>;
 <span class="hljs-comment">// markedモジュールからmarkedオブジェクトをインポートする</span>
 <span class="hljs-keyword">import</span> { marked } <span class="hljs-keyword">from</span> <span class="hljs-string">"marked"</span>;
@@ -1664,19 +1660,17 @@ fs.<span class="hljs-title function_">readFile</span>(filePath, { <span class="h
     process.<span class="hljs-title function_">exit</span>(<span class="hljs-number">1</span>);
 });
 </code></pre>
-<h2 id="create-convert-option"><a name="create-convert-option" class="plugin-anchor" href="#create-convert-option"><i class="fa fa-link" aria-hidden="true"></i></a>変換オプションを作成する </h2>
+<h2 id="create-convert-option"><a name="create-convert-option" class="plugin-anchor" href="#create-convert-option"><i class="fa fa-link" aria-hidden="true"></i></a>変換オプションを作成する</h2>
 <p>markedにはMarkdownの<a href="https://marked.js.org/#/USING_ADVANCED.md#options" target="_blank">変換オプション</a>があり、オプションの設定によって変換後のHTMLが変化します。
 そこで、アプリケーション中でオプションのデフォルト値を決め、さらにコマンドライン引数から設定を切り替えられるようにしてみましょう。</p>
 <p>今回のアプリケーションでは、例として<code>gfm</code>というmarkedのオプションを扱います。</p>
-<h3 id="gfm-option"><a name="gfm-option" class="plugin-anchor" href="#gfm-option"><i class="fa fa-link" aria-hidden="true"></i></a>gfmオプション </h3>
+<h3 id="gfm-option"><a name="gfm-option" class="plugin-anchor" href="#gfm-option"><i class="fa fa-link" aria-hidden="true"></i></a>gfmオプション</h3>
 <p><code>gfm</code>オプションは、GitHubにおけるMarkdownの仕様（<a href="https://github.github.com/gfm/" target="_blank">GitHub Flavored Markdown</a>, GFM）に合わせて変換するかを決めるオプションです。
 markedではこの<code>gfm</code>オプションがデフォルトで<code>true</code>になっています。GFMは標準的なMarkdownにいくつかの拡張を加えたもので、代表的な拡張がURLの自動リンク化です。
 次のように<code>sample.md</code>を変更し、先ほどのスクリプトと<code>gfm</code>オプションを<code>false</code>にしたスクリプトで結果の違いを見てみましょう。</p>
 <div class="code-filename-block">
     <p class="code-filename">sample.md</p>
-</div>
-
-<pre><code class="lang-markdown"><span class="hljs-section"># サンプルファイル</span>
+</div><pre><code class="lang-markdown"><span class="hljs-section"># サンプルファイル</span>
 
 これはサンプルです。
 https://jsprimer.net/
@@ -1696,9 +1690,7 @@ https://jsprimer.net/
 <p>一方、次のように<code>gfm</code>オプションを<code>false</code>にすると、単なる文字列として扱われ、リンクには置き換わりません。</p>
 <div class="code-filename-block">
     <p class="code-filename">main.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> util <span class="hljs-keyword">from</span> <span class="hljs-string">"node:util"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> util <span class="hljs-keyword">from</span> <span class="hljs-string">"node:util"</span>;
 <span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> fs <span class="hljs-keyword">from</span> <span class="hljs-string">"node:fs/promises"</span>;
 <span class="hljs-keyword">import</span> { marked } <span class="hljs-keyword">from</span> <span class="hljs-string">"marked"</span>;
 
@@ -1728,7 +1720,7 @@ https://jsprimer.net/<span class="hljs-tag">&lt;/<span class="hljs-name">p</span
 <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
 </code></pre>
 <p>自動リンクのほかにもいくつかの拡張がありますが、詳しくは<a href="https://github.github.com/gfm/" target="_blank">GitHub Flavored Markdown</a>のドキュメントを参照してください。</p>
-<h3 id="receive-option"><a name="receive-option" class="plugin-anchor" href="#receive-option"><i class="fa fa-link" aria-hidden="true"></i></a>コマンドライン引数からオプションを受け取る </h3>
+<h3 id="receive-option"><a name="receive-option" class="plugin-anchor" href="#receive-option"><i class="fa fa-link" aria-hidden="true"></i></a>コマンドライン引数からオプションを受け取る</h3>
 <p>次に、<code>gfm</code>オプションをコマンドライン引数で制御できるようにしましょう。
 アプリケーションのデフォルトでは<code>gfm</code>オプションを無効にした上で、次のように<code>--gfm</code>フラグを付与してコマンドを実行できるようにします。</p>
 <pre><code class="lang-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">node main.js --gfm sample.md</span>
@@ -1763,9 +1755,7 @@ https://jsprimer.net/<span class="hljs-tag">&lt;/<span class="hljs-name">p</span
 <p>最後に、<code>main.js</code>を次のように変更して、<code>--gfm</code>フラグを使って<code>gfm</code>オプションを切り替えられるようにします。</p>
 <div class="code-filename-block">
     <p class="code-filename">main.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> util <span class="hljs-keyword">from</span> <span class="hljs-string">"node:util"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> util <span class="hljs-keyword">from</span> <span class="hljs-string">"node:util"</span>;
 <span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> fs <span class="hljs-keyword">from</span> <span class="hljs-string">"node:fs/promises"</span>;
 <span class="hljs-keyword">import</span> { marked } <span class="hljs-keyword">from</span> <span class="hljs-string">"marked"</span>;
 
@@ -1816,11 +1806,11 @@ GFMオプションが有効になっているため、URLがリンクに変換�
 </code></pre>
 <p>これでMarkdown変換の設定をコマンドライン引数で与えられるようになりました。
 次のセクションではアプリケーションのコードを整理し、最後にユニットテストを導入します。</p>
-<h3 id="node-prefix"><a name="node-prefix" class="plugin-anchor" href="#node-prefix"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] <code>node:</code> プリフィックス </h3>
+<h3 id="node-prefix"><a name="node-prefix" class="plugin-anchor" href="#node-prefix"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] <code>node:</code> プリフィックス</h3>
 <p>Node.jsの標準モジュールは、<code>node:util</code>や<code>node:fs</code>のように<code>node:</code>というプリフィックスがモジュール名についています。
 この<code>node:</code>プリフィックスは後から導入された仕組みであるため、<code>util</code>や<code>fs</code>のようにプリフィックスなしでもモジュールを読み込むことができます。</p>
 <p>しかしながら、<code>node:</code>プリフィックスがあることでnpmからインストールしたサードパーティ製のモジュールとの区別が明確になるため、付けておくことが推奨されます。</p>
-<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト </h2>
+<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト</h2>
 <ul>
 <li>markedパッケージを使ってMarkdown文字列をHTML文字列に変換した</li>
 <li>コマンドライン引数でmarkedの変換オプションを設定した</li>
@@ -1859,7 +1849,7 @@ GFMオプションが有効になっているため、URLがリンクに変換�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"markedパッケージを使ってMarkdownファイルをHTMLに変換します。","sponsors":[],"title":"MarkdownをHTMLに変換する","level":"1.4.3.4","depth":3,"next":{"title":"ユニットテストを記述する","level":"1.4.3.5","depth":3,"path":"use-case/nodecli/refactor-and-unittest/README.md","ref":"./use-case/nodecli/refactor-and-unittest/README.md","articles":[]},"previous":{"title":"ファイルを読み込む","level":"1.4.3.3","depth":3,"path":"use-case/nodecli/read-file/README.md","ref":"./use-case/nodecli/read-file/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/nodecli/md-to-html/README.md","mtime":"2026-11-22T12:00:03.753Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"markedパッケージを使ってMarkdownファイルをHTMLに変換します。","sponsors":[],"title":"MarkdownをHTMLに変換する","level":"1.4.3.4","depth":3,"next":{"title":"ユニットテストを記述する","level":"1.4.3.5","depth":3,"path":"use-case/nodecli/refactor-and-unittest/README.md","ref":"./use-case/nodecli/refactor-and-unittest/README.md","articles":[]},"previous":{"title":"ファイルを読み込む","level":"1.4.3.3","depth":3,"path":"use-case/nodecli/read-file/README.md","ref":"./use-case/nodecli/read-file/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/nodecli/md-to-html/README.md","mtime":"2026-11-29T12:23:09.362Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../../..","book":{"language":""}}</script>
 </div>
 
         

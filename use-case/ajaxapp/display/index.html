@@ -6,7 +6,7 @@
         <title>データを表示する · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="Fetch APIを使って取得したデータをもとにHTMLを組み立ててブラウザ上で表示します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,10 +1596,10 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="display-data"><a name="display-data" class="plugin-anchor" href="#display-data"><i class="fa fa-link" aria-hidden="true"></i></a>データを表示する </h1>
+                                <html><head></head><body><h1 id="display-data"><a name="display-data" class="plugin-anchor" href="#display-data"><i class="fa fa-link" aria-hidden="true"></i></a>データを表示する</h1>
 <p>前のセクションでは、Fetch APIを使ってGitHubのAPIからユーザー情報を取得しました。
 このセクションでは取得したデータをHTMLに整形して、アプリケーションにユーザー情報を表示してみましょう。</p>
-<h2 id="markup-html"><a name="markup-html" class="plugin-anchor" href="#markup-html"><i class="fa fa-link" aria-hidden="true"></i></a>HTMLを組み立てる </h2>
+<h2 id="markup-html"><a name="markup-html" class="plugin-anchor" href="#markup-html"><i class="fa fa-link" aria-hidden="true"></i></a>HTMLを組み立てる</h2>
 <p>HTML文字列の生成にはテンプレートリテラルを使います。
 テンプレートリテラルは文字列中の改行が可能なため、HTMLのインデントを表現できて見通しが良くなります。
 また、変数の埋め込みも簡単なため、HTMLのテンプレートに対して動的なデータをあてはめるのに適しています。</p>
@@ -1627,16 +1627,13 @@
     <span class="hljs-tag">&lt;<span class="hljs-name">dd</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-name">dd</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">dl</span>&gt;</span>
 </code></pre>
-<h2 id="html-to-dom"><a name="html-to-dom" class="plugin-anchor" href="#html-to-dom"><i class="fa fa-link" aria-hidden="true"></i></a>HTML文字列をDOMに追加する </h2>
+<h2 id="html-to-dom"><a name="html-to-dom" class="plugin-anchor" href="#html-to-dom"><i class="fa fa-link" aria-hidden="true"></i></a>HTML文字列をDOMに追加する</h2>
 <p>次に、生成したHTML文字列をDOMツリーに追加して表示します。
 まずは動的にHTMLをセットするために、目印となる要素を<code>index.html</code>に追加します。
 今回は<code>result</code>というidを持ったdiv要素（以降<code>div#result</code>要素と表記します）を配置します。</p>
-<!-- `div#result` についてはno-use-prototype-hashのオプションで許可している。 -->
-<div class="code-filename-block">
+<!-- `div#result` についてはno-use-prototype-hashのオプションで許可している。 --><div class="code-filename-block">
     <p class="code-filename">index.html</p>
-</div>
-
-<pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+</div><pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"ja"</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"utf-8"</span> /&gt;</span>
@@ -1666,7 +1663,7 @@ result.<span class="hljs-property">innerHTML</span> = view;
 もう1つは、文字列ではなく<a href="https://developer.mozilla.org/ja/docs/Web/API/Element" target="_blank">Element</a>オブジェクトを生成して<a href="https://developer.mozilla.org/ja/docs/Web/API/Node/appendChild" target="_blank">手続き的にツリー構造を構築する</a>方法です。
 後者はセキュリティ的に安全ですが、コードは少し冗長になります。
 今回はElementの<code>innerHTML</code>プロパティを使いつつ、セキュリティのためのエスケープ処理を行います。</p>
-<h2 id="escape-html"><a name="escape-html" class="plugin-anchor" href="#escape-html"><i class="fa fa-link" aria-hidden="true"></i></a>HTML文字列をエスケープする </h2>
+<h2 id="escape-html"><a name="escape-html" class="plugin-anchor" href="#escape-html"><i class="fa fa-link" aria-hidden="true"></i></a>HTML文字列をエスケープする</h2>
 <p>Elementの<code>innerHTML</code>プロパティに文字列をセットすると、その文字列はHTMLとして解釈されます。
 たとえばGitHubのユーザー名に<code>&lt;</code>記号や<code>&gt;</code>記号が含まれていると、意図しない構造のHTMLになる可能性があります。
 これを回避するために、文字列をセットする前に、特定の記号を安全な表現に置換する必要があります。
@@ -1726,9 +1723,7 @@ result.<span class="hljs-property">innerHTML</span> = view;
 ここまでで、index.jsとindex.htmlは次のようになっています。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">fetchUserInfo</span>(<span class="hljs-params">userId</span>) {
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">fetchUserInfo</span>(<span class="hljs-params">userId</span>) {
     <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`https://api.github.com/users/<span class="hljs-subst">${<span class="hljs-built_in">encodeURIComponent</span>(userId)}</span>`</span>)
         .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> {
             <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) {
@@ -1778,9 +1773,7 @@ result.<span class="hljs-property">innerHTML</span> = view;
 </code></pre>
 <div class="code-filename-block">
     <p class="code-filename">index.html</p>
-</div>
-
-<pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+</div><pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"ja"</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"utf-8"</span> /&gt;</span>
@@ -1799,7 +1792,7 @@ result.<span class="hljs-property">innerHTML</span> = view;
 </code></pre>
 <p>アプリケーションを開いてボタンを押すと、次のようにユーザー情報が表示されます。</p>
 <p><img src="img/fig-1.png" alt="ユーザー情報の表示"></img></p>
-<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト </h2>
+<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト</h2>
 <ul>
 <li><a href="../../../basic/string/#create">テンプレートリテラル</a>を使ってHTML文字列を組み立てた</li>
 <li><code>innerHTML</code>プロパティを使ってHTML文字列をDOMに追加した</li>
@@ -1810,9 +1803,7 @@ result.<span class="hljs-property">innerHTML</span> = view;
 <ul>
 <li><a href="https://jsprimer.net/use-case/ajaxapp/display/example/" target="_blank">https://jsprimer.net/use-case/ajaxapp/display/example/</a></li>
 </ul>
-<!-- sandpackの問題でindex.jsがscriptタグとは異なる読み方がされ、globalに関数が追加されない。そのためappendCodeでglobalThisに関数を追加する -->
-<!-- sandpack:{"files":{"/index.js":{"code":"function fetchUserInfo(userId) {\n    fetch(`https://api.github.com/users/${encodeURIComponent(userId)}`)\n        .then(response => {\n            if (!response.ok) {\n                console.error(\"エラーレスポンス\", response);\n            } else {\n                return response.json().then(userInfo => {\n                    // HTMLの組み立て\n                    const view = escapeHTML`\n                    <h4>${userInfo.name} (@${userInfo.login})</h4>\n                    <img src=\"${userInfo.avatar_url}\" alt=\"${userInfo.login}\" height=\"100\">\n                    <dl>\n                        <dt>Location</dt>\n                        <dd>${userInfo.location}</dd>\n                        <dt>Repositories</dt>\n                        <dd>${userInfo.public_repos}</dd>\n                    </dl>\n                    `;\n                    // HTMLの挿入\n                    const result = document.getElementById(\"result\");\n                    result.innerHTML = view;\n                });\n            }\n        }).catch(error => {\n            console.error(error);\n        });\n}\n\nfunction escapeSpecialChars(str) {\n    return str\n        .replace(/&/g, \"&amp;\")\n        .replace(/</g, \"&lt;\")\n        .replace(/>/g, \"&gt;\")\n        .replace(/\"/g, \"&quot;\")\n        .replace(/'/g, \"&#039;\");\n}\n\nfunction escapeHTML(strings, ...values) {\n    return strings.reduce((result, str, i) => {\n        const value = values[i - 1];\n        if (typeof value === \"string\") {\n            return result + escapeSpecialChars(value) + str;\n        } else {\n            return result + String(value) + str;\n        }\n    });\n}\n/* この行は本編とは無関係であるため無視してください。 */ window.fetchUserInfo = fetchUserInfo;"},"/index.html":{"active":true,"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <title>Ajax Example</title>\n  </head>\n  <body>\n    <h2>GitHub User Info</h2>\n\n    <button onclick=\"fetchUserInfo('js-primer-example');\">Get user info</button>\n    \\u003c\\u0021\\u002d\\u002d 整形したHTMLの挿入先 \\u002d\\u002d\\u003e\n    <div id=\"result\"></div>\n\n    <script src=\"index.js\"></script>\n  </body>\n</html>\n"},"/example/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":true,"showConsoleButton":true},"honkitSettings":{"isOpen":true,"hideExitButton":true}} -->
-</body></html>
+<!-- sandpackの問題でindex.jsがscriptタグとは異なる読み方がされ、globalに関数が追加されない。そのためappendCodeでglobalThisに関数を追加する --><!-- sandpack:{"files":{"/index.js":{"code":"function fetchUserInfo(userId) {\n    fetch(`https://api.github.com/users/${encodeURIComponent(userId)}`)\n        .then(response => {\n            if (!response.ok) {\n                console.error(\"エラーレスポンス\", response);\n            } else {\n                return response.json().then(userInfo => {\n                    // HTMLの組み立て\n                    const view = escapeHTML`\n                    <h4>${userInfo.name} (@${userInfo.login})</h4>\n                    <img src=\"${userInfo.avatar_url}\" alt=\"${userInfo.login}\" height=\"100\">\n                    <dl>\n                        <dt>Location</dt>\n                        <dd>${userInfo.location}</dd>\n                        <dt>Repositories</dt>\n                        <dd>${userInfo.public_repos}</dd>\n                    </dl>\n                    `;\n                    // HTMLの挿入\n                    const result = document.getElementById(\"result\");\n                    result.innerHTML = view;\n                });\n            }\n        }).catch(error => {\n            console.error(error);\n        });\n}\n\nfunction escapeSpecialChars(str) {\n    return str\n        .replace(/&/g, \"&amp;\")\n        .replace(/</g, \"&lt;\")\n        .replace(/>/g, \"&gt;\")\n        .replace(/\"/g, \"&quot;\")\n        .replace(/'/g, \"&#039;\");\n}\n\nfunction escapeHTML(strings, ...values) {\n    return strings.reduce((result, str, i) => {\n        const value = values[i - 1];\n        if (typeof value === \"string\") {\n            return result + escapeSpecialChars(value) + str;\n        } else {\n            return result + String(value) + str;\n        }\n    });\n}\n/* この行は本編とは無関係であるため無視してください。 */ window.fetchUserInfo = fetchUserInfo;"},"/index.html":{"active":true,"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <title>Ajax Example</title>\n  </head>\n  <body>\n    <h2>GitHub User Info</h2>\n\n    <button onclick=\"fetchUserInfo('js-primer-example');\">Get user info</button>\n    \\u003c\\u0021\\u002d\\u002d 整形したHTMLの挿入先 \\u002d\\u002d\\u003e\n    <div id=\"result\"></div>\n\n    <script src=\"index.js\"></script>\n  </body>\n</html>\n"},"/example/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":true,"showConsoleButton":true},"honkitSettings":{"isOpen":true,"hideExitButton":true}} --></body></html>
                                 
 
                                 </section>
@@ -1842,7 +1833,7 @@ result.<span class="hljs-property">innerHTML</span> = view;
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"Fetch APIを使って取得したデータをもとにHTMLを組み立ててブラウザ上で表示します。","sponsors":[],"title":"データを表示する","level":"1.4.2.3","depth":3,"next":{"title":"Promiseを活用する","level":"1.4.2.4","depth":3,"path":"use-case/ajaxapp/promise/README.md","ref":"./use-case/ajaxapp/promise/README.md","articles":[]},"previous":{"title":"HTTP通信","level":"1.4.2.2","depth":3,"path":"use-case/ajaxapp/http/README.md","ref":"./use-case/ajaxapp/http/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/ajaxapp/display/README.md","mtime":"2026-11-22T12:00:03.750Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"Fetch APIを使って取得したデータをもとにHTMLを組み立ててブラウザ上で表示します。","sponsors":[],"title":"データを表示する","level":"1.4.2.3","depth":3,"next":{"title":"Promiseを活用する","level":"1.4.2.4","depth":3,"path":"use-case/ajaxapp/promise/README.md","ref":"./use-case/ajaxapp/promise/README.md","articles":[]},"previous":{"title":"HTTP通信","level":"1.4.2.2","depth":3,"path":"use-case/ajaxapp/http/README.md","ref":"./use-case/ajaxapp/http/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/ajaxapp/display/README.md","mtime":"2026-11-29T12:23:09.359Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../../..","book":{"language":""}}</script>
 </div>
 
         

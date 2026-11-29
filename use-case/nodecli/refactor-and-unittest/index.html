@@ -6,7 +6,7 @@
         <title>ユニットテストを記述する · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="ユニットテストの導入とソースコードのモジュール化を行います。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,21 +1596,19 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="unit-test"><a name="unit-test" class="plugin-anchor" href="#unit-test"><i class="fa fa-link" aria-hidden="true"></i></a>ユニットテストを記述する </h1>
+                                <html><head></head><body><h1 id="unit-test"><a name="unit-test" class="plugin-anchor" href="#unit-test"><i class="fa fa-link" aria-hidden="true"></i></a>ユニットテストを記述する</h1>
 <p>このセクションでは、これまで作成したCLIアプリケーションにユニットテストを導入します。
 ユニットテストの導入と合わせて、ソースコードを整理してテストがしやすくなるようにモジュール化します。</p>
 <p>前のセクションまでは、すべての処理をひとつのJavaScriptファイルに記述していました。
 ユニットテストを行うためにはテスト対象がモジュールとして分割されていなければいけません。
 今回のアプリケーションでは、CLIアプリケーションとしてコマンドライン引数を処理する部分と、MarkdownをHTMLへ変換する部分に分割します。</p>
-<h2 id="split-script"><a name="split-script" class="plugin-anchor" href="#split-script"><i class="fa fa-link" aria-hidden="true"></i></a>アプリケーションをモジュールに分割する </h2>
+<h2 id="split-script"><a name="split-script" class="plugin-anchor" href="#split-script"><i class="fa fa-link" aria-hidden="true"></i></a>アプリケーションをモジュールに分割する</h2>
 <p>実際にアプリケーションのモジュール化をする前に、<a href="../../../basic/module/">ECMAScriptモジュール</a>におけるエクスポートについて簡単に振り返ります。</p>
 <p>ECMAScriptモジュールでは<code>export</code>文を使って変数や関数などのオブジェクトをエクスポートし、他のスクリプトから利用できるようにします。
 次の<code>greet.js</code>というファイルは、<code>greet</code>関数をエクスポートするモジュールの例です。</p>
 <div class="code-filename-block">
     <p class="code-filename">greet.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-comment">// greet.js</span>
+</div><pre><code class="lang-javascript"><span class="hljs-comment">// greet.js</span>
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">greet</span>(<span class="hljs-params">name</span>) {
     <span class="hljs-keyword">return</span> <span class="hljs-string">`Hello <span class="hljs-subst">${name}</span>!`</span>;
 };
@@ -1619,9 +1617,7 @@
 次のコードでは先ほどの<code>greet.js</code>のパスを指定してモジュールとしてインポートして、エクスポートされた<code>greet</code>関数を利用しています。</p>
 <div class="code-filename-block">
     <p class="code-filename">greet-main.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { greet } <span class="hljs-keyword">from</span> <span class="hljs-string">"./greet.js"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { greet } <span class="hljs-keyword">from</span> <span class="hljs-string">"./greet.js"</span>;
 <span class="hljs-title function_">greet</span>(<span class="hljs-string">"World"</span>); <span class="hljs-comment">// =&gt; "Hello World!"</span>
 </code></pre>
 <p>これから行うアプリケーションのモジュール化とは、このようにアプリケーションの一部分を別のファイルに切り出した上で、必要なオブジェクトをエクスポートして外部から利用可能にするということです。
@@ -1630,9 +1626,7 @@
 <code>md2html.js</code>という名前のJavaScriptファイルを作成し、次のようにmarkedを使ったMarkdownの変換処理を記述します。</p>
 <div class="code-filename-block">
     <p class="code-filename">md2html.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { marked } <span class="hljs-keyword">from</span> <span class="hljs-string">"marked"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { marked } <span class="hljs-keyword">from</span> <span class="hljs-string">"marked"</span>;
 
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">md2html</span>(<span class="hljs-params">markdown, cliOptions</span>) {
     <span class="hljs-keyword">return</span> marked.<span class="hljs-title function_">parse</span>(markdown, {
@@ -1644,9 +1638,7 @@
 アプリケーションのエントリーポイントである<code>main.js</code>では、次のようにこのモジュールをインポートして使用します。</p>
 <div class="code-filename-block">
     <p class="code-filename">main.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> util <span class="hljs-keyword">from</span> <span class="hljs-string">"node:util"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> util <span class="hljs-keyword">from</span> <span class="hljs-string">"node:util"</span>;
 <span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> fs <span class="hljs-keyword">from</span> <span class="hljs-string">"node:fs/promises"</span>;
 <span class="hljs-comment">// md2htmlモジュールからmd2html関数をインポートする</span>
 <span class="hljs-keyword">import</span> { md2html } <span class="hljs-keyword">from</span> <span class="hljs-string">"./md2html.js"</span>;
@@ -1680,7 +1672,7 @@ fs.<span class="hljs-title function_">readFile</span>(filePath, { <span class="h
 </code></pre>
 <p>markedパッケージや、そのオプションに関する記述がひとつの<code>md2html</code>関数に隠蔽され、<code>main.js</code>がシンプルになりました。
 そして<code>md2html.js</code>はアプリケーションから独立したひとつのモジュールとして切り出され、ユニットテストが可能になりました。</p>
-<h2 id="create-env"><a name="create-env" class="plugin-anchor" href="#create-env"><i class="fa fa-link" aria-hidden="true"></i></a>ユニットテスト実行環境を作る </h2>
+<h2 id="create-env"><a name="create-env" class="plugin-anchor" href="#create-env"><i class="fa fa-link" aria-hidden="true"></i></a>ユニットテスト実行環境を作る</h2>
 <p>ユニットテストの実行にはさまざまな方法があります。
 このセクションではNode.jsの標準モジュールのひとつである<a href="https://nodejs.org/api/test.html" target="_blank">testモジュール</a>から提供される<code>test</code>を使って、ユニットテストの実行環境を作成します。
 <code>test</code>関数はその内部でエラーが発生したとき、そのテストを失敗として扱います。
@@ -1714,16 +1706,14 @@ fs.<span class="hljs-title function_">readFile</span>(filePath, { <span class="h
 ℹ todo 0
 ℹ duration_ms 7.3243
 </code></pre>
-<h2 id="write-unit-test"><a name="write-unit-test" class="plugin-anchor" href="#write-unit-test"><i class="fa fa-link" aria-hidden="true"></i></a>ユニットテストを記述する </h2>
+<h2 id="write-unit-test"><a name="write-unit-test" class="plugin-anchor" href="#write-unit-test"><i class="fa fa-link" aria-hidden="true"></i></a>ユニットテストを記述する</h2>
 <p>テストの実行環境ができたので、実際にユニットテストを記述します。
 記述する際には、<code>test</code>ディレクトリの中にJavaScriptファイルを配置します。
 <code>test/md2html-test.js</code>ファイルを作成し、<code>md2html.js</code>に対するユニットテストを次のように記述します。</p>
 <p><code>test</code>関数は第一引数にテストのタイトルを入れ、第二引数にテストの内容を書きます。</p>
 <div class="code-filename-block">
     <p class="code-filename">test/md2html-test.js</p>
-</div>
-
-<pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { test } <span class="hljs-keyword">from</span> <span class="hljs-string">"node:test"</span>;
+</div><pre><code class="lang-javascript"><span class="hljs-keyword">import</span> { test } <span class="hljs-keyword">from</span> <span class="hljs-string">"node:test"</span>;
 <span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> assert <span class="hljs-keyword">from</span> <span class="hljs-string">"node:assert"</span>;
 <span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> fs <span class="hljs-keyword">from</span> <span class="hljs-string">"node:fs/promises"</span>;
 <span class="hljs-keyword">import</span> { md2html } <span class="hljs-keyword">from</span> <span class="hljs-string">"../md2html.js"</span>;
@@ -1763,9 +1753,7 @@ fs.<span class="hljs-title function_">readFile</span>(filePath, { <span class="h
 <p>次のように変換元のMarkdownファイルを<code>test/fixtures/sample.md</code>に配置します。</p>
 <div class="code-filename-block">
     <p class="code-filename">test/fixtures/sample.md</p>
-</div>
-
-<pre><code class="lang-markdown"><span class="hljs-section"># サンプルファイル</span>
+</div><pre><code class="lang-markdown"><span class="hljs-section"># サンプルファイル</span>
 
 これはサンプルです。
 https://jsprimer.net/
@@ -1777,9 +1765,7 @@ https://jsprimer.net/
 <code>gfm</code>オプションの有無にあわせて、<code>expected.html</code>と<code>expected-gfm.html</code>の2つを次のように作成しましょう。</p>
 <div class="code-filename-block">
     <p class="code-filename">test/fixtures/expected.html</p>
-</div>
-
-<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>サンプルファイル<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+</div><pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>サンプルファイル<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>これはサンプルです。
 https://jsprimer.net/<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
@@ -1789,9 +1775,7 @@ https://jsprimer.net/<span class="hljs-tag">&lt;/<span class="hljs-name">p</span
 </code></pre>
 <div class="code-filename-block">
     <p class="code-filename">test/fixtures/expected-gfm.html</p>
-</div>
-
-<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>サンプルファイル<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+</div><pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>サンプルファイル<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>これはサンプルです。
 <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"https://jsprimer.net/"</span>&gt;</span>https://jsprimer.net/<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
@@ -1832,7 +1816,7 @@ https://jsprimer.net/<span class="hljs-tag">&lt;/<span class="hljs-name">p</span
 ✖ converts Markdown to HTML (GFM=true) (5.6456ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   + actual - expected ... Lines skipped
-
+  
     '&lt;h1&gt;サンプルファイル&lt;/h1&gt;\n' +
       '&lt;p&gt;これはサンプルです。\n' +
   ...
@@ -1866,7 +1850,7 @@ test at file:/Users/laco/nodecli/test/md2html-test.js:21:1
 ✖ converts Markdown to HTML (GFM=true) (5.6456ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   + actual - expected ... Lines skipped
-
+  
     '&lt;h1&gt;サンプルファイル&lt;/h1&gt;\n' +
       '&lt;p&gt;これはサンプルです。\n' +
   ...
@@ -1886,10 +1870,10 @@ test at file:/Users/laco/nodecli/test/md2html-test.js:21:1
   }
 </code></pre>
 <p>このテスト結果では <code>converts Markdown to HTML (GFM=true)</code> というタイトルのテストが1つ失敗していることがわかります。
-また、<code>+ actual - expected</code>には、<code>assert.strictEqual</code>で比較した結果が一致していない部分が表示されています。
+また、<code>+ actual - expected </code>には、<code>assert.strictEqual</code>で比較した結果が一致していない部分が表示されています。
 この場合は、expected（期待する結果）の末尾に<code>;;;</code>という不要な文字列が入ってしまっているのが、テストが失敗している理由です。
 そのため、<code>expected-gfm.html</code>ファイルを確認し不要な<code>;;;</code>という文字列を取り除けば、テストが通るようになるはずです。</p>
-<h2 id="reason-for-unit-test"><a name="reason-for-unit-test" class="plugin-anchor" href="#reason-for-unit-test"><i class="fa fa-link" aria-hidden="true"></i></a>なぜユニットテストを行うのか </h2>
+<h2 id="reason-for-unit-test"><a name="reason-for-unit-test" class="plugin-anchor" href="#reason-for-unit-test"><i class="fa fa-link" aria-hidden="true"></i></a>なぜユニットテストを行うのか</h2>
 <p>ユニットテストを実施することには多くの利点があります。
 早期にバグが発見できることや、安心してリファクタリングを行えるようになるのはもちろんですが、
 ユニットテストが可能な状態を保つこと自体に意味があります。
@@ -1900,11 +1884,11 @@ test at file:/Users/laco/nodecli/test/md2html-test.js:21:1
 <p>ユニットテストの記述は手間がかかるだけのようにも思えますが、
 中長期的にアプリケーションをメンテナンスする場合にはかかせないものです。
 そしてよいテストを書くためには、日頃からテストを書く習慣をつけておくことが重要です。</p>
-<h2 id="unit-test-summary"><a name="unit-test-summary" class="plugin-anchor" href="#unit-test-summary"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="unit-test-summary"><a name="unit-test-summary" class="plugin-anchor" href="#unit-test-summary"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>このユースケースの目標であるNode.jsを使ったCLIアプリケーションの作成と、ユニットテストの導入ができました。
 npmを使ったパッケージ管理や外部モジュールの利用、<code>fs</code>モジュールを使ったファイル操作など、多くの要素が登場しました。
 これらはNode.jsアプリケーション開発においてほとんどのユースケースで応用されるものなので、よく理解しておきましょう。</p>
-<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト </h2>
+<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト</h2>
 <ul>
 <li>Markdownの変換処理をECMAScriptモジュールとして<code>md2html.js</code>に切り出し、<code>main.js</code>から読み込んだ</li>
 <li><code>npm test</code>コマンドで<code>node --test</code>が実行できることを確認した</li>
@@ -1940,7 +1924,7 @@ npmを使ったパッケージ管理や外部モジュールの利用、<code>fs
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"ユニットテストの導入とソースコードのモジュール化を行います。","sponsors":[],"title":"ユニットテストを記述する","level":"1.4.3.5","depth":3,"next":{"title":"Todoアプリ","level":"1.4.4","depth":2,"path":"use-case/todoapp/README.md","ref":"./use-case/todoapp/README.md","articles":[{"title":"エントリーポイント","level":"1.4.4.1","depth":3,"path":"use-case/todoapp/entrypoint/README.md","ref":"./use-case/todoapp/entrypoint/README.md","articles":[]},{"title":"アプリの構成要素","level":"1.4.4.2","depth":3,"path":"use-case/todoapp/app-structure/README.md","ref":"./use-case/todoapp/app-structure/README.md","articles":[]},{"title":"Todoアイテムの追加を実装する","level":"1.4.4.3","depth":3,"path":"use-case/todoapp/form-event/README.md","ref":"./use-case/todoapp/form-event/README.md","articles":[]},{"title":"イベントとモデル","level":"1.4.4.4","depth":3,"path":"use-case/todoapp/event-model/README.md","ref":"./use-case/todoapp/event-model/README.md","articles":[]},{"title":"Todoアイテムの更新と削除を実装する","level":"1.4.4.5","depth":3,"path":"use-case/todoapp/update-delete/README.md","ref":"./use-case/todoapp/update-delete/README.md","articles":[]},{"title":"Todoアプリのリファクタリング","level":"1.4.4.6","depth":3,"path":"use-case/todoapp/final/README.md","ref":"./use-case/todoapp/final/README.md","articles":[]}]},"previous":{"title":"MarkdownをHTMLに変換する","level":"1.4.3.4","depth":3,"path":"use-case/nodecli/md-to-html/README.md","ref":"./use-case/nodecli/md-to-html/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/nodecli/refactor-and-unittest/README.md","mtime":"2026-11-22T12:00:03.754Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"ユニットテストの導入とソースコードのモジュール化を行います。","sponsors":[],"title":"ユニットテストを記述する","level":"1.4.3.5","depth":3,"next":{"title":"Todoアプリ","level":"1.4.4","depth":2,"path":"use-case/todoapp/README.md","ref":"./use-case/todoapp/README.md","articles":[{"title":"エントリーポイント","level":"1.4.4.1","depth":3,"path":"use-case/todoapp/entrypoint/README.md","ref":"./use-case/todoapp/entrypoint/README.md","articles":[]},{"title":"アプリの構成要素","level":"1.4.4.2","depth":3,"path":"use-case/todoapp/app-structure/README.md","ref":"./use-case/todoapp/app-structure/README.md","articles":[]},{"title":"Todoアイテムの追加を実装する","level":"1.4.4.3","depth":3,"path":"use-case/todoapp/form-event/README.md","ref":"./use-case/todoapp/form-event/README.md","articles":[]},{"title":"イベントとモデル","level":"1.4.4.4","depth":3,"path":"use-case/todoapp/event-model/README.md","ref":"./use-case/todoapp/event-model/README.md","articles":[]},{"title":"Todoアイテムの更新と削除を実装する","level":"1.4.4.5","depth":3,"path":"use-case/todoapp/update-delete/README.md","ref":"./use-case/todoapp/update-delete/README.md","articles":[]},{"title":"Todoアプリのリファクタリング","level":"1.4.4.6","depth":3,"path":"use-case/todoapp/final/README.md","ref":"./use-case/todoapp/final/README.md","articles":[]}]},"previous":{"title":"MarkdownをHTMLに変換する","level":"1.4.3.4","depth":3,"path":"use-case/nodecli/md-to-html/README.md","ref":"./use-case/nodecli/md-to-html/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/nodecli/refactor-and-unittest/README.md","mtime":"2026-11-29T12:23:09.362Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../../..","book":{"language":""}}</script>
 </div>
 
         

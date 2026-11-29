@@ -6,7 +6,7 @@
         <title>配列 · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="配列は値を順番に格納できるオブジェクトです。この配列の作成、更新、削除などの基本的な操作や実際に使い方についてを紹介します。また配列における破壊的なメソッドと非破壊的メソッドの違いについても紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="array"><a name="array" class="plugin-anchor" href="#array"><i class="fa fa-link" aria-hidden="true"></i></a>配列 </h1>
+                                <html><head></head><body><h1 id="array"><a name="array" class="plugin-anchor" href="#array"><i class="fa fa-link" aria-hidden="true"></i></a>配列</h1>
 <p>配列はJavaScriptの中でもよく使われるオブジェクトです。</p>
 <p>配列とは値に順序をつけて格納できるオブジェクトです。
 配列に格納したそれぞれの値のことを<strong>要素</strong>、それぞれの要素の位置のことを<strong>インデックス</strong>（<code>index</code>）と呼びます。
@@ -1604,7 +1604,7 @@
 <p>またJavaScriptにおける配列は可変長です。
 そのため配列を作成後に配列へ要素を追加したり、配列から要素を削除できます。</p>
 <p>この章では、配列の基本的な操作と配列を扱う場合においてのパターンについて学びます。</p>
-<h2 id="create-and-access"><a name="create-and-access" class="plugin-anchor" href="#create-and-access"><i class="fa fa-link" aria-hidden="true"></i></a>配列の作成とアクセス </h2>
+<h2 id="create-and-access"><a name="create-and-access" class="plugin-anchor" href="#create-and-access"><i class="fa fa-link" aria-hidden="true"></i></a>配列の作成とアクセス</h2>
 <p>配列の作成と要素へのアクセス方法は「<a href="../data-type#array">データ型とリテラル</a>」の章ですでに紹介していますが、
 もう一度振り返ってみましょう。</p>
 <p>配列の作成には配列リテラルを使います。
@@ -1673,7 +1673,7 @@
 <span class="hljs-comment">// 1番目の要素は存在しないため undefined が返る</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(sparseArray[<span class="hljs-number">1</span>]); <span class="hljs-comment">// =&gt; undefined</span>
 </code></pre>
-<h3 id="array-at"><a name="array-at" class="plugin-anchor" href="#array-at"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2022] <code>Array.prototype.at</code> </h3>
+<h3 id="array-at"><a name="array-at" class="plugin-anchor" href="#array-at"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2022] <code>Array.prototype.at</code></h3>
 <p>配列の要素にアクセスするには<code>配列[インデックス]</code>という構文を使うことを紹介しました。
 その際に、配列の末尾の要素へアクセスするには、<code>array[array.length - 1]</code>という<code>length</code>プロパティを使う必要があります。
 <code>array</code>を2回書く必要があるなど、末尾の要素へのアクセスは少し手間が必要になっていました。</p>
@@ -1681,8 +1681,8 @@
 Arrayの<code>at</code>メソッドは、<code>配列[インデックス]</code>とよく似ていますが、引数には相対的なインデックスの値を引数として渡せます。
 <code>.at(0)</code>や<code>.at(1)</code>などのように0以上のインデックスを渡した場合は、<code>配列[インデックス]</code>と同じく指定した位置の要素へアクセスできます。
 一方で、<code>.at(-1)</code>のようにマイナスのインデックスを渡した場合は、末尾から数えた位置の要素へアクセスできます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> array = [<span class="hljs-string">"a"</span>, <span class="hljs-string">"b"</span>, <span class="hljs-string">"c"</span>];
 <span class="hljs-comment">//</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(array.<span class="hljs-title function_">at</span>(<span class="hljs-number">0</span>)); <span class="hljs-comment">// =&gt; "a"</span>
@@ -1697,7 +1697,7 @@ Arrayの<code>at</code>メソッドは、<code>配列[インデックス]</code>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> array = [<span class="hljs-string">"a"</span>, <span class="hljs-string">"b"</span>, <span class="hljs-string">"c"</span>];
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(array[-<span class="hljs-number">1</span>]); <span class="hljs-comment">// =&gt; undefined</span>
 </code></pre>
-<h2 id="detect-array"><a name="detect-array" class="plugin-anchor" href="#detect-array"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトが配列かどうかを判定する </h2>
+<h2 id="detect-array"><a name="detect-array" class="plugin-anchor" href="#detect-array"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトが配列かどうかを判定する</h2>
 <p>あるオブジェクトが配列かどうかを判定するには<code>Array.isArray</code>静的メソッドを利用します。
 <code>Array.isArray</code>静的メソッドは引数が配列ならば<code>true</code>を返します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1712,7 +1712,7 @@ Arrayの<code>at</code>メソッドは、<code>配列[インデックス]</code>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> array = [];
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-keyword">typeof</span> array); <span class="hljs-comment">// =&gt; "object"</span>
 </code></pre>
-<h3 id="typed-array"><a name="typed-array" class="plugin-anchor" href="#typed-array"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] [ES2015] TypedArray </h3>
+<h3 id="typed-array"><a name="typed-array" class="plugin-anchor" href="#typed-array"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] [ES2015] TypedArray</h3>
 <p>JavaScriptの配列は可変長のみですが、<code>TypedArray</code>という固定長でかつ型つきの配列を扱う別のオブジェクトが存在します。
 <code>TypedArray</code>はバイナリデータのバッファを示すために使われるデータ型で、WebGLやバイナリを扱う場面で利用されます。
 文字列や数値などのプリミティブ型の値を直接は利用できないため、通常の配列とは用途や使い勝手が異なります。</p>
@@ -1722,7 +1722,7 @@ Arrayの<code>at</code>メソッドは、<code>配列[インデックス]</code>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">Array</span>.<span class="hljs-title function_">isArray</span>(typedArray)); <span class="hljs-comment">// =&gt; false</span>
 </code></pre>
 <p>そのため、JavaScriptで配列といった場合には<code>Array</code>を示します。</p>
-<h2 id="array-destructuring"><a name="array-destructuring" class="plugin-anchor" href="#array-destructuring"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] 配列と分割代入 </h2>
+<h2 id="array-destructuring"><a name="array-destructuring" class="plugin-anchor" href="#array-destructuring"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] 配列と分割代入</h2>
 <p>配列の指定したインデックスの値を変数として定義し直す場合には、分割代入（Destructuring assignment）が利用できます。</p>
 <p>配列の分割代入では、左辺に配列リテラルのような構文で定義したい変数名を書きます。
 右辺の配列から対応するインデックスの要素が、左辺で定義した変数に代入されます。</p>
@@ -1735,7 +1735,7 @@ Arrayの<code>at</code>メソッドは、<code>配列[インデックス]</code>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(second); <span class="hljs-comment">// =&gt; "two"</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(third);  <span class="hljs-comment">// =&gt; "three"</span>
 </code></pre>
-<h2 id="diff-undefined-and-no-element"><a name="diff-undefined-and-no-element" class="plugin-anchor" href="#diff-undefined-and-no-element"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] undefinedの要素と未定義の要素の違い </h2>
+<h2 id="diff-undefined-and-no-element"><a name="diff-undefined-and-no-element" class="plugin-anchor" href="#diff-undefined-and-no-element"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] undefinedの要素と未定義の要素の違い</h2>
 <p>疎な配列で該当するインデックスに要素がない場合は<code>undefined</code>を返します。
 しかし、<code>undefined</code>という値も存在するため、配列に<code>undefined</code>という値がある場合に区別できません。</p>
 <p>次のコードでは、<code>undefined</code>という値を要素として定義した密な配列と、要素そのものがない疎な配列を定義しています。
@@ -1750,8 +1750,8 @@ Arrayの<code>at</code>メソッドは、<code>配列[インデックス]</code>
 </code></pre>
 <p>この違いを見つける方法として利用できるのが、<code>Object.hasOwn</code>静的メソッドです。
 <code>Object.hasOwn</code>静的メソッドを使うことで、配列オブジェクトに対して指定したインデックスに要素自体が存在するかを判定できます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> denseArray = [<span class="hljs-number">1</span>, <span class="hljs-literal">undefined</span>, <span class="hljs-number">3</span>];
 <span class="hljs-keyword">const</span> sparseArray = [<span class="hljs-number">1</span>, , <span class="hljs-number">3</span>];
 <span class="hljs-comment">// 要素自体は存在し、その値が`undefined`</span>
@@ -1759,7 +1759,7 @@ Arrayの<code>at</code>メソッドは、<code>配列[インデックス]</code>
 <span class="hljs-comment">// 要素自体が存在しない</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">hasOwn</span>(sparseArray, <span class="hljs-number">1</span>)); <span class="hljs-comment">// =&gt; false</span>
 </code></pre>
-<h2 id="search-element"><a name="search-element" class="plugin-anchor" href="#search-element"><i class="fa fa-link" aria-hidden="true"></i></a>配列から要素を検索 </h2>
+<h2 id="search-element"><a name="search-element" class="plugin-anchor" href="#search-element"><i class="fa fa-link" aria-hidden="true"></i></a>配列から要素を検索</h2>
 <p>配列から指定した要素を検索する目的には、
 主に次の3つがあります。</p>
 <ul>
@@ -1768,7 +1768,7 @@ Arrayの<code>at</code>メソッドは、<code>配列[インデックス]</code>
 <li>その要素が含まれているかという真偽値が欲しい場合</li>
 </ul>
 <p>配列にはそれぞれに対応したメソッドが用意されているため、目的別に見ていきます。</p>
-<h3 id="indexof"><a name="indexof" class="plugin-anchor" href="#indexof"><i class="fa fa-link" aria-hidden="true"></i></a>インデックスを取得 </h3>
+<h3 id="indexof"><a name="indexof" class="plugin-anchor" href="#indexof"><i class="fa fa-link" aria-hidden="true"></i></a>インデックスを取得</h3>
 <p>指定した要素が配列のどの位置にあるかを知りたい場合、Arrayの<code>indexOf</code>メソッドや<code>findIndex</code>メソッド<sup>[ES2015]</sup>を利用します。
 要素の位置のことを<strong>インデックス</strong>（<code>index</code>）と呼ぶため、メソッド名にも<code>index</code>という名前が入っています。</p>
 <p>次のコードでは、Arrayの<code>indexOf</code>メソッドを利用して、配列の中から<code>"JavaScript"</code>という文字列のインデックスを取得しています。
@@ -1820,8 +1820,8 @@ Arrayの<code>at</code>メソッドは、<code>配列[インデックス]</code>
 </code></pre>
 <p>Arrayの<code>findIndex</code>メソッドにも対となる<code>findLastIndex</code>メソッド<sup>[ES2023]</sup>があり、<code>findLastIndex</code>メソッドは末尾から検索した結果が得られます。
 次のように、<code>findIndex</code>は条件に一致する最初の要素のインデックスを返しますが、<code>findLastIndex</code>は最後の要素のインデックスを返します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2023" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2023" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// dateとcountプロパティを持つオブジェクトの配列</span>
 <span class="hljs-keyword">const</span> records = [
     { <span class="hljs-attr">date</span>: <span class="hljs-string">"2020/12/1"</span>, <span class="hljs-attr">count</span>: <span class="hljs-number">5</span> },
@@ -1843,7 +1843,7 @@ Arrayの<code>at</code>メソッドは、<code>配列[インデックス]</code>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(lastRecordIndex); <span class="hljs-comment">// =&gt; 3</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(records[lastRecordIndex]); <span class="hljs-comment">// =&gt; { date: "2020/12/4", count: 12 }</span>
 </code></pre>
-<h3 id="find"><a name="find" class="plugin-anchor" href="#find"><i class="fa fa-link" aria-hidden="true"></i></a>条件に一致する要素を取得 </h3>
+<h3 id="find"><a name="find" class="plugin-anchor" href="#find"><i class="fa fa-link" aria-hidden="true"></i></a>条件に一致する要素を取得</h3>
 <p>配列から要素を取得する方法としてインデックスを使うこともできます。
 先ほどのように<code>findIndex</code>メソッドでインデックスを取得し、そのインデックスで配列へアクセスすればよいだけです。</p>
 <p>しかし、<code>findIndex</code>メソッドを使って要素を取得するケースでは、
@@ -1871,8 +1871,8 @@ Arrayの<code>at</code>メソッドは、<code>配列[インデックス]</code>
 </code></pre>
 <p><code>find</code>メソッドにも対となる<code>findLast</code>メソッド<sup>[ES2023]</sup>があり、<code>findLast</code>メソッドは末尾から検索した結果が得られます。
 次のように、<code>find</code>は条件に一致した最初の要素を返しますが、<code>findLast</code>は最後の要素を返します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2023" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2023" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// dateとcountプロパティを持つオブジェクトの配列</span>
 <span class="hljs-keyword">const</span> records = [
     { <span class="hljs-attr">date</span>: <span class="hljs-string">"2020/12/1"</span>, <span class="hljs-attr">count</span>: <span class="hljs-number">5</span> },
@@ -1892,7 +1892,7 @@ Arrayの<code>at</code>メソッドは、<code>配列[インデックス]</code>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(firstRecord); <span class="hljs-comment">// =&gt; { date: "2020/12/2", count: 11 }</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(lastRecord); <span class="hljs-comment">// =&gt; { date: "2020/12/4", count: 12 }</span>
 </code></pre>
-<h3 id="slice"><a name="slice" class="plugin-anchor" href="#slice"><i class="fa fa-link" aria-hidden="true"></i></a>指定範囲の要素を取得 </h3>
+<h3 id="slice"><a name="slice" class="plugin-anchor" href="#slice"><i class="fa fa-link" aria-hidden="true"></i></a>指定範囲の要素を取得</h3>
 <p>配列から指定範囲の要素を取り出す方法としてArrayの<code>slice</code>メソッドが利用できます。
 <code>slice</code>メソッドは、第一引数の開始位置から第二引数の終了位置（終了位置の要素は含まない）までの範囲を取り出した新しい配列を返します。
 第二引数は省略でき、省略した場合は配列の末尾の要素まで含んだ新しい配列を返します。</p>
@@ -1923,8 +1923,7 @@ https://excalidraw.com/#json=HmFhZhUi1mqoIHtA7L0Hs,9L4U0WLBxLParj6eUiulTQ
 -5    -4    -3    -2    -1
 ```
 
--->
-<h3 id="get-boolean"><a name="get-boolean" class="plugin-anchor" href="#get-boolean"><i class="fa fa-link" aria-hidden="true"></i></a>真偽値を取得 </h3>
+--><h3 id="get-boolean"><a name="get-boolean" class="plugin-anchor" href="#get-boolean"><i class="fa fa-link" aria-hidden="true"></i></a>真偽値を取得</h3>
 <p>最後に、指定した要素が配列に含まれているかを知る方法について見ていきます。
 インデックスや要素が取得できれば、その要素は配列に含まれているということはわかります。</p>
 <p>しかし、指定した要素が含まれているか<strong>だけ</strong>を知りたい場合に、
@@ -1971,7 +1970,7 @@ Arrayの<code>find</code>メソッドのようにテストするコールバッ�
 });
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(isIncludedBlueColor); <span class="hljs-comment">// =&gt; true</span>
 </code></pre>
-<h2 id="add-and-delete"><a name="add-and-delete" class="plugin-anchor" href="#add-and-delete"><i class="fa fa-link" aria-hidden="true"></i></a>追加と削除 </h2>
+<h2 id="add-and-delete"><a name="add-and-delete" class="plugin-anchor" href="#add-and-delete"><i class="fa fa-link" aria-hidden="true"></i></a>追加と削除</h2>
 <p>配列は可変長であるため、作成後の配列に対して要素を追加、削除できます。</p>
 <p>要素を配列の末尾へ追加するにはArrayの<code>push</code>が利用できます。
 一方、末尾から要素を削除するにはArrayの<code>pop</code>が利用できます。</p>
@@ -1993,7 +1992,7 @@ array.<span class="hljs-title function_">unshift</span>(<span class="hljs-string
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(shiftedItem); <span class="hljs-comment">// =&gt; "S"</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(array); <span class="hljs-comment">// =&gt; ["A", "B", "C"]</span>
 </code></pre>
-<h2 id="concat"><a name="concat" class="plugin-anchor" href="#concat"><i class="fa fa-link" aria-hidden="true"></i></a>配列同士を結合 </h2>
+<h2 id="concat"><a name="concat" class="plugin-anchor" href="#concat"><i class="fa fa-link" aria-hidden="true"></i></a>配列同士を結合</h2>
 <p>Arrayの<code>concat</code>メソッドを使うことで配列と配列を結合した新しい配列を作成できます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> array = [<span class="hljs-string">"A"</span>, <span class="hljs-string">"B"</span>, <span class="hljs-string">"C"</span>];
@@ -2006,7 +2005,7 @@ array.<span class="hljs-title function_">unshift</span>(<span class="hljs-string
 <span class="hljs-keyword">const</span> newArray = array.<span class="hljs-title function_">concat</span>(<span class="hljs-string">"新しい要素"</span>);
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(newArray); <span class="hljs-comment">// =&gt; ["A", "B", "C", "新しい要素"]</span>
 </code></pre>
-<h2 id="spread"><a name="spread" class="plugin-anchor" href="#spread"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] 配列の展開 </h2>
+<h2 id="spread"><a name="spread" class="plugin-anchor" href="#spread"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] 配列の展開</h2>
 <p><code>...</code>（Spread構文）を使うことで、配列リテラル中に既存の配列を展開できます。</p>
 <p>次のコードでは、配列リテラルの末尾に配列を展開しています。
 これは、Arrayの<code>concat</code>メソッドで配列同士を結合するのと同じ結果になります。</p>
@@ -2026,8 +2025,8 @@ array.<span class="hljs-title function_">unshift</span>(<span class="hljs-string
 <span class="hljs-keyword">const</span> newArray = [<span class="hljs-string">"X"</span>, ...array, <span class="hljs-string">"Z"</span>];
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(newArray); <span class="hljs-comment">// =&gt; ["X", "A", "B", "C", "Z"]</span>
 </code></pre>
-<h2 id="delete-element"><a name="delete-element" class="plugin-anchor" href="#delete-element"><i class="fa fa-link" aria-hidden="true"></i></a>配列から要素を削除 </h2>
-<h3 id="splice"><a name="splice" class="plugin-anchor" href="#splice"><i class="fa fa-link" aria-hidden="true"></i></a><code>Array.prototype.splice</code> </h3>
+<h2 id="delete-element"><a name="delete-element" class="plugin-anchor" href="#delete-element"><i class="fa fa-link" aria-hidden="true"></i></a>配列から要素を削除</h2>
+<h3 id="splice"><a name="splice" class="plugin-anchor" href="#splice"><i class="fa fa-link" aria-hidden="true"></i></a><code>Array.prototype.splice</code></h3>
 <p>配列の先頭や末尾の要素を削除する場合はArrayの<code>shift</code>メソッドや<code>pop</code>メソッドで行えます。
 しかし、配列の任意のインデックスの要素を削除できません。
 配列の任意のインデックスの要素を削除するにはArrayの<code>splice</code>メソッドを利用できます。</p>
@@ -2052,7 +2051,7 @@ array.<span class="hljs-title function_">splice</span>(<span class="hljs-number"
 array.<span class="hljs-title function_">splice</span>(<span class="hljs-number">0</span>, array.<span class="hljs-property">length</span>);
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(array.<span class="hljs-property">length</span>); <span class="hljs-comment">// =&gt; 0</span>
 </code></pre>
-<h3 id="assign-to-length"><a name="assign-to-length" class="plugin-anchor" href="#assign-to-length"><i class="fa fa-link" aria-hidden="true"></i></a><code>length</code>プロパティへの代入 </h3>
+<h3 id="assign-to-length"><a name="assign-to-length" class="plugin-anchor" href="#assign-to-length"><i class="fa fa-link" aria-hidden="true"></i></a><code>length</code>プロパティへの代入</h3>
 <p>配列のすべての要素を削除することはArrayの<code>splice</code>で行えますが、
 配列の<code>length</code>プロパティへの代入を利用した方法もあります。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2062,7 +2061,7 @@ array.<span class="hljs-property">length</span> = <span class="hljs-number">0</s
 </code></pre>
 <p>配列の<code>length</code>プロパティへ<code>要素数</code>を代入すると、その要素数に配列が切り詰められます。
 つまり、<code>length</code>プロパティへ<code>0</code>を代入すると、インデックスが<code>0</code>以降の要素がすべて削除されます。</p>
-<h3 id="assign-empty-array"><a name="assign-empty-array" class="plugin-anchor" href="#assign-empty-array"><i class="fa fa-link" aria-hidden="true"></i></a>空の配列を代入 </h3>
+<h3 id="assign-empty-array"><a name="assign-empty-array" class="plugin-anchor" href="#assign-empty-array"><i class="fa fa-link" aria-hidden="true"></i></a>空の配列を代入</h3>
 <p>最後に、その配列の要素を削除するのではなく、新しい空の配列を変数へ代入する方法です。
 次のコードでは、<code>array</code>変数に空の配列を代入することで、<code>array</code>に空の配列を参照させられます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2080,13 +2079,12 @@ array = [];
 <span class="hljs-comment">// `const`で宣言された変数には再代入できない</span>
 array = []; <span class="hljs-comment">// TypeError: invalid assignment to const `array' が発生</span>
 </code></pre>
-<h2 id="mutable-immutable"><a name="mutable-immutable" class="plugin-anchor" href="#mutable-immutable"><i class="fa fa-link" aria-hidden="true"></i></a>破壊的なメソッドと非破壊的なメソッド </h2>
+<h2 id="mutable-immutable"><a name="mutable-immutable" class="plugin-anchor" href="#mutable-immutable"><i class="fa fa-link" aria-hidden="true"></i></a>破壊的なメソッドと非破壊的なメソッド</h2>
 <p>これまで紹介してきた配列を変更するメソッドには、破壊的なメソッドと非破壊的メソッドがあります。
 この破壊的なメソッドと非破壊的メソッドの違いを知ることは、意図しない結果を避けるために重要です。</p>
 <p>破壊的なメソッド（Mutable Method）とは、配列オブジェクトそのものを変更し、変更した配列または変更箇所を返すメソッドです。
 非破壊的メソッド（Immutable Method）とは、配列オブジェクトのコピーを作成してから変更し、そのコピーした配列を返すメソッドです。</p>
-<!-- 具体例:破壊的なメソッド -->
-<p>破壊的なメソッドの例として、配列に要素を追加するArrayの<code>push</code>メソッドがあります。
+<!-- 具体例:破壊的なメソッド --><p>破壊的なメソッドの例として、配列に要素を追加するArrayの<code>push</code>メソッドがあります。
 <code>push</code>メソッドは、<code>myArray</code>の配列そのものへ要素を追加しています。
 その結果<code>myArray</code>変数の参照する配列が変更されるため破壊的なメソッドです。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2097,8 +2095,7 @@ array = []; <span class="hljs-comment">// TypeError: invalid assignment to const
 <span class="hljs-comment">// `myArray`が参照する配列そのものが変更されている</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(myArray); <span class="hljs-comment">// =&gt; ["A", "B", "C", "D"]</span>
 </code></pre>
-<!-- 具体例:非破壊的メソッド -->
-<p>非破壊的なメソッドの例として、配列に要素を結合するArrayの<code>concat</code>メソッドがあります。
+<!-- 具体例:非破壊的メソッド --><p>非破壊的なメソッドの例として、配列に要素を結合するArrayの<code>concat</code>メソッドがあります。
 <code>concat</code>メソッドは、<code>myArray</code>をコピーした配列に対して要素を結合し、その配列を返します。
 <code>myArray</code>変数の参照する配列は変更されないため非破壊的なメソッドです。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2122,8 +2119,7 @@ array = []; <span class="hljs-comment">// TypeError: invalid assignment to const
 <th>返り値</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/pop" target="_blank"><code>Array.prototype.pop</code></a></td>
 <td>配列の末尾の値</td>
 </tr>
@@ -2159,8 +2155,7 @@ array = []; <span class="hljs-comment">// TypeError: invalid assignment to const
 <td><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/fill" target="_blank"><code>Array.prototype.fill</code></a><sup>[ES2015]</sup></td>
 <td>変更後の配列</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>破壊的メソッドは意図せぬ副作用を与えてしまうことがあるため、そのことを意識して利用する必要があります。
 たとえば、配列から特定のインデックスの要素を削除する<code>removeAtIndex</code>という関数を提供したいとします。</p>
 <pre><code class="lang-js"><span class="hljs-comment">// `array`の`index`番目の要素を削除した配列を返す関数</span>
@@ -2221,8 +2216,8 @@ myArray.<span class="hljs-title function_">push</span>(<span class="hljs-string"
 非破壊的なバージョンである<code>toSpliced</code>、<code>toReversed</code>、<code>toSorted</code>が追加されました。</p>
 <p>これらの<code>to</code>から始まる非破壊的メソッドが受け取る引数は破壊的なメソッドと同じですが、非破壊的に変更した配列を返す点が異なります。
 次のコードの<code>toSpliced</code>メソッドは、配列を複製してから変更するため、元々の配列である<code>array</code>には影響を与えていないことがわかります。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2023" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2023" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> array = [<span class="hljs-string">"A"</span>, <span class="hljs-string">"B"</span>, <span class="hljs-string">"C"</span>];
 <span class="hljs-comment">// `toSpliced`は`array`を複製してから変更する</span>
 <span class="hljs-keyword">const</span> newArray = array.<span class="hljs-title function_">toSpliced</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
@@ -2232,8 +2227,8 @@ myArray.<span class="hljs-title function_">push</span>(<span class="hljs-string"
 </code></pre>
 <p>先ほど<code>removeAtIndex</code>関数の実装では、<code>slice</code>メソッドで配列をコピーしてから<code>splice</code>メソッドを呼び出していました。
 次のコードでは、<code>toSpliced</code>メソッドを使うことで、より簡潔に非破壊的な<code>removeAtIndex</code>関数を実装しています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2023" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2023" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// `array`の`index`番目の要素を削除した配列を返す関数</span>
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">removeAtIndex</span>(<span class="hljs-params">array, index</span>) {
     <span class="hljs-comment">// コピーを作成してから変更する</span>
@@ -2249,24 +2244,22 @@ myArray.<span class="hljs-title function_">push</span>(<span class="hljs-string"
 <p>また、ES2023では配列の指定したインデックスの要素を非破壊的に変更する<code>with</code>メソッドも追加されました。
 <code>array[index] = value</code>の代入処理は、元々の配列を変更する破壊的な処理です。
  これに対して<code>with</code>メソッドは、配列を複製してから指定したインデックスの要素を変更した配列を返す非破壊的なメソッドです。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2023" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2023" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> array = [<span class="hljs-string">"A"</span>, <span class="hljs-string">"B"</span>, <span class="hljs-string">"C"</span>];
 <span class="hljs-comment">// `array`の1番目の要素を変更した配列を返す</span>
 <span class="hljs-keyword">const</span> newArray = array.<span class="hljs-title function_">with</span>(<span class="hljs-number">1</span>, <span class="hljs-string">"B2"</span>);
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(newArray); <span class="hljs-comment">// =&gt; ["A", "B2", "C"]</span>
 </code></pre>
 <p>次の表では、破壊的な方法に対応する非破壊的な方法をまとめています。</p>
-<!-- TODO: to~のメソッドはMDNのページに日本語がないためen-USになっている) -->
-<table>
+<!-- TODO: to~のメソッドはMDNのページに日本語がないためen-USになっている) --><table>
 <thead>
 <tr>
 <th>破壊的な方法</th>
 <th>非破壊な方法</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td><code>array[index] = item</code></td>
 <td><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/with" target="_blank"><code>Array.prototype.with</code></a><sup>[ES2023]</sup></td>
 </tr>
@@ -2306,16 +2299,15 @@ myArray.<span class="hljs-title function_">push</span>(<span class="hljs-string"
 <td><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/fill" target="_blank"><code>Array.prototype.fill</code></a><sup>[ES2015]</sup></td>
 <td>なし</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>破壊的なメソッドは、シンプルですが元の配列も変更してしまうため、意図しない副作用が発生しバグの原因となる可能性があります。
 非破壊的なメソッドは、使い分けが必要ですが元の配列を変更せずに新しい配列を返すため、副作用が発生することはありません。</p>
 <p>そのため、まず非破壊的な方法で書けるかを検討し、そうではない場合に破壊的な方法を利用するとよいでしょう。</p>
-<h2 id="array-iterate"><a name="array-iterate" class="plugin-anchor" href="#array-iterate"><i class="fa fa-link" aria-hidden="true"></i></a>配列を反復処理するメソッド </h2>
+<h2 id="array-iterate"><a name="array-iterate" class="plugin-anchor" href="#array-iterate"><i class="fa fa-link" aria-hidden="true"></i></a>配列を反復処理するメソッド</h2>
 <p>「<a href="../loop/">ループと反復処理</a>」の章において配列を反復処理する方法を一部解説しましたが、改めて関連するArrayメソッドを見ていきます。
 反復処理の中でもよく利用されるのがArrayの<code>forEach</code>、<code>map</code>、<code>filter</code>、<code>reduce</code>メソッドです。
 どのメソッドも共通して引数にコールバック関数を受け取るため高階関数と呼ばれます。</p>
-<h3 id="array-foreach"><a name="array-foreach" class="plugin-anchor" href="#array-foreach"><i class="fa fa-link" aria-hidden="true"></i></a><code>Array.prototype.forEach</code> </h3>
+<h3 id="array-foreach"><a name="array-foreach" class="plugin-anchor" href="#array-foreach"><i class="fa fa-link" aria-hidden="true"></i></a><code>Array.prototype.forEach</code></h3>
 <p>Arrayの<code>forEach</code>メソッドは配列の要素を先頭から順番にコールバック関数へ渡し、反復処理を行うメソッドです。</p>
 <p>次のようにコールバック関数には<code>要素, インデックス, 配列</code>が引数として渡され、配列要素の先頭から順番に反復処理します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2328,7 +2320,7 @@ array.<span class="hljs-title function_">forEach</span>(<span class="hljs-functi
 <span class="hljs-comment">// 2, 1, [1, 2, 3]</span>
 <span class="hljs-comment">// 3, 2, [1, 2, 3]</span>
 </code></pre>
-<h3 id="array-map"><a name="array-map" class="plugin-anchor" href="#array-map"><i class="fa fa-link" aria-hidden="true"></i></a><code>Array.prototype.map</code> </h3>
+<h3 id="array-map"><a name="array-map" class="plugin-anchor" href="#array-map"><i class="fa fa-link" aria-hidden="true"></i></a><code>Array.prototype.map</code></h3>
 <p>Arrayの<code>map</code>メソッドは配列の要素を順番にコールバック関数へ渡し、コールバック関数が返した値から新しい配列を返す非破壊的なメソッドです。
 配列の各要素を加工したい場合に利用します。</p>
 <p>次のようにコールバック関数には<code>要素, インデックス, 配列</code>が引数として渡され、配列要素の先頭から順番に反復処理します。
@@ -2343,7 +2335,7 @@ array.<span class="hljs-title function_">forEach</span>(<span class="hljs-functi
 <span class="hljs-comment">// 元の配列とは異なるインスタンス</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(array === newArray); <span class="hljs-comment">// =&gt; false</span>
 </code></pre>
-<h3 id="array-filter"><a name="array-filter" class="plugin-anchor" href="#array-filter"><i class="fa fa-link" aria-hidden="true"></i></a><code>Array.prototype.filter</code> </h3>
+<h3 id="array-filter"><a name="array-filter" class="plugin-anchor" href="#array-filter"><i class="fa fa-link" aria-hidden="true"></i></a><code>Array.prototype.filter</code></h3>
 <p>Arrayの<code>filter</code>メソッドは配列の要素を順番にコールバック関数へ渡し、コールバック関数が<code>true</code>を返した要素だけを集めた新しい配列を返す非破壊的なメソッドです。
 配列から不要な要素を取り除いた配列を作成したい場合に利用します。</p>
 <p>次のようにコールバック関数には<code>要素, インデックス, 配列</code>が引数として渡され、配列要素の先頭から順番に反復処理します。
@@ -2358,7 +2350,7 @@ array.<span class="hljs-title function_">forEach</span>(<span class="hljs-functi
 <span class="hljs-comment">// 元の配列とは異なるインスタンス</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(array === newArray); <span class="hljs-comment">// =&gt; false</span>
 </code></pre>
-<h3 id="array-reduce"><a name="array-reduce" class="plugin-anchor" href="#array-reduce"><i class="fa fa-link" aria-hidden="true"></i></a><code>Array.prototype.reduce</code> </h3>
+<h3 id="array-reduce"><a name="array-reduce" class="plugin-anchor" href="#array-reduce"><i class="fa fa-link" aria-hidden="true"></i></a><code>Array.prototype.reduce</code></h3>
 <p>Arrayの<code>reduce</code>メソッドは累積値（アキュムレータ）と配列の要素を順番にコールバック関数へ渡し、1つの累積値を返します。
 配列から配列以外を含む任意の値を作成したい場合に利用します。</p>
 <p>ここまでで紹介した反復処理のメソッドとは異なり、コールバック関数には<code>累積値, 要素, インデックス, 配列</code>を引数として渡します。
@@ -2385,8 +2377,7 @@ array.<span class="hljs-title function_">forEach</span>(<span class="hljs-functi
 <th>returnした値</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>1回目の呼び出し</td>
 <td>0</td>
 <td>1</td>
@@ -2404,8 +2395,7 @@ array.<span class="hljs-title function_">forEach</span>(<span class="hljs-functi
 <td>3</td>
 <td>3 + 3</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>Arrayの<code>reduce</code>メソッドはやや複雜ですが、配列から配列以外のデータ型の値を作成できる特徴があります。
 また、<code>reduce</code>メソッドでは、配列から直接Number型の値を返せるため、<code>totalValue</code>という変数を再代入できない<code>const</code>で宣言していました。</p>
 <p>配列の数値の合計を<code>forEach</code>メソッドなど反復処理で計算すると、次のコードのように<code>totalValue</code>という変数は再代入ができる<code>let</code>で宣言する必要があります。</p>
@@ -2431,12 +2421,12 @@ array.<span class="hljs-title function_">forEach</span>(<span class="hljs-functi
 }
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">sum</span>(array)); <span class="hljs-comment">// =&gt; 6</span>
 </code></pre>
-<h3 id="flat"><a name="flat" class="plugin-anchor" href="#flat"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2019] <code>Array.prototype.flat</code>メソッド </h3>
+<h3 id="flat"><a name="flat" class="plugin-anchor" href="#flat"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2019] <code>Array.prototype.flat</code>メソッド</h3>
 <p>Arrayの<code>flat</code>メソッド<sup>[ES2019]</sup>を使うことで、多次元配列をフラットな配列に変換できます。
 引数を指定しなかった場合は1段階のみのフラット化ですが、引数に渡す数値でフラット化する深さを指定できます。
 配列をすべてフラット化する場合には、無限を意味する<code>Infinity</code>を値として渡すことで実現できます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2019" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2019" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> array = [[[<span class="hljs-string">"A"</span>], <span class="hljs-string">"B"</span>], <span class="hljs-string">"C"</span>];
 <span class="hljs-comment">// 引数なしは1を指定した場合と同じ</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(array.<span class="hljs-title function_">flat</span>()); <span class="hljs-comment">// =&gt; [["A"], "B", "C"]</span>
@@ -2447,17 +2437,17 @@ array.<span class="hljs-title function_">forEach</span>(<span class="hljs-functi
 </code></pre>
 <p>また、Arrayの<code>flat</code>メソッドは必ず新しい配列を作成して返すメソッドです。
 そのため、これ以上フラット化できない配列をフラット化しても、同じ要素を持つ新しい配列を返します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2019" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2019" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> array = [<span class="hljs-string">"A"</span>, <span class="hljs-string">"B"</span>, <span class="hljs-string">"C"</span>];
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(array.<span class="hljs-title function_">flat</span>()); <span class="hljs-comment">// =&gt; ["A", "B", "C"]</span>
 </code></pre>
-<h3 id="array-flatmap"><a name="array-flatmap" class="plugin-anchor" href="#array-flatmap"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2019] <code>Array.prototype.flatMap</code>メソッド </h3>
+<h3 id="array-flatmap"><a name="array-flatmap" class="plugin-anchor" href="#array-flatmap"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2019] <code>Array.prototype.flatMap</code>メソッド</h3>
 <p>Arrayの<code>flatMap</code>メソッド<sup>[ES2019]</sup>は、配列の各要素に対してコールバック関数を適用し、その結果を1段階フラット化した新しい配列を返します。
 つまり、<code>flatMap</code>メソッドは、<code>map</code>してから<code>flat(1)</code>するのと同じ結果になります。</p>
 <p><code>flatMap</code>メソッドのコールバック関数には<code>map</code>メソッドと同様に<code>要素, インデックス, 配列</code>が引数として渡されます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2019" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2019" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> array = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
 <span class="hljs-comment">// 各要素を2倍にしてから、その値を配列として返す</span>
 <span class="hljs-keyword">const</span> doubled = array.<span class="hljs-title function_">flatMap</span>(<span class="hljs-function">(<span class="hljs-params">value</span>) =&gt;</span> {
@@ -2465,7 +2455,7 @@ array.<span class="hljs-title function_">forEach</span>(<span class="hljs-functi
 });
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(doubled); <span class="hljs-comment">// =&gt; [1, 2, 2, 4, 3, 6]</span>
 </code></pre>
-<h3 id="object-group-by"><a name="object-group-by" class="plugin-anchor" href="#object-group-by"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2024] <code>Object.groupBy</code>静的メソッド </h3>
+<h3 id="object-group-by"><a name="object-group-by" class="plugin-anchor" href="#object-group-by"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2024] <code>Object.groupBy</code>静的メソッド</h3>
 <p><code>Array.prototype.reduce</code>メソッドを使うことで、配列から数値やオブジェクトなど任意の値を作成できます。</p>
 <p>先ほどは配列の合計の数値を計算する例でしたが、配列からオブジェクトを作成することもできます。
 配列からオブジェクトを作成したいユースケースとして、配列の要素を条件によってグループ分けしたいケースがあります。
@@ -2491,8 +2481,8 @@ ES2024では、<code>Object.groupBy</code>静的メソッドが追加され、�
 <p><code>Object.groupBy</code>静的メソッド<sup><a href="#fn_1" id="reffn_1">1</a></sup>には、第一引数に配列などのiterableオブジェクト、第二引数にグループ分けの条件を返すコールバック関数を渡します。
 第二引数のコールバック関数が返した値をキーとして、配列の要素をグループ分けしたオブジェクトが作成されます。</p>
 <p>先ほどのコードを<code>Object.groupBy</code>静的メソッドを使って書き換えると、次のようになります。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2024" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2024" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> array = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>];
 <span class="hljs-keyword">const</span> grouped = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">groupBy</span>(array, <span class="hljs-function">(<span class="hljs-params">currentValue</span>) =&gt;</span> {
     <span class="hljs-comment">// currentValueが偶数なら"even"、そうでないなら"odd"の配列に追加される</span>
@@ -2502,7 +2492,7 @@ ES2024では、<code>Object.groupBy</code>静的メソッドが追加され、�
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(grouped.<span class="hljs-property">odd</span>); <span class="hljs-comment">// =&gt; [1, 3, 5]</span>
 </code></pre>
 <p><code>Object.groupBy</code>静的メソッドを使うことで、配列からグループ分けしたオブジェクトを簡潔に作成できます。</p>
-<h2 id="array-like"><a name="array-like" class="plugin-anchor" href="#array-like"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] Array-likeオブジェクト </h2>
+<h2 id="array-like"><a name="array-like" class="plugin-anchor" href="#array-like"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] Array-likeオブジェクト</h2>
 <p>配列のように扱えるが配列ではないオブジェクトのことを、<strong>Array-likeオブジェクト</strong>と呼びます。
 Array-likeオブジェクトとは配列のようにインデックスにアクセスでき、配列のように<code>length</code>プロパティも持っています。しかし、配列のインスタンスではないため、Arrayのプロトタイプメソッドを持っていないオブジェクトのことです。</p>
 <table>
@@ -2513,8 +2503,7 @@ Array-likeオブジェクトとは配列のようにインデックスにアク�
 <th>配列</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>インデックスアクセス（<code>array[0]</code>）</td>
 <td>できる</td>
 <td>できる</td>
@@ -2529,8 +2518,7 @@ Array-likeオブジェクトとは配列のようにインデックスにアク�
 <td>持っていない場合もある</td>
 <td>持っている</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>Array-likeオブジェクトの例として<code>arguments</code>があります。
 <code>arguments</code>オブジェクトは、<code>function</code>で宣言した関数の中から参照できる変数です。
 <code>arguments</code>オブジェクトには関数の引数に渡された値が順番に格納されていて、配列のように引数へアクセスできます。</p>
@@ -2566,7 +2554,7 @@ Array-likeオブジェクトとは配列のようにインデックスにアク�
 }
 <span class="hljs-title function_">myFunc</span>(<span class="hljs-string">"a"</span>, <span class="hljs-string">"b"</span>, <span class="hljs-string">"c"</span>);
 </code></pre>
-<h2 id="method-chain-and-high-order-function"><a name="method-chain-and-high-order-function" class="plugin-anchor" href="#method-chain-and-high-order-function"><i class="fa fa-link" aria-hidden="true"></i></a>メソッドチェーンと高階関数 </h2>
+<h2 id="method-chain-and-high-order-function"><a name="method-chain-and-high-order-function" class="plugin-anchor" href="#method-chain-and-high-order-function"><i class="fa fa-link" aria-hidden="true"></i></a>メソッドチェーンと高階関数</h2>
 <p>配列で頻出するパターンとしてメソッドチェーンがあります。
 メソッドチェーンとは、メソッドを呼び出した返り値に対してさらにメソッド呼び出しをするパターンのことを言います。</p>
 <p>次のコードでは、Arrayの<code>concat</code>メソッドの返り値、つまり配列に対してさらに<code>concat</code>メソッドを呼び出すというメソッドチェーンが行われています。</p>
@@ -2611,7 +2599,7 @@ Array-likeオブジェクトとは配列のようにインデックスにアク�
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(versionNames); <span class="hljs-comment">// =&gt; ["ECMAScript 1", "ECMAScript 2", "ECMAScript 3"]</span>
 </code></pre>
 <p>メソッドチェーンを使うことで複数の処理からなるものをひとつのまとまった処理のように見せることができます。長過ぎるメソッドチェーンは長過ぎる関数と同じように読みにくくなりますが、適度な単位のメソッドチェーンは処理をスッキリ見せるパターンとして利用されています。</p>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では配列について学びました。</p>
 <ul>
 <li>配列は順序を持った要素を格納できるオブジェクトの一種</li>
@@ -2654,7 +2642,7 @@ Array-likeオブジェクトとは配列のようにインデックスにアク�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"配列は値を順番に格納できるオブジェクトです。この配列の作成、更新、削除などの基本的な操作や実際に使い方についてを紹介します。また配列における破壊的なメソッドと非破壊的メソッドの違いについても紹介します。","sponsors":[],"title":"配列","level":"1.3.14","depth":2,"next":{"title":"文字列","level":"1.3.15","depth":2,"path":"basic/string/README.md","ref":"./basic/string/README.md","articles":[]},"previous":{"title":"プロトタイプオブジェクト","level":"1.3.13","depth":2,"path":"basic/prototype-object/README.md","ref":"./basic/prototype-object/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/array/README.md","mtime":"2026-11-22T12:00:03.728Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"配列は値を順番に格納できるオブジェクトです。この配列の作成、更新、削除などの基本的な操作や実際に使い方についてを紹介します。また配列における破壊的なメソッドと非破壊的メソッドの違いについても紹介します。","sponsors":[],"title":"配列","level":"1.3.14","depth":2,"next":{"title":"文字列","level":"1.3.15","depth":2,"path":"basic/string/README.md","ref":"./basic/string/README.md","articles":[]},"previous":{"title":"プロトタイプオブジェクト","level":"1.3.13","depth":2,"path":"basic/prototype-object/README.md","ref":"./basic/prototype-object/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/array/README.md","mtime":"2026-11-29T12:23:09.343Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

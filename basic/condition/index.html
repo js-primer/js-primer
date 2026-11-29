@@ -6,7 +6,7 @@
         <title>条件分岐 · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptで条件分岐を扱うためのif文やswitch文を紹介します。またネストした条件分岐が読みやすさを妨げる問題をどのように解決するについてを紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,10 +1596,10 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="conditional-branch"><a name="conditional-branch" class="plugin-anchor" href="#conditional-branch"><i class="fa fa-link" aria-hidden="true"></i></a>条件分岐 </h1>
+                                <html><head></head><body><h1 id="conditional-branch"><a name="conditional-branch" class="plugin-anchor" href="#conditional-branch"><i class="fa fa-link" aria-hidden="true"></i></a>条件分岐</h1>
 <p>この章ではif文やswitch文を使った条件分岐について学んでいきます。
 条件分岐を使うことで、特定の条件を満たすかどうかで行う処理を変更できます。</p>
-<h2 id="if-statement"><a name="if-statement" class="plugin-anchor" href="#if-statement"><i class="fa fa-link" aria-hidden="true"></i></a>if文 </h2>
+<h2 id="if-statement"><a name="if-statement" class="plugin-anchor" href="#if-statement"><i class="fa fa-link" aria-hidden="true"></i></a>if文</h2>
 <p>if文を使うことで、プログラム内に条件分岐を書けます。</p>
 <p>if文は次のような構文が基本形となります。
 <code>条件式</code>の評価結果が<code>true</code>であるならば、<code>実行する文</code>が実行されます。</p>
@@ -1680,7 +1680,7 @@
     <span class="hljs-comment">// この行は実行されません</span>
 }
 </code></pre>
-<h3 id="else-if-statement"><a name="else-if-statement" class="plugin-anchor" href="#else-if-statement"><i class="fa fa-link" aria-hidden="true"></i></a>else if文 </h3>
+<h3 id="else-if-statement"><a name="else-if-statement" class="plugin-anchor" href="#else-if-statement"><i class="fa fa-link" aria-hidden="true"></i></a>else if文</h3>
 <p>複数の条件分岐を書く場合は、if文に続けてelse if文を使うことで書けます。
 たとえば、次の3つの条件分岐するプログラムを考えます。</p>
 <ul>
@@ -1700,7 +1700,7 @@
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"ECMAScript 2016"</span>);
 }
 </code></pre>
-<h3 id="else-statement"><a name="else-statement" class="plugin-anchor" href="#else-statement"><i class="fa fa-link" aria-hidden="true"></i></a>else文 </h3>
+<h3 id="else-statement"><a name="else-statement" class="plugin-anchor" href="#else-statement"><i class="fa fa-link" aria-hidden="true"></i></a>else文</h3>
 <p>if文とelse if文では、条件に一致した場合の処理をブロック内に書いていました。
 一方で条件に一致しなかった場合の処理は、else文を使うことで書けます。</p>
 <p>次のコードでは、変数<code>num</code>の数値が10より大きいかを判定しています。
@@ -1713,7 +1713,7 @@
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`numは10以下です: <span class="hljs-subst">${num}</span>`</span>);
 }
 </code></pre>
-<h4 id="nested-if-statement"><a name="nested-if-statement" class="plugin-anchor" href="#nested-if-statement"><i class="fa fa-link" aria-hidden="true"></i></a>ネストしたif文 </h4>
+<h4 id="nested-if-statement"><a name="nested-if-statement" class="plugin-anchor" href="#nested-if-statement"><i class="fa fa-link" aria-hidden="true"></i></a>ネストしたif文</h4>
 <p>if文、else if文、else文はネストして書けます。
 次のように複数の条件を満たすかどうかをif文のネストとして表現できます。</p>
 <!-- doctest:disable -->
@@ -1725,14 +1725,12 @@
 </code></pre>
 <p>ネストしたif文の例として、今年がうるう年かを判定してみましょう。</p>
 <p>うるう年の条件は次のとおりです。</p>
-<!-- textlint-disable preset-ja-technical-writing/no-start-duplicated-conjunction -->
-<ul>
+<!-- textlint-disable preset-ja-technical-writing/no-start-duplicated-conjunction --><ul>
 <li>西暦で示した年が4で割り切れる年はうるう年です</li>
 <li>ただし、西暦で示した年が100で割り切れる年はうるう年ではありません</li>
 <li>ただし、西暦で示した年が400で割り切れる年はうるう年です</li>
 </ul>
-<!-- textlint-enable preset-ja-technical-writing/no-start-duplicated-conjunction -->
-<p>西暦での現在の年は <code>new Date().getFullYear();</code> で取得できます。
+<!-- textlint-enable preset-ja-technical-writing/no-start-duplicated-conjunction --><p>西暦での現在の年は <code>new Date().getFullYear();</code> で取得できます。
 このうるう年の条件をif文で表現すると次のように書けます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-javascript"><span class="hljs-keyword">const</span> year = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>().<span class="hljs-title function_">getFullYear</span>();
@@ -1766,7 +1764,7 @@
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`<span class="hljs-subst">${year}</span>年はうるう年ではありません`</span>);
 }
 </code></pre>
-<h2 id="switch-statement"><a name="switch-statement" class="plugin-anchor" href="#switch-statement"><i class="fa fa-link" aria-hidden="true"></i></a>switch文 </h2>
+<h2 id="switch-statement"><a name="switch-statement" class="plugin-anchor" href="#switch-statement"><i class="fa fa-link" aria-hidden="true"></i></a>switch文</h2>
 <p>switch文は、次のような構文で<code>式</code>の評価結果が指定した値である場合に行う処理を並べて書きます。</p>
 <!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">switch</span> (式) {
@@ -1839,7 +1837,7 @@
         <span class="hljs-keyword">break</span>;
 }
 </code></pre>
-<h3 id="break-statement"><a name="break-statement" class="plugin-anchor" href="#break-statement"><i class="fa fa-link" aria-hidden="true"></i></a>break文 </h3>
+<h3 id="break-statement"><a name="break-statement" class="plugin-anchor" href="#break-statement"><i class="fa fa-link" aria-hidden="true"></i></a>break文</h3>
 <p>switch文のcase節では基本的に<code>break;</code>を使ってswitch文を抜けるようにします。
 この<code>break;</code>は省略が可能ですが、省略した場合、後ろに続くcase節が条件に関係なく実行されます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1882,7 +1880,7 @@
 <span class="hljs-comment">// 関数を実行して`return`された値を得る</span>
 <span class="hljs-title function_">getECMAScriptName</span>(<span class="hljs-string">"ES6"</span>); <span class="hljs-comment">// =&gt; "ECMAScript 2015"</span>
 </code></pre>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では条件分岐について学びました。</p>
 <ul>
 <li>if文、else if文、else文で条件分岐した処理を扱える</li>
@@ -1902,8 +1900,7 @@
 - [どうしてこんなキーワードがあるの？ - あどけない話](http://d.hatena.ne.jp/kazu-yamamoto/20080904/1220495854)
 - [switch - JavaScript | MDN](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/switch)
 - [制御フローとエラー処理 - JavaScript | MDN](https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide/Control_flow_and_error_handling)
--->
-</body></html>
+--></body></html>
                                 
 
                                 </section>
@@ -1933,7 +1930,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptで条件分岐を扱うためのif文やswitch文を紹介します。またネストした条件分岐が読みやすさを妨げる問題をどのように解決するについてを紹介します。","sponsors":[],"title":"条件分岐","level":"1.3.10","depth":2,"next":{"title":"ループと反復処理","level":"1.3.11","depth":2,"path":"basic/loop/README.md","ref":"./basic/loop/README.md","articles":[]},"previous":{"title":"文と式","level":"1.3.9","depth":2,"path":"basic/statement-expression/README.md","ref":"./basic/statement-expression/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/condition/README.md","mtime":"2026-11-22T12:00:03.734Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptで条件分岐を扱うためのif文やswitch文を紹介します。またネストした条件分岐が読みやすさを妨げる問題をどのように解決するについてを紹介します。","sponsors":[],"title":"条件分岐","level":"1.3.10","depth":2,"next":{"title":"ループと反復処理","level":"1.3.11","depth":2,"path":"basic/loop/README.md","ref":"./basic/loop/README.md","articles":[]},"previous":{"title":"文と式","level":"1.3.9","depth":2,"path":"basic/statement-expression/README.md","ref":"./basic/statement-expression/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/condition/README.md","mtime":"2026-11-29T12:23:09.347Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

@@ -6,7 +6,7 @@
         <title>オブジェクト · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptのObjectはオブジェクトの基礎となるものです。オブジェクトとプロパティの作成、更新、削除などの基本的な操作について紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="object"><a name="object" class="plugin-anchor" href="#object"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクト </h1>
+                                <html><head></head><body><h1 id="object"><a name="object" class="plugin-anchor" href="#object"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクト</h1>
 <p>オブジェクトはプロパティの集合です。プロパティとは名前（キー）と値（バリュー）が対になったものです。
 プロパティのキーには文字列または<code>Symbol</code>が利用でき、値には任意のデータを指定できます。
 また、1つのオブジェクトは複数のプロパティを持てるため、1つのオブジェクトで多種多様な値を表現できます。</p>
@@ -1609,9 +1609,8 @@ JavaScriptには、あらゆるオブジェクトの元となる<code>Object</co
 - あくまでECMAScriptの定義にあるビルトインオブジェクトをビルトインオブジェクトという
 - https://tc39.es/ecma262/#sec-built-in-object
 
- -->
-<p>この章では、オブジェクトの作成や扱い方、<code>Object</code>というビルトインオブジェクトについて見ていきます。</p>
-<h2 id="create-object"><a name="create-object" class="plugin-anchor" href="#create-object"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトを作成する </h2>
+ --><p>この章では、オブジェクトの作成や扱い方、<code>Object</code>というビルトインオブジェクトについて見ていきます。</p>
+<h2 id="create-object"><a name="create-object" class="plugin-anchor" href="#create-object"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトを作成する</h2>
 <p>オブジェクトを作成するには、オブジェクトリテラル（<code>{}</code>）を利用します。</p>
 <pre><code class="lang-js"><span class="hljs-comment">// プロパティを持たない空のオブジェクトを作成</span>
 <span class="hljs-keyword">const</span> obj = {};
@@ -1675,11 +1674,10 @@ JavaScriptには、あらゆるオブジェクトの元となる<code>Object</co
 </code></pre>
 <p>この省略記法は、モジュールや分割代入においても共通した表現です。
 そのため、<code>{}</code>の中でプロパティ名が単独で書かれている場合は、この省略記法を利用していることに注意してください。</p>
-<h3 id="object-instance-object"><a name="object-instance-object" class="plugin-anchor" href="#object-instance-object"><i class="fa fa-link" aria-hidden="true"></i></a><code>{}</code>は<code>Object</code>のインスタンスオブジェクト </h3>
+<h3 id="object-instance-object"><a name="object-instance-object" class="plugin-anchor" href="#object-instance-object"><i class="fa fa-link" aria-hidden="true"></i></a><code>{}</code>は<code>Object</code>のインスタンスオブジェクト</h3>
 <p><code>Object</code>はJavaScriptのビルトインオブジェクトです。
 オブジェクトリテラル（<code>{}</code>）は、このビルトインオブジェクトである<code>Object</code>を元にして新しいオブジェクトを作成するための構文です。</p>
-<!-- textlint-disable no-js-function-paren -->
-<p>オブジェクトリテラル以外の方法として、<code>new</code>演算子を使うことで、<code>Object</code>から新しいオブジェクトを作成できます。
+<!-- textlint-disable no-js-function-paren --><p>オブジェクトリテラル以外の方法として、<code>new</code>演算子を使うことで、<code>Object</code>から新しいオブジェクトを作成できます。
 次のコードでは、<code>new Object()</code>でオブジェクトを作成していますが、これは空のオブジェクトリテラルと同じ意味です。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// プロパティを持たない空のオブジェクトを作成</span>
@@ -1692,8 +1690,7 @@ JavaScriptには、あらゆるオブジェクトの元となる<code>Object</co
 しかしながら、<code>Object</code>やインスタンスオブジェクトなどややこしい言葉の使い分けが必要となってしまいます。
 そのため、この書籍ではオブジェクトリテラルと<code>new Object</code>どちらの方法であっても、単に「オブジェクトを作成する」と呼びます。</p>
 <p>オブジェクトリテラルは、<code>Object</code>から新しいインスタンスオブジェクトを作成していることを意識しておくとよいでしょう。</p>
-<!-- textlint-enable no-js-function-paren -->
-<h2 id="property-access"><a name="property-access" class="plugin-anchor" href="#property-access"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティへのアクセス </h2>
+<!-- textlint-enable no-js-function-paren --><h2 id="property-access"><a name="property-access" class="plugin-anchor" href="#property-access"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティへのアクセス</h2>
 <p>オブジェクトのプロパティにアクセスする方法として、ドット記法（<code>.</code>）を使う方法とブラケット記法（<code>[]</code>）があります。
 それぞれの記法でプロパティ名を指定すると、その名前を持ったプロパティの値を参照できます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1742,7 +1739,7 @@ obj.<span class="hljs-property">my</span>-prop; <span class="hljs-comment">// NG
 </code></pre>
 <p>ドット記法ではプロパティ名に変数は利用できないため、プロパティ名に変数を指定したい場合はブラケット記法を利用します。
 基本的には簡潔なドット記法（<code>.</code>）を使い、ドット記法で書けない場合はブラケット記法（<code>[]</code>）を使うとよいでしょう。</p>
-<h2 id="object-destructuring"><a name="object-destructuring" class="plugin-anchor" href="#object-destructuring"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] オブジェクトと分割代入 </h2>
+<h2 id="object-destructuring"><a name="object-destructuring" class="plugin-anchor" href="#object-destructuring"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] オブジェクトと分割代入</h2>
 <p>同じオブジェクトのプロパティに何度もアクセスする場合に、何度も<code>オブジェクト.プロパティ名</code>と書くと冗長となりやすいです。
 そのため、短い名前で利用できるように、そのプロパティを変数として定義し直すことがあります。</p>
 <p>次のコードでは、変数<code>ja</code>と<code>en</code>を定義し、その初期値として<code>languages</code>オブジェクトのプロパティを代入しています。</p>
@@ -1770,7 +1767,7 @@ obj.<span class="hljs-property">my</span>-prop; <span class="hljs-comment">// NG
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(ja); <span class="hljs-comment">// =&gt; "日本語"</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(en); <span class="hljs-comment">// =&gt; "英語"</span>
 </code></pre>
-<h2 id="add-property"><a name="add-property" class="plugin-anchor" href="#add-property"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティの追加 </h2>
+<h2 id="add-property"><a name="add-property" class="plugin-anchor" href="#add-property"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティの追加</h2>
 <p>オブジェクトは、一度作成した後もその値自体を変更できるというミュータブル（mutable）の特性を持ちます。
 そのため、作成したオブジェクトに対して、後からプロパティを追加できます。</p>
 <p>プロパティの追加方法は単純で、作成したいプロパティ名へ値を代入するだけです。
@@ -1826,7 +1823,7 @@ Computed property namesはES2015から導入された記法ですが、<code>式
 <p>このように、プロパティを初期化時以外に追加してしまうと、そのオブジェクトがどのようなプロパティを持っているかがわかりにくくなります。
 そのため、できる限り作成後に新しいプロパティは追加しないほうがよいでしょう。
 オブジェクトの作成時のオブジェクトリテラルの中でプロパティを定義することを推奨します。</p>
-<h3 id="remove-property"><a name="remove-property" class="plugin-anchor" href="#remove-property"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティの削除 </h3>
+<h3 id="remove-property"><a name="remove-property" class="plugin-anchor" href="#remove-property"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティの削除</h3>
 <p>オブジェクトのプロパティを削除するには<code>delete</code>演算子を利用します。
 削除したいプロパティを<code>delete</code>演算子の右辺に指定して、プロパティを削除できます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1839,7 +1836,7 @@ Computed property namesはES2015から導入された記法ですが、<code>式
 <span class="hljs-comment">// key1プロパティが削除されている</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(obj); <span class="hljs-comment">// =&gt; { "key2": "value2" }</span>
 </code></pre>
-<h3 id="const-and-object"><a name="const-and-object" class="plugin-anchor" href="#const-and-object"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] constで定義したオブジェクトは変更可能 </h3>
+<h3 id="const-and-object"><a name="const-and-object" class="plugin-anchor" href="#const-and-object"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] constで定義したオブジェクトは変更可能</h3>
 <p>先ほどのコード例で、<code>const</code>で宣言したオブジェクトのプロパティがエラーなく変更できていることがわかります。
 次のコードを実行してみると、値であるオブジェクトのプロパティが変更できていることがわかります。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1862,7 +1859,7 @@ strict modeではない場合は、凍結されたオブジェクトのプロパ
 <span class="hljs-comment">// freezeしたオブジェクトにプロパティを追加や変更できない</span>
 object.<span class="hljs-property">key</span> = <span class="hljs-string">"value"</span>; <span class="hljs-comment">// =&gt; TypeError: "key" is read-only</span>
 </code></pre>
-<h2 id="confirm-property"><a name="confirm-property" class="plugin-anchor" href="#confirm-property"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティの存在を確認する </h2>
+<h2 id="confirm-property"><a name="confirm-property" class="plugin-anchor" href="#confirm-property"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティの存在を確認する</h2>
 <p>JavaScriptでは、存在しないプロパティに対してアクセスした場合に例外ではなく<code>undefined</code>を返します。
 次のコードは、<code>obj</code>には存在しない<code>notFound</code>プロパティにアクセスしているため、<code>undefined</code>という値が返ってきます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1894,7 +1891,7 @@ object.<span class="hljs-property">key</span> = <span class="hljs-string">"value
 <li><code>Object.hasOwn</code>静的メソッド<sup>[ES2022]</sup></li>
 <li><code>Object.prototype.hasOwnProperty</code>メソッド</li>
 </ul>
-<h3 id="compare-to-undefined"><a name="compare-to-undefined" class="plugin-anchor" href="#compare-to-undefined"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティの存在確認: undefinedとの比較 </h3>
+<h3 id="compare-to-undefined"><a name="compare-to-undefined" class="plugin-anchor" href="#compare-to-undefined"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティの存在確認: undefinedとの比較</h3>
 <p>存在しないプロパティへアクセスした場合に<code>undefined</code>を返すため、実際にプロパティアクセスすることでも判定できそうです。
 次のコードでは、<code>key</code>プロパティの値が<code>undefined</code>ではないという条件式で、プロパティが存在するかを判定しています。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1919,7 +1916,7 @@ object.<span class="hljs-property">key</span> = <span class="hljs-string">"value
 }
 </code></pre>
 <p>このような問題があるため、プロパティが存在するかを判定するには<code>in</code>演算子か<code>Object.hasOwn</code>静的メソッドを利用します。</p>
-<h3 id="in-operator"><a name="in-operator" class="plugin-anchor" href="#in-operator"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティの存在確認: in演算子を使う </h3>
+<h3 id="in-operator"><a name="in-operator" class="plugin-anchor" href="#in-operator"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティの存在確認: in演算子を使う</h3>
 <p><code>in</code>演算子は、指定したオブジェクト上に指定したプロパティがあるかを判定し真偽値を返します。</p>
 <!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-string">"プロパティ名"</span> <span class="hljs-keyword">in</span> オブジェクト; <span class="hljs-comment">// true or false</span>
@@ -1933,7 +1930,7 @@ object.<span class="hljs-property">key</span> = <span class="hljs-string">"value
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"`key`プロパティは存在する"</span>);
 }
 </code></pre>
-<h3 id="object-hasown-method"><a name="object-hasown-method" class="plugin-anchor" href="#object-hasown-method"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2022] プロパティの存在確認: <code>Object.hasOwn</code>静的メソッド </h3>
+<h3 id="object-hasown-method"><a name="object-hasown-method" class="plugin-anchor" href="#object-hasown-method"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2022] プロパティの存在確認: <code>Object.hasOwn</code>静的メソッド</h3>
 <p><code>Object.hasOwn</code>静的メソッドは、対象のオブジェクトが指定したプロパティを持っているかを判定できます。
 この<code>Object.hasOwn</code>静的メソッドの引数には、オブジェクトとオブジェクトが持っているかを確認したいプロパティ名を渡します。</p>
 <!-- doctest:disable -->
@@ -1943,8 +1940,8 @@ object.<span class="hljs-property">key</span> = <span class="hljs-string">"value
 </code></pre>
 <p>次のコードでは<code>obj</code>に<code>key</code>プロパティが存在するかを判定しています。
 <code>Object.hasOwn</code>静的メソッドも、プロパティの値は関係なく、オブジェクトが指定したプロパティを持っている場合に<code>true</code>を返します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> obj = { <span class="hljs-attr">key</span>: <span class="hljs-literal">undefined</span> };
 <span class="hljs-comment">// `obj`が`key`プロパティを持っているならtrueとなる</span>
 <span class="hljs-keyword">if</span> (<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">hasOwn</span>(obj, <span class="hljs-string">"key"</span>)) {
@@ -1954,7 +1951,7 @@ object.<span class="hljs-property">key</span> = <span class="hljs-string">"value
 <p><code>in</code>演算子と<code>Object.hasOwn</code>静的メソッドは同じ結果を返していますが、厳密には動作が異なるケースもあります。
 この動作の違いを知るにはまずプロトタイプオブジェクトという特殊なオブジェクトについて理解する必要があります。
 そのため、<code>in</code>演算子と<code>Object.hasOwn</code>静的メソッドの違いについては、次の章の「<a href="../prototype-object/" title="クラス">プロトタイプオブジェクト</a>」で詳しく解説します。</p>
-<h3 id="hasOwnProperty-method"><a name="hasOwnProperty-method" class="plugin-anchor" href="#hasOwnProperty-method"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティの存在確認: <code>Object.prototype.hasOwnProperty</code>メソッド </h3>
+<h3 id="hasOwnProperty-method"><a name="hasOwnProperty-method" class="plugin-anchor" href="#hasOwnProperty-method"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティの存在確認: <code>Object.prototype.hasOwnProperty</code>メソッド</h3>
 <p><code>Object.hasOwn</code>静的メソッドはES2022で導入されたメソッドです。
 ES2022より前では、<code>Object.prototype.hasOwnProperty</code>メソッドというよく似たメソッドが利用されていました。
 <code>hasOwnProperty</code>メソッドは、<code>Object.hasOwn</code>静的メソッドとよく似ていますが、オブジェクトのインスタンスから呼び出す点が異なります。</p>
@@ -1967,7 +1964,7 @@ ES2022より前では、<code>Object.prototype.hasOwnProperty</code>メソッド
 </code></pre>
 <p>しかし、<code>hasOwnProperty</code>メソッドには欠点があるため、<code>Object.hasOwn</code>静的メソッドが利用できる状況では使う理由はありません。
 この欠点もプロトタイプオブジェクトに関係するため、次の章の「<a href="../prototype-object/" title="クラス">プロトタイプオブジェクト</a>」で詳しく解説します。</p>
-<h2 id="optional-chaining-operator"><a name="optional-chaining-operator" class="plugin-anchor" href="#optional-chaining-operator"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2020] Optional chaining演算子（<code>?.</code>） </h2>
+<h2 id="optional-chaining-operator"><a name="optional-chaining-operator" class="plugin-anchor" href="#optional-chaining-operator"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2020] Optional chaining演算子（<code>?.</code>）</h2>
 <p>プロパティの存在を確認する方法として4つの方法を紹介しました。
 プロパティが存在するかが重要な場合は、基本的には<code>in</code>演算子または<code>Object.hasOwn</code>静的メソッドを使います。</p>
 <p>しかし、最終的に取得したいものがプロパティの値であるならば、if文で<code>undefined</code>と比較しても問題ありません。
@@ -2000,8 +1997,8 @@ ES2022より前では、<code>Object.prototype.hasOwnProperty</code>メソッド
 Optional chaining演算子（<code>?.</code>）は、ドット記法（<code>.</code>）の代わりに<code>?.</code>をプロパティアクセスに使います。</p>
 <p>Optional chaining演算子（<code>?.</code>）は左辺のオペランドがnullish（<code>null</code>または<code>undefined</code>）の場合は、それ以上評価せずに<code>undefined</code>を返します。一方で、プロパティが存在する場合は、そのプロパティの評価結果を返します。</p>
 <p>つまり、Optional chaining演算子（<code>?.</code>）では、存在しないプロパティへアクセスした場合でも例外ではなく、<code>undefined</code>という値を返します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": 2020 } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": 2020 } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> obj = {
     <span class="hljs-attr">a</span>: {
         <span class="hljs-attr">b</span>: <span class="hljs-string">"objのaプロパティのbプロパティ"</span>
@@ -2019,8 +2016,8 @@ Optional chaining演算子（<code>?.</code>）は、ドット記法（<code>.</
 <p>先ほどのウィジェットのタイトルを表示する関数もOptional chaining演算子（<code>?.</code>）を使うと、if文を使わずに書けます。
 次のコードの<code>printWidgetTitle</code>関数では、<code>widget?.window?.title</code>にアクセスできる場合はその評価結果が変数<code>title</code>に入ります。
 プロパティにアクセスできない場合は<code>undefined</code>を返すため、Nullish coalescing演算子(<code>??</code>)によって右辺の<code>"未定義"</code>が変数<code>title</code>のデフォルト値となります。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": 2020 } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": 2020 } -->
 <pre><code class="lang-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">printWidgetTitle</span>(<span class="hljs-params">widget</span>) {
     <span class="hljs-keyword">const</span> title = widget?.<span class="hljs-property">window</span>?.<span class="hljs-property">title</span> ?? <span class="hljs-string">"未定義"</span>;
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`ウィジェットのタイトルは<span class="hljs-subst">${title}</span>です`</span>);
@@ -2036,8 +2033,8 @@ Optional chaining演算子（<code>?.</code>）は、ドット記法（<code>.</
 </code></pre>
 <p>また、Optional chaining演算子（<code>?.</code>）はブラケット記法（<code>[]</code>）と組み合わせることもできます。
 ブラケット記法の場合も、左辺のオペランドがnullish（<code>null</code>または<code>undefined</code>）の場合は、それ以上評価せずに<code>undefined</code>を返します。一方で、プロパティが存在する場合は、そのプロパティの評価結果を返します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": 2020 } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": 2020 } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> languages = {
     <span class="hljs-attr">ja</span>: {
         <span class="hljs-attr">hello</span>: <span class="hljs-string">"こんにちは！"</span>
@@ -2054,7 +2051,7 @@ Optional chaining演算子（<code>?.</code>）は、ドット記法（<code>.</
 <span class="hljs-comment">// `languages`に`ko`プロパティが定義されていないため、`undefined`を返す</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(languages?.[langKorean]?.[messageKey]); <span class="hljs-comment">// =&gt; undefined</span>
 </code></pre>
-<h2 id="toString-method"><a name="toString-method" class="plugin-anchor" href="#toString-method"><i class="fa fa-link" aria-hidden="true"></i></a><code>toString</code>メソッド </h2>
+<h2 id="toString-method"><a name="toString-method" class="plugin-anchor" href="#toString-method"><i class="fa fa-link" aria-hidden="true"></i></a><code>toString</code>メソッド</h2>
 <p>オブジェクトの<code>toString</code>メソッドは、オブジェクト自身を文字列化するメソッドです。
 <code>String</code>コンストラクタ関数を使うことでも文字列化できます。
 この2つにはどのような違いがあるのでしょうか？（<code>String</code>コンストラクタ関数については「<a href="../implicit-coercion/#to-string">暗黙的な型変換</a>」を参照）</p>
@@ -2078,7 +2075,7 @@ Optional chaining演算子（<code>?.</code>）は、ドット記法（<code>.</
 };
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">String</span>(customObject)); <span class="hljs-comment">// =&gt; "custom value"</span>
 </code></pre>
-<h2 id="object-property-is-to-string"><a name="object-property-is-to-string" class="plugin-anchor" href="#object-property-is-to-string"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] オブジェクトのプロパティ名は文字列化される </h2>
+<h2 id="object-property-is-to-string"><a name="object-property-is-to-string" class="plugin-anchor" href="#object-property-is-to-string"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] オブジェクトのプロパティ名は文字列化される</h2>
 <p>オブジェクトのプロパティへアクセスする際に、指定したプロパティ名は暗黙的に文字列に変換されます。
 ブラケット記法では、オブジェクトをプロパティ名に指定することもできますが、これは意図したようには動作しません。
 なぜなら、オブジェクトを文字列化すると<code>"[object Object]"</code>という文字列になるためです。</p>
@@ -2113,14 +2110,13 @@ obj[symbolKey2] = <span class="hljs-string">"2"</span>;
 - https://github.com/js-primer/js-primer/pull/854
 - https://tc39.es/ecma262/#sec-topropertykey
 
- -->
-<h2 id="static-method"><a name="static-method" class="plugin-anchor" href="#static-method"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトの静的メソッド </h2>
+ --><h2 id="static-method"><a name="static-method" class="plugin-anchor" href="#static-method"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトの静的メソッド</h2>
 <p>最後にビルトインオブジェクトである<code>Object</code>の静的メソッドについて見ていきましょう。
 <strong>静的メソッド</strong>（スタティックメソッド）とは、インスタンスの元となるオブジェクトから呼び出せるメソッドのことです。</p>
 <p>Objectの<code>toString</code>メソッドなどは、<code>Object</code>のインスタンスオブジェクトから呼び出すメソッドでした。
 これに対して、<code>Object.hasOwn</code>静的メソッドのような静的メソッドは<code>Object</code>そのものに実装されているメソッドです。</p>
 <p>ここでは、オブジェクトの処理でよく利用されるいくつかの<strong>静的メソッド</strong>を紹介します。</p>
-<h3 id="enumeration"><a name="enumeration" class="plugin-anchor" href="#enumeration"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトの列挙 </h3>
+<h3 id="enumeration"><a name="enumeration" class="plugin-anchor" href="#enumeration"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトの列挙</h3>
 <p>最初に紹介したように、オブジェクトはプロパティの集合です。
 そのオブジェクトのプロパティを列挙する方法として、次の3つの静的メソッドがあります。</p>
 <ul>
@@ -2129,8 +2125,8 @@ obj[symbolKey2] = <span class="hljs-string">"2"</span>;
 <li><code>Object.entries</code>静的メソッド<sup>[ES2017]</sup>: オブジェクトのプロパティ名と値の配列の配列を返す</li>
 </ul>
 <p>それぞれ、オブジェクトのキー、値、キーと値の組み合わせを配列にして返します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2017" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2017" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> obj = {
     <span class="hljs-string">"one"</span>: <span class="hljs-number">1</span>,
     <span class="hljs-string">"two"</span>: <span class="hljs-number">2</span>,
@@ -2160,7 +2156,7 @@ keys.<span class="hljs-title function_">forEach</span>(<span class="hljs-functio
 <span class="hljs-comment">// "two"</span>
 <span class="hljs-comment">// "three"</span>
 </code></pre>
-<h3 id="copy-and-merge"><a name="copy-and-merge" class="plugin-anchor" href="#copy-and-merge"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトのマージと複製 </h3>
+<h3 id="copy-and-merge"><a name="copy-and-merge" class="plugin-anchor" href="#copy-and-merge"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトのマージと複製</h3>
 <p><code>Object.assign</code>静的メソッド<sup>[ES2015]</sup>は、あるオブジェクトを別のオブジェクトに代入（assign）できます。
 このメソッドを使うことで、オブジェクトの複製やオブジェクト同士のマージができます。</p>
 <p><code>Object.assign</code>静的メソッドは、<code>target</code>オブジェクトに対して、1つ以上の<code>sources</code>オブジェクトを指定します。
@@ -2169,7 +2165,7 @@ keys.<span class="hljs-title function_">forEach</span>(<span class="hljs-functio
 <!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> obj = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">assign</span>(target, ...sources);
 </code></pre>
-<h4 id="merge"><a name="merge" class="plugin-anchor" href="#merge"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトのマージ </h4>
+<h4 id="merge"><a name="merge" class="plugin-anchor" href="#merge"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトのマージ</h4>
 <p>具体的なオブジェクトのマージの例を見ていきます。</p>
 <p>次のコードでは、新しく作った空のオブジェクトを<code>target</code>にしています。
 この空のオブジェクト（<code>target</code>）に<code>objectA</code>と<code>objectB</code>をマージしたものが、<code>Object.assign</code>静的メソッドの返り値となります。</p>
@@ -2204,7 +2200,7 @@ JavaScriptでは、基本的に処理は先頭から後ろへと順番に行い�
 <span class="hljs-comment">// 後ろにある`objectB`のプロパティで上書きされる</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(merged); <span class="hljs-comment">// =&gt; { version: "b" }</span>
 </code></pre>
-<h4 id="object-spread-syntax"><a name="object-spread-syntax" class="plugin-anchor" href="#object-spread-syntax"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2018] オブジェクトのspread構文でのマージ </h4>
+<h4 id="object-spread-syntax"><a name="object-spread-syntax" class="plugin-anchor" href="#object-spread-syntax"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2018] オブジェクトのspread構文でのマージ</h4>
 <p>ES2018では、オブジェクトのマージを行うオブジェクトの<code>...</code>（spread構文）が追加されました。
 ES2015で配列の要素を展開する<code>...</code>（spread構文）はサポートされていましたが、オブジェクトに対してもES2018でサポートされました。
 オブジェクトのspread構文は、オブジェクトリテラルの中に指定したオブジェクトのプロパティを展開できます。</p>
@@ -2222,8 +2218,8 @@ ES2015で配列の要素を展開する<code>...</code>（spread構文）はサ�
 </code></pre>
 <p>プロパティ名が被った場合の優先順位は、後ろにあるオブジェクトが優先されます。
 そのため同じプロパティ名を持つオブジェクトをマージした場合には、後ろにあるオブジェクトによってプロパティが上書きされます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:disable --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-comment">// `version`のプロパティ名が被っている</span>
 <span class="hljs-keyword">const</span> objectA = { <span class="hljs-attr">version</span>: <span class="hljs-string">"a"</span> };
 <span class="hljs-keyword">const</span> objectB = { <span class="hljs-attr">version</span>: <span class="hljs-string">"b"</span> };
@@ -2235,14 +2231,12 @@ ES2015で配列の要素を展開する<code>...</code>（spread構文）はサ�
 <span class="hljs-comment">// 後ろにある`objectB`のプロパティで上書きされる</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(merged); <span class="hljs-comment">// =&gt; { version: "b", other: "other" }</span>
 </code></pre>
-<h4 id="copy"><a name="copy" class="plugin-anchor" href="#copy"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトの複製 </h4>
+<h4 id="copy"><a name="copy" class="plugin-anchor" href="#copy"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトの複製</h4>
 <!-- textlint-disable preset-ja-technical-writing/max-ten -->
-<!-- Object.assignの引数と、で並び順を合わせるため例外的に許可 -->
-<p>JavaScriptには、オブジェクトを複製する関数は用意されていません。
+<!-- Object.assignの引数と、で並び順を合わせるため例外的に許可 --><p>JavaScriptには、オブジェクトを複製する関数は用意されていません。
 しかし、新しく空のオブジェクトを作成し、そこへ既存のオブジェクトのプロパティをコピーすれば、それはオブジェクトの複製をしていると言えます。
 次のように、<code>Object.assign</code>静的メソッドを使うことでオブジェクトを複製できます。</p>
-<!-- textlint-enable preset-ja-technical-writing/max-ten -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-enable preset-ja-technical-writing/max-ten --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// 引数の`obj`を浅く複製したオブジェクトを返す</span>
 <span class="hljs-keyword">const</span> <span class="hljs-title function_">shallowClone</span> = (<span class="hljs-params">obj</span>) =&gt; {
     <span class="hljs-keyword">return</span> <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">assign</span>({}, obj);
@@ -2302,7 +2296,7 @@ deep copyは、再帰的にshallow copyすることで実現できます。
 <p>JavaScriptは言語仕様で定義されている機能が最低限であるため、それを補うようにユーザーが作成した小さな機能を持つライブラリが数多く公開されています。
 それらのライブラリはnpmと呼ばれるJavaScriptのパッケージ管理ツールで公開され、JavaScriptのエコシステムを築いています。
 ライブラリの利用については「<a href="../../use-case/nodecli/">ユースケース: Node.jsでCLIアプリケーション</a>」の章で紹介します。</p>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では、オブジェクトについて学びました。</p>
 <ul>
 <li><code>Object</code>というビルトインオブジェクトがある</li>
@@ -2343,7 +2337,7 @@ deep copyは、再帰的にshallow copyすることで実現できます。
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptのObjectはオブジェクトの基礎となるものです。オブジェクトとプロパティの作成、更新、削除などの基本的な操作について紹介します。","sponsors":[],"title":"オブジェクト","level":"1.3.12","depth":2,"next":{"title":"プロトタイプオブジェクト","level":"1.3.13","depth":2,"path":"basic/prototype-object/README.md","ref":"./basic/prototype-object/README.md","articles":[]},"previous":{"title":"ループと反復処理","level":"1.3.11","depth":2,"path":"basic/loop/README.md","ref":"./basic/loop/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/object/README.md","mtime":"2026-11-22T12:00:03.742Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptのObjectはオブジェクトの基礎となるものです。オブジェクトとプロパティの作成、更新、削除などの基本的な操作について紹介します。","sponsors":[],"title":"オブジェクト","level":"1.3.12","depth":2,"next":{"title":"プロトタイプオブジェクト","level":"1.3.13","depth":2,"path":"basic/prototype-object/README.md","ref":"./basic/prototype-object/README.md","articles":[]},"previous":{"title":"ループと反復処理","level":"1.3.11","depth":2,"path":"basic/loop/README.md","ref":"./basic/loop/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/object/README.md","mtime":"2026-11-29T12:23:09.353Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

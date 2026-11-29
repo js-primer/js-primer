@@ -6,7 +6,7 @@
         <title>アプリの構成要素 · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="これから実装するTodoアプリの機能と構成要素を見ていきます。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="app-structure"><a name="app-structure" class="plugin-anchor" href="#app-structure"><i class="fa fa-link" aria-hidden="true"></i></a>アプリの構成要素 </h1>
+                                <html><head></head><body><h1 id="app-structure"><a name="app-structure" class="plugin-anchor" href="#app-structure"><i class="fa fa-link" aria-hidden="true"></i></a>アプリの構成要素</h1>
 <p>HTMLとJavaScriptの<a href="../entrypoint/">エントリーポイント</a>を作成しましたが、次はこのTodoアプリの構成要素を改めて見ていきましょう。</p>
 <p>Todoアプリには、次のような機能を実装していきます。
 Todoアイテムの追加、更新、削除、現在の状態の表示など複数の機能を持っています。</p>
@@ -1609,7 +1609,7 @@ Todoアイテムの追加、更新、削除、現在の状態の表示など複�
 <p>また、アプリと呼ぶからには見た目もちょっとしたものにしないと雰囲気が出ません。
 このセクションでは、まずウェブアプリケーションを構成するHTML、CSS、JavaScriptの役割について見ていきます。
 このセクションで見た目だけで機能がないハリボテのTodoアプリを完成させ、次のセクションから実際にJavaScriptを使ってTodoアプリの機能を実装していきます。</p>
-<h2 id="html-css-javascript"><a name="html-css-javascript" class="plugin-anchor" href="#html-css-javascript"><i class="fa fa-link" aria-hidden="true"></i></a>HTMLとCSSとJavaScript </h2>
+<h2 id="html-css-javascript"><a name="html-css-javascript" class="plugin-anchor" href="#html-css-javascript"><i class="fa fa-link" aria-hidden="true"></i></a>HTMLとCSSとJavaScript</h2>
 <p>Todoアプリはブラウザで動くアプリケーションとして作成しますが、ウェブアプリを作成するにはHTMLやCSS、JavaScriptを組み合わせて書いていきます。
 今回はHTTP通信などはいらないクライアントサイドのみで解決するウェブアプリなので、サーバーサイドの言語は登場しません。</p>
 <ul>
@@ -1623,16 +1623,14 @@ Todoアイテムの追加、更新、削除、現在の状態の表示など複�
 また、ユーザーが実装したさまざまな種類のUIフレームワークがあります。
 そのため、Todoアプリという題材をとってみても、フレームワークや人によって書き方がまったく異なる場合もあります。</p>
 <p>今回のTodoアプリは特別なUIフレームワークを使わずに、そのままのHTML、CSS、JavaScriptを組み合わせて書いていきます。</p>
-<h2 id="todo-html"><a name="todo-html" class="plugin-anchor" href="#todo-html"><i class="fa fa-link" aria-hidden="true"></i></a>Todoアプリの構造をHTMLで定義する </h2>
+<h2 id="todo-html"><a name="todo-html" class="plugin-anchor" href="#todo-html"><i class="fa fa-link" aria-hidden="true"></i></a>Todoアプリの構造をHTMLで定義する</h2>
 <p>最初に今回作成するTodoアプリのHTMLの構造を定義しています。
 ここで定義したHTMLとCSSは最後までこの形のまま利用します。
 次のセクションから変更していくのはJavaScriptだけということになります。</p>
 <p>「<a href="../entrypoint/">エントリーポイント</a>」のセクションで作成した<code>todoapp</code>ディレクトリの<code>index.html</code>を次の内容に変更します。</p>
 <div class="code-filename-block">
     <p class="code-filename">index.html</p>
-</div>
-
-<pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+</div><pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"ja"</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"UTF-8"</span> /&gt;</span>
@@ -1673,7 +1671,7 @@ Todoアイテムの追加、更新、削除、現在の状態の表示など複�
 まだJavaScriptでTodoアプリの機能は実装していませんが、見た目だけのTodoアプリはこれで完成です。</p>
 <p><img src="img/todo-html.png" alt="todoappのHTMLとCSSによる骨組み"></img></p>
 <p>実際に変更したHTMLを上から順番に見てみましょう。</p>
-<h3 id="comment-css-file-load"><a name="comment-css-file-load" class="plugin-anchor" href="#comment-css-file-load"><i class="fa fa-link" aria-hidden="true"></i></a>1. CSSファイルを読み込み </h3>
+<h3 id="comment-css-file-load"><a name="comment-css-file-load" class="plugin-anchor" href="#comment-css-file-load"><i class="fa fa-link" aria-hidden="true"></i></a>1. CSSファイルを読み込み</h3>
 <p><code>head</code>要素の中で<code>link</code>タグを使い、外部のCSSファイルを読み込んでいます。
 今回読み込んでいるCSSファイルは、Todoアプリらしい表示に必要なCSSを定義したファイルになっています。</p>
 <ul>
@@ -1682,7 +1680,7 @@ Todoアイテムの追加、更新、削除、現在の状態の表示など複�
 <p>このCSSは動作には影響がないため、今回のユースケースでは外部ファイルをそのまま取り込むだけにして解説は省略します。
 CSSに定義したスタイルを正しく適用するには、<code>class</code>属性やHTML要素の構造が一致している必要があります。
 表示が崩れている場合は、<code>class</code>属性が正しいか、HTMLの構造が同じになっているかを確認してください。</p>
-<h3 id="comment-class-for-css"><a name="comment-class-for-css" class="plugin-anchor" href="#comment-class-for-css"><i class="fa fa-link" aria-hidden="true"></i></a>2. class属性をCSSのために指定 </h3>
+<h3 id="comment-class-for-css"><a name="comment-class-for-css" class="plugin-anchor" href="#comment-class-for-css"><i class="fa fa-link" aria-hidden="true"></i></a>2. class属性をCSSのために指定</h3>
 <p><code>div</code>タグの<code>class</code>属性に<code>todoapp</code>という値（クラス名）を設定しています。
 <code>class</code>属性は基本的にはCSSから装飾するための目印として利用されます。
 また、1つのページの中で同じクラス名を複数の要素に対して設定できます。
@@ -1702,7 +1700,7 @@ HTMLの<code>class</code>属性はJavaScriptの<code>class</code>構文とは無
   <span class="hljs-comment">/* CSSプロパティで装飾する */</span>
 }
 </code></pre>
-<h3 id="comment-id-for-js"><a name="comment-id-for-js" class="plugin-anchor" href="#comment-id-for-js"><i class="fa fa-link" aria-hidden="true"></i></a>3. id属性をJavaScriptのために指定 </h3>
+<h3 id="comment-id-for-js"><a name="comment-id-for-js" class="plugin-anchor" href="#comment-id-for-js"><i class="fa fa-link" aria-hidden="true"></i></a>3. id属性をJavaScriptのために指定</h3>
 <p><code>id</code>属性は、その要素に対するページ内でユニークな識別子をつけるための属性です。
 <code>id</code>属性はCSS、JavaScript、リンクのアンカーなど、さまざまな用途で利用されます。
 また1つのページの中では同じid属性名を複数の要素に対して設定できません。</p>
@@ -1716,18 +1714,18 @@ HTMLの<code>class</code>属性はJavaScriptの<code>class</code>構文とは無
 </code></pre>
 <p>そのため、JavaScriptで参照する要素には<code>id</code>属性を目印としてつけています。
 わかりやすくするために、JavaScriptから扱うid属性は慣習的に<code>js-</code>からはじまる名前にしています。</p>
-<h3 id="comment-todo-list"><a name="comment-todo-list" class="plugin-anchor" href="#comment-todo-list"><i class="fa fa-link" aria-hidden="true"></i></a>4. TodoアプリのメインとなるTodoリスト </h3>
+<h3 id="comment-todo-list"><a name="comment-todo-list" class="plugin-anchor" href="#comment-todo-list"><i class="fa fa-link" aria-hidden="true"></i></a>4. TodoアプリのメインとなるTodoリスト</h3>
 <p><code>js-todo-list</code>という<code>id</code>属性をつけた<code>div</code>要素が、今回のTodoアプリのメインとなるTodoリストです。
 この<code>div</code>要素の中身はJavaScriptで動的に更新されるため、HTMLでは目印となる<code>id</code>属性をつけています。</p>
 <p>初期表示時はTodoリストの中身がまだ空であるため、何も表示されていません。
 また<code>&lt;!--</code>と<code>--&gt;</code>で囲まれた範囲はHTMLのコメントであるため、表示されません。</p>
-<h3 id="comment-todo-count"><a name="comment-todo-count" class="plugin-anchor" href="#comment-todo-count"><i class="fa fa-link" aria-hidden="true"></i></a>5. Todoアイテム数の表示 </h3>
+<h3 id="comment-todo-count"><a name="comment-todo-count" class="plugin-anchor" href="#comment-todo-count"><i class="fa fa-link" aria-hidden="true"></i></a>5. Todoアイテム数の表示</h3>
 <p><code>js-todo-count</code>という<code>id</code>属性をつけた<code>span</code>要素は、現在のTodoリストのアイテム数を表示します。
 初期表示時はTodoリストが空であるため0個となりますが、Todoアイテムを追加や削除する際には合わせて更新する必要があります。</p>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>このセクションではHTMLでアプリの構造を定義し、CSSでアプリのスタイルを定義しました。
 次のセクションではJavaScriptモジュールを作成していき、現在は空であるTodoリストを更新していきます。</p>
-<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト </h2>
+<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト</h2>
 <ul>
 <li>実装するTodoアプリの構成要素を理解した</li>
 <li>HTML、CSS、JavaScriptの役割の違いを理解した</li>
@@ -1737,8 +1735,7 @@ HTMLの<code>class</code>属性はJavaScriptの<code>class</code>構文とは無
 <ul>
 <li><a href="https://jsprimer.net/use-case/todoapp/app-structure/todo-html/" target="_blank">https://jsprimer.net/use-case/todoapp/app-structure/todo-html/</a></li>
 </ul>
-<!-- sandpack:{"files":{"/src/App.js":{"code":"console.log(\"App.js: loaded\");\nexport class App {\n    constructor() {\n        console.log(\"App initialized\");\n    }\n}\n"},"/index.js":{"code":"import { App } from \"./src/App.js\";\nconst app = new App();\n"},"/src/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true},"/index.html":{"active":true,"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Todo App</title>\n    \\u003c\\u0021\\u002d\\u002d 1. CSSファイルを読み込み \\u002d\\u002d\\u003e\n    <link\n      href=\"https://jsprimer.net/use-case/todoapp/final/final/index.css\"\n      rel=\"stylesheet\"\n    />\n  </head>\n  <body>\n    \\u003c\\u0021\\u002d\\u002d 2. class属性をCSSのために指定 \\u002d\\u002d\\u003e\n    <div class=\"todoapp\">\n      \\u003c\\u0021\\u002d\\u002d 3. id属性をJavaScriptのために指定 \\u002d\\u002d\\u003e\n      <form id=\"js-form\">\n        <input\n          id=\"js-form-input\"\n          class=\"new-todo\"\n          type=\"text\"\n          placeholder=\"What need to be done?\"\n          autocomplete=\"off\"\n        />\n      </form>\n      \\u003c\\u0021\\u002d\\u002d 4. TodoアプリのメインとなるTodoリスト \\u002d\\u002d\\u003e\n      <div id=\"js-todo-list\" class=\"todo-list\">\n        \\u003c\\u0021\\u002d\\u002d 動的に更新されるTodoリスト \\u002d\\u002d\\u003e\n      </div>\n      <footer class=\"footer\">\n        \\u003c\\u0021\\u002d\\u002d 5. Todoアイテム数の表示 \\u002d\\u002d\\u003e\n        <span id=\"js-todo-count\">Todoアイテム数: 0</span>\n      </footer>\n    </div>\n    <script src=\"./index.js\" type=\"module\"></script>\n  </body>\n</html>\n"}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":true,"showConsoleButton":true,"externalResources":["https://jsprimer.net/use-case/todoapp/final/final/index.css"]},"honkitSettings":{"isOpen":true,"hideExitButton":true}} -->
-</body></html>
+<!-- sandpack:{"files":{"/src/App.js":{"code":"console.log(\"App.js: loaded\");\nexport class App {\n    constructor() {\n        console.log(\"App initialized\");\n    }\n}\n"},"/index.js":{"code":"import { App } from \"./src/App.js\";\nconst app = new App();\n"},"/src/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true},"/index.html":{"active":true,"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Todo App</title>\n    \\u003c\\u0021\\u002d\\u002d 1. CSSファイルを読み込み \\u002d\\u002d\\u003e\n    <link\n      href=\"https://jsprimer.net/use-case/todoapp/final/final/index.css\"\n      rel=\"stylesheet\"\n    />\n  </head>\n  <body>\n    \\u003c\\u0021\\u002d\\u002d 2. class属性をCSSのために指定 \\u002d\\u002d\\u003e\n    <div class=\"todoapp\">\n      \\u003c\\u0021\\u002d\\u002d 3. id属性をJavaScriptのために指定 \\u002d\\u002d\\u003e\n      <form id=\"js-form\">\n        <input\n          id=\"js-form-input\"\n          class=\"new-todo\"\n          type=\"text\"\n          placeholder=\"What need to be done?\"\n          autocomplete=\"off\"\n        />\n      </form>\n      \\u003c\\u0021\\u002d\\u002d 4. TodoアプリのメインとなるTodoリスト \\u002d\\u002d\\u003e\n      <div id=\"js-todo-list\" class=\"todo-list\">\n        \\u003c\\u0021\\u002d\\u002d 動的に更新されるTodoリスト \\u002d\\u002d\\u003e\n      </div>\n      <footer class=\"footer\">\n        \\u003c\\u0021\\u002d\\u002d 5. Todoアイテム数の表示 \\u002d\\u002d\\u003e\n        <span id=\"js-todo-count\">Todoアイテム数: 0</span>\n      </footer>\n    </div>\n    <script src=\"./index.js\" type=\"module\"></script>\n  </body>\n</html>\n"}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":true,"showConsoleButton":true,"externalResources":["https://jsprimer.net/use-case/todoapp/final/final/index.css"]},"honkitSettings":{"isOpen":true,"hideExitButton":true}} --></body></html>
                                 
 
                                 </section>
@@ -1768,7 +1765,7 @@ HTMLの<code>class</code>属性はJavaScriptの<code>class</code>構文とは無
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"これから実装するTodoアプリの機能と構成要素を見ていきます。","sponsors":[],"title":"アプリの構成要素","level":"1.4.4.2","depth":3,"next":{"title":"Todoアイテムの追加を実装する","level":"1.4.4.3","depth":3,"path":"use-case/todoapp/form-event/README.md","ref":"./use-case/todoapp/form-event/README.md","articles":[]},"previous":{"title":"エントリーポイント","level":"1.4.4.1","depth":3,"path":"use-case/todoapp/entrypoint/README.md","ref":"./use-case/todoapp/entrypoint/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/todoapp/app-structure/README.md","mtime":"2026-11-22T12:00:03.755Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"これから実装するTodoアプリの機能と構成要素を見ていきます。","sponsors":[],"title":"アプリの構成要素","level":"1.4.4.2","depth":3,"next":{"title":"Todoアイテムの追加を実装する","level":"1.4.4.3","depth":3,"path":"use-case/todoapp/form-event/README.md","ref":"./use-case/todoapp/form-event/README.md","articles":[]},"previous":{"title":"エントリーポイント","level":"1.4.4.1","depth":3,"path":"use-case/todoapp/entrypoint/README.md","ref":"./use-case/todoapp/entrypoint/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/todoapp/app-structure/README.md","mtime":"2026-11-29T12:23:09.363Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../../..","book":{"language":""}}</script>
 </div>
 
         

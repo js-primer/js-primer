@@ -6,7 +6,7 @@
         <title>文字列 · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="文字列リテラルを使った文字列の作成から検索や置換など基本的な文字列操作について紹介します。また正規表現と組み合わせた文字列操作やタグ付きテンプレート関数を使ったテンプレート処理などについても紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,19 +1596,18 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="string"><a name="string" class="plugin-anchor" href="#string"><i class="fa fa-link" aria-hidden="true"></i></a>文字列 </h1>
+                                <html><head></head><body><h1 id="string"><a name="string" class="plugin-anchor" href="#string"><i class="fa fa-link" aria-hidden="true"></i></a>文字列</h1>
 <p>この章ではJavaScriptにおける文字列について学んでいきます。
 まずは、文字列の作成方法や文字列の操作方法について見ていきます。
 そして、文字列を編集して自由に文字列を作れるようになることがこの章の目的です。</p>
-<h2 id="create"><a name="create" class="plugin-anchor" href="#create"><i class="fa fa-link" aria-hidden="true"></i></a>文字列を作成する </h2>
+<h2 id="create"><a name="create" class="plugin-anchor" href="#create"><i class="fa fa-link" aria-hidden="true"></i></a>文字列を作成する</h2>
 <p>文字列を作成するには、文字列リテラルを利用します。
 「<a href="../data-type/">データ型とリテラル</a>」の章でも紹介しましたが、文字列リテラルには<code>"</code>（ダブルクォート）、<code>'</code>（シングルクォート）、<code>`</code>（バッククォート）の3種類があります。</p>
 <p>まずは<code>"</code>（ダブルクォート）と<code>'</code>（シングルクォート）について見ていきます。</p>
 <p><code>"</code>（ダブルクォート）と<code>'</code>（シングルクォート）に意味的な違いはありません。
 そのため、どちらを使うかは好みやプロジェクトごとのコーディング規約によって異なります。
 この書籍では、<code>"</code>（ダブルクォート）を主な文字列リテラルとして利用します。</p>
-<!-- textlint-disable eslint -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-disable eslint --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> double = <span class="hljs-string">"文字列"</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(double); <span class="hljs-comment">// =&gt; "文字列"</span>
 <span class="hljs-keyword">const</span> single = <span class="hljs-string">'文字列'</span>;
@@ -1616,11 +1615,9 @@
 <span class="hljs-comment">// どちらも同じ文字列</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(double === single);<span class="hljs-comment">// =&gt; true</span>
 </code></pre>
-<!-- textlint-disable ja-technical-writing/sentence-length -->
-<p>ES2015では、テンプレートリテラル <code>`</code>（バッククォート）が追加されました。
+<!-- textlint-disable ja-technical-writing/sentence-length --><p>ES2015では、テンプレートリテラル <code>`</code>（バッククォート）が追加されました。
 <code>`</code>（バッククォート）を利用することで文字列を作成できる点は、他の文字列リテラルと同じです。</p>
-<!-- textlint-enable ja-technical-writing/sentence-length -->
-<p>これに加えてテンプレートリテラルでは、文字列中に改行を入力できます。
+<!-- textlint-enable ja-technical-writing/sentence-length --><p>これに加えてテンプレートリテラルでは、文字列中に改行を入力できます。
 次のコードでは、テンプレートリテラルを使って複数行の文字列を見た目どおりに定義しています。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> multiline = <span class="hljs-string">`1行目
@@ -1629,15 +1626,14 @@
 <span class="hljs-comment">// \n は改行を意味する</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(multiline); <span class="hljs-comment">// =&gt; "1行目\n2行目\n3行目"</span>
 </code></pre>
-<!-- textlint-enable eslint -->
-<p>どの文字列リテラルでも共通ですが、文字列リテラルは同じ記号が対になります。
+<!-- textlint-enable eslint --><p>どの文字列リテラルでも共通ですが、文字列リテラルは同じ記号が対になります。
 そのため、文字列の中にリテラルと同じ記号が出現した場合は、<code>\</code>（バックスラッシュ）を使いエスケープする必要があります。
 次のコードでは、文字列中の<code>"</code>を<code>\"</code>のようにエスケープしています。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> str = <span class="hljs-string">"This book is \"js-primer\""</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(str); <span class="hljs-comment">// =&gt; 'This book is "js-primer"'</span>
 </code></pre>
-<h2 id="escape-sequence"><a name="escape-sequence" class="plugin-anchor" href="#escape-sequence"><i class="fa fa-link" aria-hidden="true"></i></a>エスケープシーケンス </h2>
+<h2 id="escape-sequence"><a name="escape-sequence" class="plugin-anchor" href="#escape-sequence"><i class="fa fa-link" aria-hidden="true"></i></a>エスケープシーケンス</h2>
 <p>文字列リテラル中にはそのままでは入力できない特殊な文字もあります。
 改行もそのひとつで、<code>"</code>（ダブルクォート）と<code>'</code>（シングルクォート）の文字列リテラルには改行をそのまま入力できません
 （テンプレートリテラル中には例外的に改行をそのまま入力できます）。</p>
@@ -1658,8 +1654,7 @@
 <th>意味</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td><code>\'</code></td>
 <td>シングルクォート</td>
 </tr>
@@ -1668,7 +1663,7 @@
 <td>ダブルクォート</td>
 </tr>
 <tr>
-<td><code>\` </code></td>
+<td><code>\`</code></td>
 <td>バッククォート</td>
 </tr>
 <tr>
@@ -1691,8 +1686,7 @@
 <td><code>\u{X}</code> ... <code>\u{XXXXXX}</code></td>
 <td>Code Point（<code>\u{}</code>のカッコ中にHexDigit）</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>このエスケープシーケンスを利用することで、先ほどの<code>"</code>（ダブルクォート）の中に改行（<code>\n</code>）を入力できます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// 改行を\nのエスケープシーケンスとして入力している</span>
@@ -1722,8 +1716,7 @@
 - 指定外の組み合わせもNonEscapeCharacterとして扱われ構文的には無害
 - 単純に \ がないように使われる。
 
- -->
-<h2 id="concat"><a name="concat" class="plugin-anchor" href="#concat"><i class="fa fa-link" aria-hidden="true"></i></a>文字列を結合する </h2>
+ --><h2 id="concat"><a name="concat" class="plugin-anchor" href="#concat"><i class="fa fa-link" aria-hidden="true"></i></a>文字列を結合する</h2>
 <p>文字列を結合する簡単な方法は文字列結合演算子（<code>+</code>）を使う方法です。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> str = <span class="hljs-string">"a"</span> + <span class="hljs-string">"b"</span>;
@@ -1741,7 +1734,7 @@
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> name = <span class="hljs-string">"JavaScript"</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Hello <span class="hljs-subst">${name}</span>!`</span>);<span class="hljs-comment">// =&gt; "Hello JavaScript!"</span>
 </code></pre>
-<h2 id="get-char"><a name="get-char" class="plugin-anchor" href="#get-char"><i class="fa fa-link" aria-hidden="true"></i></a>文字へのアクセス </h2>
+<h2 id="get-char"><a name="get-char" class="plugin-anchor" href="#get-char"><i class="fa fa-link" aria-hidden="true"></i></a>文字へのアクセス</h2>
 <p>文字列の特定の位置にある文字にはインデックスを指定してアクセスできます。
 これは、配列における要素へのアクセスにインデックスを指定するのと同じです。</p>
 <p>文字列では<code>文字列[インデックス]</code>のように指定した位置（インデックス）の文字へアクセスできます。
@@ -1759,19 +1752,19 @@
 <span class="hljs-comment">// 42番目の要素は存在しない</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(str[<span class="hljs-number">42</span>]); <span class="hljs-comment">// =&gt; undefined</span>
 </code></pre>
-<h3 id="string-at"><a name="string-at" class="plugin-anchor" href="#string-at"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2022] <code>String.prototype.at</code> </h3>
+<h3 id="string-at"><a name="string-at" class="plugin-anchor" href="#string-at"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2022] <code>String.prototype.at</code></h3>
 <p>ES2022から<code>String.prototype.at</code>メソッドが追加されています。
 Stringの<code>at</code>メソッドは、Arrayの<code>at</code>メソッドと同じく、相対的なインデックスを渡してその位置の文字へアクセスできます。
 <code>at</code>メソッドへ<code>-1</code>のようにマイナスのインデックスを渡した場合は、末尾から数えた位置の文字へアクセスできます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> str = <span class="hljs-string">"文字列"</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(str.<span class="hljs-title function_">at</span>(<span class="hljs-number">0</span>)); <span class="hljs-comment">// =&gt; "文"</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(str.<span class="hljs-title function_">at</span>(<span class="hljs-number">1</span>)); <span class="hljs-comment">// =&gt; "字"</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(str.<span class="hljs-title function_">at</span>(<span class="hljs-number">2</span>)); <span class="hljs-comment">// =&gt; "列"</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(str.<span class="hljs-title function_">at</span>(-<span class="hljs-number">1</span>)); <span class="hljs-comment">// =&gt; "列"</span>
 </code></pre>
-<h2 id="what-is-string"><a name="what-is-string" class="plugin-anchor" href="#what-is-string"><i class="fa fa-link" aria-hidden="true"></i></a>文字列とは </h2>
+<h2 id="what-is-string"><a name="what-is-string" class="plugin-anchor" href="#what-is-string"><i class="fa fa-link" aria-hidden="true"></i></a>文字列とは</h2>
 <p>今まで何気なく「文字列」という言葉を利用していましたが、ここでいう文字列とはどのようなものでしょうか？　コンピュータのメモリ上に文字列の「ア」といった文字をそのまま保存できないため、0と1からなるビット列へ変換する必要があります。
 この文字からビット列へ変換することを符号化（エンコード）と呼びます。</p>
 <p>一方で、変換後のビット列が何の文字なのかを管理する表が必要になります。
@@ -1800,8 +1793,7 @@ Unicodeはすべての文字に対してID（Code Point）を振ることを目�
 <th>F</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>30A0</td>
 <td>゠</td>
 <td>ァ</td>
@@ -1858,16 +1850,14 @@ Unicodeはすべての文字に対してID（Code Point）を振ることを目�
 <td>ノ</td>
 <td>ハ</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>JavaScript（ECMAScript）は文字コードとしてUnicodeを採用し、文字をエンコードする方式としてUTF-16を採用しています。
 UTF-16とは、それぞれの文字を16ビットのビット列に変換するエンコード方式です。
 Unicodeでは1文字を表すのに使う最小限のビットの組み合わせを<strong>Code Unit</strong>（符号単位）と呼び、UTF-16では各Code Unitのサイズが16ビット（2バイト）です。</p>
 <!--
 - 用語集: http://unicode.org/glossary/
 - 比較表: http://unicode.org/faq/utf_bom.html#gen6
- -->
-<p>次のコードは、文字列を構成するCode Unitをhex値（16進数）にして表示する例です。
+ --><p>次のコードは、文字列を構成するCode Unitをhex値（16進数）にして表示する例です。
 Stringの<code>charCodeAt</code>メソッドは、文字列の指定インデックスのCode Unitを整数として返します。
 そのCode Unitの整数値をNumberの<code>toString</code>メソッドでhex値（16進数）にしています。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -1899,8 +1889,7 @@ Stringの<code>charCodeAt</code>メソッドは、文字列の指定インデッ
 <th>2</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>文字列</td>
 <td>ア</td>
 <td>オ</td>
@@ -1912,15 +1901,14 @@ Stringの<code>charCodeAt</code>メソッドは、文字列の指定インデッ
 <td>0x30AA</td>
 <td>0x30A4</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>このように、JavaScriptにおける文字列は16ビットのCode Unitが順番に並んだものとして内部的に管理されています。
 これは、ECMAScriptの内部表現としてUTF-16を採用しているだけで、JavaScriptファイル（ソースコードを書いたファイル）のエンコーディングとは関係ありません。そのため、JavaScriptファイル自体のエンコードは、UTF-16以外の文字コードであっても問題ありません。</p>
 <p>UTF-16を利用していることはJavaScriptの内部的な表現であるため、気にする必要がないようにも思えます。
 しかし、このJavaScriptがUTF-16を利用していることは、これから見ていくStringのAPIにも影響しています。
 このUTF-16と文字列については、次の章である「<a href="../string-unicode/">文字列とUnicode</a>」で詳しく見ていきます。</p>
 <p>ここでは、「JavaScriptの文字列の各要素はUTF-16のCode Unitで構成されている」ということだけを覚えておけば問題ありません。</p>
-<h2 id="split-join"><a name="split-join" class="plugin-anchor" href="#split-join"><i class="fa fa-link" aria-hidden="true"></i></a>文字列の分解と結合 </h2>
+<h2 id="split-join"><a name="split-join" class="plugin-anchor" href="#split-join"><i class="fa fa-link" aria-hidden="true"></i></a>文字列の分解と結合</h2>
 <p>文字列を配列へ分解するにはStringの<code>split</code>メソッドを利用できます。
 一方、配列の要素を結合して文字列にするにはArrayの<code>join</code>メソッドを利用できます。</p>
 <p>この２つはよく組み合わせて利用されるため、合わせて見ていきます。</p>
@@ -1948,7 +1936,7 @@ Arrayの<code>join</code>メソッドの第一引数には区切り文字を指�
 <span class="hljs-keyword">const</span> strings = str.<span class="hljs-title function_">split</span>(<span class="hljs-regexp">/\s+/</span>);
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(strings); <span class="hljs-comment">// =&gt; ["a", "b", "c", "d"]</span>
 </code></pre>
-<h2 id="length"><a name="length" class="plugin-anchor" href="#length"><i class="fa fa-link" aria-hidden="true"></i></a>文字列の長さ </h2>
+<h2 id="length"><a name="length" class="plugin-anchor" href="#length"><i class="fa fa-link" aria-hidden="true"></i></a>文字列の長さ</h2>
 <p>Stringの<code>length</code>プロパティは文字列の要素数を返します。
 文字列の構成要素はCode Unitであるため、<code>length</code>プロパティはCode Unitの個数を返します。</p>
 <p>次の文字列は3つの要素（Code Unit）が並んだものであるため、<code>length</code>プロパティは<code>3</code>を返します。</p>
@@ -1959,7 +1947,7 @@ Arrayの<code>join</code>メソッドの第一引数には区切り文字を指�
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">""</span>.<span class="hljs-property">length</span>); <span class="hljs-comment">// =&gt; 0</span>
 </code></pre>
-<h2 id="compare"><a name="compare" class="plugin-anchor" href="#compare"><i class="fa fa-link" aria-hidden="true"></i></a>文字列の比較 </h2>
+<h2 id="compare"><a name="compare" class="plugin-anchor" href="#compare"><i class="fa fa-link" aria-hidden="true"></i></a>文字列の比較</h2>
 <p>文字列の比較には<code>===</code>（厳密比較演算子）を利用します。
 次の条件を満たしていれば同じ文字列となります。</p>
 <ul>
@@ -1993,15 +1981,13 @@ Arrayの<code>join</code>メソッドの第一引数には区切り文字を指�
 文字の順番は国や言語によっても異なるため、国際化（Internationalization）に関する知識も必要です。</p>
 <p>JavaScriptにおいても、<a href="https://www.ecma-international.org/publications-and-standards/standards/ecma-402/" title="Standard ECMA-402" target="_blank">ECMA-402</a>というECMAScriptと関連する別の仕様として国際化についての取り決めがされています。
 この国際化に関するAPIを定義した<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl" target="_blank">Intl</a>というビルトインオブジェクトもありますが、このAPIについての詳細は省略します。</p>
-<h2 id="slice"><a name="slice" class="plugin-anchor" href="#slice"><i class="fa fa-link" aria-hidden="true"></i></a>文字列の一部を取得 </h2>
+<h2 id="slice"><a name="slice" class="plugin-anchor" href="#slice"><i class="fa fa-link" aria-hidden="true"></i></a>文字列の一部を取得</h2>
 <p>文字列からその一部を取り出したい場合には、Stringの<code>slice</code>メソッドや<code>substring</code>メソッドが利用できます。</p>
 <p><code>slice</code>メソッドについては、すでに配列で学んでいますが、基本的な動作は文字列でも同様です。
 まずは<code>slice</code>メソッドについて見ていきます。</p>
-<!-- textlint-disable ja-technical-writing/max-ten -->
-<p>Stringの<code>slice</code>メソッドは、第一引数の開始位置から第二引数の終了位置（終了位置の要素は含まない）までの範囲を取り出した新しい文字列を返します。
+<!-- textlint-disable ja-technical-writing/max-ten --><p>Stringの<code>slice</code>メソッドは、第一引数の開始位置から第二引数の終了位置（終了位置の要素は含まない）までの範囲を取り出した新しい文字列を返します。
 第二引数は省略でき、省略した場合は文字列の末尾まで含んだ新しい文字列を返します。</p>
-<!-- textlint-enable ja-technical-writing/max-ten -->
-<p>位置にマイナスの値を指定した場合は文字列の末尾から数えた位置となります。
+<!-- textlint-enable ja-technical-writing/max-ten --><p>位置にマイナスの値を指定した場合は文字列の末尾から数えた位置となります。
 また、第一引数の位置が第二引数の位置より大きい場合、常に空の文字列を返します。</p>
 <p>そのため、メソッドの引数の扱い方は<a href="../array/#slice">配列の<code>slice</code>メソッド</a>と同様です。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2044,7 +2030,7 @@ Arrayの<code>join</code>メソッドの第一引数には区切り文字を指�
 </code></pre>
 <p>また、配列とは異なりプリミティブ型の値である文字列は、<code>slice</code>メソッドと<code>substring</code>メソッド共に非破壊的です。
 機能的な違いがほとんどないため、どちらを利用するかは好みの問題となるでしょう。</p>
-<h2 id="search"><a name="search" class="plugin-anchor" href="#search"><i class="fa fa-link" aria-hidden="true"></i></a>文字列の検索 </h2>
+<h2 id="search"><a name="search" class="plugin-anchor" href="#search"><i class="fa fa-link" aria-hidden="true"></i></a>文字列の検索</h2>
 <p>文字列の検索方法として、大きく分けて文字列による検索と正規表現による検索があります。</p>
 <p>指定した文字列が文字列中に含まれているかを検索する方法として、Stringメソッドには取得したい結果ごとにメソッドが用意されています。
 ここでは、次の3種類の結果を取得する方法について文字列と正規表現それぞれの検索方法を見ていきます。</p>
@@ -2055,10 +2041,9 @@ Arrayの<code>join</code>メソッドの第一引数には区切り文字を指�
 </ul>
 <!-- Note: 検索はある目的を持って探すこと、探索は目的外の有益な情報も探すことを含んでいる -->
 <!-- ここでは目的が決まっているので"検索" -->
-<!-- http://www.st38.net/chigaino-zatugaku/z0174.html -->
-<h3 id="search-by-string"><a name="search-by-string" class="plugin-anchor" href="#search-by-string"><i class="fa fa-link" aria-hidden="true"></i></a>文字列による検索 </h3>
+<!-- http://www.st38.net/chigaino-zatugaku/z0174.html --><h3 id="search-by-string"><a name="search-by-string" class="plugin-anchor" href="#search-by-string"><i class="fa fa-link" aria-hidden="true"></i></a>文字列による検索</h3>
 <p><code>String</code>オブジェクトには、指定した文字列で検索するメソッドが用意されています。</p>
-<h4 id="search-index-by-string"><a name="search-index-by-string" class="plugin-anchor" href="#search-index-by-string"><i class="fa fa-link" aria-hidden="true"></i></a>文字列によるインデックスの取得 </h4>
+<h4 id="search-index-by-string"><a name="search-index-by-string" class="plugin-anchor" href="#search-index-by-string"><i class="fa fa-link" aria-hidden="true"></i></a>文字列によるインデックスの取得</h4>
 <p>Stringの<code>indexOf</code>メソッドと<code>lastIndexOf</code>メソッドは、指定した文字列で検索し、その文字列が最初に現れたインデックスを返します。
 これらは配列のArrayの<code>indexOf</code>メソッドと同じで、厳密等価演算子（<code>===</code>）で文字列を検索します。
 一致する文字列がない場合は<code>-1</code>を返します。</p>
@@ -2078,7 +2063,7 @@ Arrayの<code>join</code>メソッドの第一引数には区切り文字を指�
 <span class="hljs-comment">// 指定した文字列が見つからない場合は -1 を返す</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(str.<span class="hljs-title function_">indexOf</span>(<span class="hljs-string">"未知のキーワード"</span>)); <span class="hljs-comment">// =&gt; -1</span>
 </code></pre>
-<h3 id="match-by-string"><a name="match-by-string" class="plugin-anchor" href="#match-by-string"><i class="fa fa-link" aria-hidden="true"></i></a>文字列にマッチした文字列の取得 </h3>
+<h3 id="match-by-string"><a name="match-by-string" class="plugin-anchor" href="#match-by-string"><i class="fa fa-link" aria-hidden="true"></i></a>文字列にマッチした文字列の取得</h3>
 <p>文字列を検索してマッチした文字列は、検索文字列そのものになるので自明です。</p>
 <p>次のコードでは<code>"Script"</code>という文字列で検索していますが、その検索文字列にマッチする文字列はもちろん<code>"Script"</code>になります。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2091,7 +2076,7 @@ Arrayの<code>join</code>メソッドの第一引数には区切り文字を指�
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`<span class="hljs-subst">${searchWord}</span>は見つかりませんでした`</span>);
 }
 </code></pre>
-<h4 id="test-by-string"><a name="test-by-string" class="plugin-anchor" href="#test-by-string"><i class="fa fa-link" aria-hidden="true"></i></a>真偽値の取得 </h4>
+<h4 id="test-by-string"><a name="test-by-string" class="plugin-anchor" href="#test-by-string"><i class="fa fa-link" aria-hidden="true"></i></a>真偽値の取得</h4>
 <p>「文字列」に「検索文字列」が含まれているかを検索する方法がいくつか用意されています。
 次の3つのメソッドはES2015で導入されました。</p>
 <ul>
@@ -2113,9 +2098,8 @@ Arrayの<code>join</code>メソッドの第一引数には区切り文字を指�
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(str.<span class="hljs-title function_">includes</span>(<span class="hljs-string">"にわ"</span>)); <span class="hljs-comment">// =&gt; true</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(str.<span class="hljs-title function_">includes</span>(<span class="hljs-string">"いる"</span>)); <span class="hljs-comment">// =&gt; true</span>
 </code></pre>
-<h2 id="regexp-object"><a name="regexp-object" class="plugin-anchor" href="#regexp-object"><i class="fa fa-link" aria-hidden="true"></i></a>正規表現オブジェクト </h2>
-<!-- パターンと正規表現オブジェクトの用語については https://github.com/js-primer/js-primer/issues/21#issuecomment-293502813 -->
-<p>文字列による検索では、固定の文字列にマッチするものしか検索できません。
+<h2 id="regexp-object"><a name="regexp-object" class="plugin-anchor" href="#regexp-object"><i class="fa fa-link" aria-hidden="true"></i></a>正規表現オブジェクト</h2>
+<!-- パターンと正規表現オブジェクトの用語については https://github.com/js-primer/js-primer/issues/21#issuecomment-293502813 --><p>文字列による検索では、固定の文字列にマッチするものしか検索できません。
 一方で正規表現による検索では、あるパターン（規則性）にマッチするという柔軟な検索ができます。</p>
 <p>正規表現は正規表現オブジェクト（<code>RegExp</code>オブジェクト）として表現されます。
 正規表現オブジェクトはマッチする範囲を決める<code>パターン</code>と正規表現の検索モードを指定する<code>フラグ</code>の2つで構成されます。</p>
@@ -2127,10 +2111,10 @@ Arrayの<code>join</code>メソッドの第一引数には区切り文字を指�
 <span class="hljs-comment">// `RegExp`コンストラクタで正規表現オブジェクトを作成</span>
 <span class="hljs-keyword">const</span> patternB = <span class="hljs-keyword">new</span> <span class="hljs-title class_">RegExp</span>(<span class="hljs-string">"パターン文字列"</span>, <span class="hljs-string">"フラグ"</span>);
 </code></pre>
-<!-- textlint-enable eslint -->
-<p>正規表現のパターン内では、次の文字は<strong>特殊文字</strong>と呼ばれ、特別な意味を持ちます。</p>
+<!-- textlint-enable eslint --><p>正規表現のパターン内では、次の文字は<strong>特殊文字</strong>と呼ばれ、特別な意味を持ちます。</p>
 <pre><code>\ ^ $ . * + ? ( ) [ ] { } |
-</code></pre><p>たとえば、<code>+</code>は1回以上の繰り返しを意味する特殊文字です。</p>
+</code></pre>
+<p>たとえば、<code>+</code>は1回以上の繰り返しを意味する特殊文字です。</p>
 <p>次のコードでは、<code>+</code>という1回以上の繰り返しを意味する特殊文字を使い、<code>a</code>が1回以上連続する文字列にマッチする正規表現オブジェクトを作成しています。</p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> pattern = <span class="hljs-regexp">/a+/</span>;
 </code></pre>
@@ -2143,15 +2127,13 @@ Arrayの<code>join</code>メソッドの第一引数には区切り文字を指�
 <p>正規表現では、特殊文字をそのまま文字として扱いたい場合は、バックスラッシュ（<code>\</code>）でエスケープする必要があります。</p>
 <p>たとえば、<code>+</code>という特殊文字をそのまま文字として扱いたい場合は、<code>\+</code>のようにバックスラッシュでエスケープします。</p>
 <p>また、ES2025では、<code>RegExp.escape</code>メソッドが追加され、正規表現の特殊文字を安全にエスケープできます。<code>RegExp.escape</code>メソッドを使うことで、文字列の中に正規表現として意味を持つ特殊文字が含まれていても、自動的にエスケープできます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2025" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2025" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> escaped = <span class="hljs-title class_">RegExp</span>.<span class="hljs-built_in">escape</span>(<span class="hljs-string">"+"</span>);
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(escaped); <span class="hljs-comment">// \+</span>
 </code></pre>
-<!-- "\\+" と書きたいけど、見た目が微妙なので\+にしている -->
-<h3 id="difference-regexp-literal-regexp-constructor"><a name="difference-regexp-literal-regexp-constructor" class="plugin-anchor" href="#difference-regexp-literal-regexp-constructor"><i class="fa fa-link" aria-hidden="true"></i></a>正規表現リテラルと<code>RegExp</code>コンストラクタの違い </h3>
-<!-- 評価とコンパイルは仕様から来てる用語 https://tc39.es/ecma262/#sec-pattern -->
-<p>正規表現リテラルと<code>RegExp</code>コンストラクタの違いとして、正規表現のパターンが評価されるタイミングの違いがあります。
+<!-- "\\+" と書きたいけど、見た目が微妙なので\+にしている --><h3 id="difference-regexp-literal-regexp-constructor"><a name="difference-regexp-literal-regexp-constructor" class="plugin-anchor" href="#difference-regexp-literal-regexp-constructor"><i class="fa fa-link" aria-hidden="true"></i></a>正規表現リテラルと<code>RegExp</code>コンストラクタの違い</h3>
+<!-- 評価とコンパイルは仕様から来てる用語 https://tc39.es/ecma262/#sec-pattern --><p>正規表現リテラルと<code>RegExp</code>コンストラクタの違いとして、正規表現のパターンが評価されるタイミングの違いがあります。
 正規表現リテラルは、ソースコードをロード（パース）した段階で正規表現のパターンが評価されます。
 一方で、<code>RegExp</code>コンストラクタでは通常の関数と同じように、<code>RegExp</code>コンストラクタを呼び出すまで正規表現のパターンは評価されません。</p>
 <p>単独の<code>[</code>という不正なパターンである正規表現を例に、評価されているタイミングの違いを見てみます。
@@ -2201,9 +2183,9 @@ Arrayの<code>join</code>メソッドの第一引数には区切り文字を指�
 <p>このように、<code>RegExp</code>コンストラクタは文字列から正規表現オブジェクトを作成できますが、特殊文字のエスケープが必要となります。
 そのため、正規表現リテラルで表現できる場合は、リテラルを利用したほうが簡潔でパフォーマンスもよいです。
 正規表現のパターンに変数を利用する場合などは、<code>RegExp</code>コンストラクタを利用します。</p>
-<h3 id="search-by-regexp"><a name="search-by-regexp" class="plugin-anchor" href="#search-by-regexp"><i class="fa fa-link" aria-hidden="true"></i></a>正規表現による検索 </h3>
+<h3 id="search-by-regexp"><a name="search-by-regexp" class="plugin-anchor" href="#search-by-regexp"><i class="fa fa-link" aria-hidden="true"></i></a>正規表現による検索</h3>
 <p>正規表現による検索は、正規表現オブジェクトと対応した<code>String</code>オブジェクトまたは<code>RegExp</code>オブジェクトのメソッドを利用します。</p>
-<h4 id="search-index-by-regexp"><a name="search-index-by-regexp" class="plugin-anchor" href="#search-index-by-regexp"><i class="fa fa-link" aria-hidden="true"></i></a>正規表現によるインデックスの取得 </h4>
+<h4 id="search-index-by-regexp"><a name="search-index-by-regexp" class="plugin-anchor" href="#search-index-by-regexp"><i class="fa fa-link" aria-hidden="true"></i></a>正規表現によるインデックスの取得</h4>
 <p>Stringの<code>indexOf</code>メソッドの正規表現版ともいえるStringの<code>search</code>メソッドがあります。
 <code>search</code>メソッドは正規表現のパターンにマッチした箇所のインデックスを返し、マッチする文字列がない場合は<code>-1</code>を返します。</p>
 <ul>
@@ -2217,7 +2199,7 @@ Arrayの<code>join</code>メソッドの第一引数には区切り文字を指�
 <span class="hljs-keyword">const</span> searchPattern = <span class="hljs-regexp">/\d{3}/</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(str.<span class="hljs-title function_">search</span>(searchPattern)); <span class="hljs-comment">// =&gt; 3</span>
 </code></pre>
-<h4 id="match-by-regexp"><a name="match-by-regexp" class="plugin-anchor" href="#match-by-regexp"><i class="fa fa-link" aria-hidden="true"></i></a>正規表現によるマッチした文字列の取得 </h4>
+<h4 id="match-by-regexp"><a name="match-by-regexp" class="plugin-anchor" href="#match-by-regexp"><i class="fa fa-link" aria-hidden="true"></i></a>正規表現によるマッチした文字列の取得</h4>
 <p>文字列による検索では、検索した文字列そのものがマッチした文字列になります。
 しかし、<code>search</code>メソッドの正規表現による検索は、正規表現パターンによる検索であるため、検索してマッチした文字列の長さは固定ではありません。
 つまり、次のようにStringの<code>search</code>メソッドでマッチしたインデックスのみを取得しても、実際にマッチした文字列がわかりません。</p>
@@ -2231,7 +2213,7 @@ str.<span class="hljs-title function_">slice</span>(index, index + マッチし�
 </code></pre>
 <p>そのため、マッチした文字列を取得するStringの<code>match</code>メソッドと<code>matchAll</code>メソッドが用意されています。
 また、これらのメソッドは正規表現のマッチを文字列の最後まで繰り返す<code>g</code>フラグ（globalの略称）によって挙動が変わります。</p>
-<h5 id="match"><a name="match" class="plugin-anchor" href="#match"><i class="fa fa-link" aria-hidden="true"></i></a>マッチした文字列の取得 </h5>
+<h5 id="match"><a name="match" class="plugin-anchor" href="#match"><i class="fa fa-link" aria-hidden="true"></i></a>マッチした文字列の取得</h5>
 <p>まずは、マッチした文字列を取得するStringの<code>match</code>メソッドから見ていきます。
 <code>match</code>メソッドは、正規表現の<code>/パターン/</code>が<code>"文字列"</code>にマッチすると、マッチした文字列に関する情報を返すメソッドです。</p>
 <pre><code class="lang-js"><span class="hljs-string">"文字列"</span>.<span class="hljs-title function_">match</span>(<span class="hljs-regexp">/パターン/</span>);
@@ -2286,14 +2268,13 @@ str.<span class="hljs-title function_">slice</span>(index, index + マッチし�
 RegExp.prototype.match globalがtrueの場合はプロパティがないただの配列を返す
 https://tc39.es/ecma262/#sec-regexp.prototype-@@match
 RegExp.prototype.match globalがfalseの場合はString.prototype.execと同じ
- -->
-<p>ES2020では、正規表現の<code>g</code>フラグを使った繰り返しマッチする場合においても、それぞれマッチした文字列ごとの情報を得るためのStringの<code>matchAll</code>が追加されています。
+ --><p>ES2020では、正規表現の<code>g</code>フラグを使った繰り返しマッチする場合においても、それぞれマッチした文字列ごとの情報を得るためのStringの<code>matchAll</code>が追加されています。
 <code>matchAll</code>メソッドは、マッチした結果をIteratorで返します。</p>
 <p>次のコードでは、<code>matchAll</code>メソッドでアルファベットにマッチする結果のIteratorオブジェクトを取得しています。
 Iteratorオブジェクトは<code>for...of</code>構文で反復処理すると、Iteratorから値を1つずつ取り出して処理できます（詳細は「<a href="../loop/">ループと反復処理</a>」の章を参照）。
 このときの反復処理で取得できる値は、それぞれのマッチした文字列と<code>index</code>と<code>input</code>プロパティを持つ特殊な配列となります。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": 2020 } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": 2020 } -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> str = <span class="hljs-string">"ABC あいう DE えお"</span>;
 <span class="hljs-keyword">const</span> alphabetsPattern = <span class="hljs-regexp">/[a-zA-Z]+/g</span>;
 <span class="hljs-comment">// matchAllはIteratorを返す</span>
@@ -2308,7 +2289,7 @@ Iteratorオブジェクトは<code>for...of</code>構文で反復処理すると
 </code></pre>
 <p>そのため、正規表現の<code>g</code>フラグを使った繰り返しマッチを行う場合には、<code>match</code>メソッドではなく<code>matchAll</code>メソッドを利用します。
 また、<code>matchAll</code>メソッドは<code>g</code>フラグなしの正規表現はサポートしていないため、<code>g</code>フラグなしの正規表現を渡した場合は例外が発生します。</p>
-<h4 id="match-capture-by-regexp"><a name="match-capture-by-regexp" class="plugin-anchor" href="#match-capture-by-regexp"><i class="fa fa-link" aria-hidden="true"></i></a>マッチした文字列の一部を取得 </h4>
+<h4 id="match-capture-by-regexp"><a name="match-capture-by-regexp" class="plugin-anchor" href="#match-capture-by-regexp"><i class="fa fa-link" aria-hidden="true"></i></a>マッチした文字列の一部を取得</h4>
 <p>Stringの<code>match</code>メソッドと<code>matchAll</code>メソッドは、どちらも正規表現のキャプチャリングに対応しています。
 キャプチャリングとは、正規表現中で<code>/パターン1(パターン2)/</code>のようにカッコで囲んだ部分を取り出すことです。
 このキャプチャリングによって、正規表現でマッチした一部分だけを取り出せます。</p>
@@ -2333,8 +2314,8 @@ Stringの<code>match</code>メソッドとキャプチャリングによって�
 先ほども紹介したように、<code>match</code>メソッドは繰り返しマッチした場合に、それぞれ個別のマッチした情報を取得できないためです。</p>
 <p>次のコードでは、<code>ES数字</code>の数字(<code>\d+</code>)にマッチする部分を取り出しています。
 <code>matchAll</code>の返り値であるIteratorを反復処理することで、それぞれマッチしたキャプチャを取り出しています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": 2020 } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": 2020 } -->
 <pre><code class="lang-js"><span class="hljs-comment">// "ES(数字+)"にマッチするが、欲しい文字列は数字の部分のみ</span>
 <span class="hljs-keyword">const</span> pattern = <span class="hljs-regexp">/ES(\d+)/g</span>;
 <span class="hljs-comment">// iteratorを返す</span>
@@ -2349,7 +2330,7 @@ Stringの<code>match</code>メソッドとキャプチャリングによって�
 <span class="hljs-comment">// match: "ES2016", capture1: 2016, index: 7, input: "ES2015、ES2016、ES2017"</span>
 <span class="hljs-comment">// match: "ES2017", capture1: 2017, index: 14, input: "ES2015、ES2016、ES2017"</span>
 </code></pre>
-<h4 id="regexp-exec"><a name="regexp-exec" class="plugin-anchor" href="#regexp-exec"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] RegExp.prototype.execでのString.prototype.matchAll </h4>
+<h4 id="regexp-exec"><a name="regexp-exec" class="plugin-anchor" href="#regexp-exec"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] RegExp.prototype.execでのString.prototype.matchAll</h4>
 <p>Stringの<code>matchAll</code>メソッドは、ES2020で導入されたメソッドです。
 それまでは、RegExpの<code>exec</code>メソッドというStringの<code>match</code>メソッドによく似た挙動をするメソッドを利用して、Stringの<code>matchAll</code>メソッド相当の表現を実装していました。</p>
 <p>RegExpの<code>exec</code>メソッドは、引数に文字列を受け取るメソッドです。</p>
@@ -2419,7 +2400,7 @@ Stringの<code>match</code>メソッドとキャプチャリングによって�
 RegExpの<code>exec</code>はIteratorオブジェクトという反復処理のためのオブジェクトが導入される以前からあるメソッドです。</p>
 <p>Stringの<code>matchAll</code>がIteratorを扱うわかりやすい反復処理に比べて、RegExpの<code>exec</code>メソッドは<code>while</code>文などで手動で反復処理を書く必要があるため直感的ではありません。
 そのため、Stringの<code>matchAll</code>メソッドが利用できる場合に、RegExpの<code>exec</code>メソッドを利用する必要はありません。</p>
-<h4 id="test-by-regexp"><a name="test-by-regexp" class="plugin-anchor" href="#test-by-regexp"><i class="fa fa-link" aria-hidden="true"></i></a>真偽値を取得 </h4>
+<h4 id="test-by-regexp"><a name="test-by-regexp" class="plugin-anchor" href="#test-by-regexp"><i class="fa fa-link" aria-hidden="true"></i></a>真偽値を取得</h4>
 <p>正規表現オブジェクトを使って、そのパターンにマッチするかをテストするには、RegExpの<code>test</code>メソッドを利用できます。</p>
 <p>正規表現のパターンには、パターンの位置を指定する特殊文字があります。
 そのため、「文字列による検索」で登場したメソッドは、特殊文字とRegExpの<code>test</code>メソッドで表現できます。</p>
@@ -2449,7 +2430,7 @@ RegExpの<code>exec</code>はIteratorオブジェクトという反復処理の�
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-regexp">/いる/</span>.<span class="hljs-title function_">test</span>(str)); <span class="hljs-comment">// =&gt; true</span>
 </code></pre>
 <p>そのほかにも、正規表現では繰り返しや文字の集合などを特殊文字で表現できるため柔軟な検索が可能です。</p>
-<h3 id="string-or-regexp"><a name="string-or-regexp" class="plugin-anchor" href="#string-or-regexp"><i class="fa fa-link" aria-hidden="true"></i></a>文字列と正規表現どちらを使うべきか </h3>
+<h3 id="string-or-regexp"><a name="string-or-regexp" class="plugin-anchor" href="#string-or-regexp"><i class="fa fa-link" aria-hidden="true"></i></a>文字列と正規表現どちらを使うべきか</h3>
 <p>Stringメソッドでの検索と同等のことは、正規表現でもできることがわかりました。
 Stringメソッドと正規表現で同じ結果が得られる場合はどちらを利用するのがよいでしょうか？</p>
 <p>正規表現は曖昧な検索に強く、特殊文字を使うことで柔軟な検索結果を得られます。
@@ -2476,7 +2457,7 @@ Stringメソッドの場合は、<code>/</code>からはじまり<code>/</code>�
 <p>「Stringメソッドと正規表現で同じ結果が得られる場合はどちらを利用するのがよいでしょうか？」という疑問に戻ります。
 Stringメソッドで表現できることはStringメソッドで表現し、柔軟性や曖昧な検索が必要な場合はコメントとともに正規表現を利用するという方針を推奨します。</p>
 <p>正規表現についてより詳しくは<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide/Regular_Expressions" title="正規表現 - JavaScript | MDN" target="_blank">MDNの正規表現ドキュメント</a>や、コンソールで実行しながら試せる<a href="https://regex101.com/" title="Online regex tester and debugger: PHP, PCRE, Python, Golang and JavaScript" target="_blank">regex101</a>のようなサイトを参照してください。</p>
-<h2 id="replace-delete"><a name="replace-delete" class="plugin-anchor" href="#replace-delete"><i class="fa fa-link" aria-hidden="true"></i></a>文字列の置換/削除 </h2>
+<h2 id="replace-delete"><a name="replace-delete" class="plugin-anchor" href="#replace-delete"><i class="fa fa-link" aria-hidden="true"></i></a>文字列の置換/削除</h2>
 <p>文字列の一部を置換したり削除するにはStringの<code>replace</code>メソッドを利用します。
 「<a href="../data-type/">データ型とリテラル</a>」で説明したようにプリミティブ型である文字列は不変な特性を持ちます。
 そのため、文字列から一部の文字を削除するような操作はできません。</p>
@@ -2520,8 +2501,8 @@ strict modeでない場合は、エラーも発生せず単に無視されます
 <p>Stringの<code>replace</code>と<code>g</code>フラグ付きの正規表現を使った場合との違いとして、
 Stringの<code>replaceAll</code>メソッドでは、正規表現ではなく文字列を使ってすべてを置換できます。
 そのため、正規表現では特殊な意味を持つ<code>?</code>のような文字列も検索文字列にそのまま書いて置換ができます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2025" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2025" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// 検索対象となる文字列</span>
 <span class="hljs-keyword">const</span> str = <span class="hljs-string">"???"</span>;
 <span class="hljs-comment">// replaceメソッドに文字列を指定した場合は、最初に一致したものだけが置換される</span>
@@ -2562,7 +2543,7 @@ Stringの<code>replaceAll</code>メソッドでは、正規表現ではなく文
 <span class="hljs-comment">// マッチした場合は置換した結果を返す</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">toDateJa</span>(<span class="hljs-string">"今日は2017-03-01です"</span>)); <span class="hljs-comment">// =&gt; "今日は2017年03月01日です"</span>
 </code></pre>
-<h2 id="built"><a name="built" class="plugin-anchor" href="#built"><i class="fa fa-link" aria-hidden="true"></i></a>文字列の組み立て </h2>
+<h2 id="built"><a name="built" class="plugin-anchor" href="#built"><i class="fa fa-link" aria-hidden="true"></i></a>文字列の組み立て</h2>
 <p>最後に文字列の組み立てについて見ていきましょう。
 最初に述べたようにこの章の目的は、「自由に文字列を作れるようになること」です。</p>
 <p>文字列を単純に結合したり置換することで新しい文字列を作れることがわかりました。
@@ -2573,7 +2554,8 @@ Stringの<code>replaceAll</code>メソッドでは、正規表現ではなく文
  ^^^^^   ^^^^^^^^^^^ ^^^^^^^^^^
    |          |     　　　|
  scheme      host     pathname
-</code></pre><p>これらの文字列を作成する場合は、文字列結合演算子（<code>+</code>）で単純に結合するよりも専用の関数を用意するほうが安全です。</p>
+</code></pre>
+<p>これらの文字列を作成する場合は、文字列結合演算子（<code>+</code>）で単純に結合するよりも専用の関数を用意するほうが安全です。</p>
 <p>たとえば、次のように<code>baseURL</code>と<code>pathname</code>を渡し、それらを結合したURLにあるリソースを取得する<code>getResource</code>関数があるとします。
 この<code>getResource</code>関数には、ベースURL(<code>baseURL</code>)とパス（<code>pathname</code>）を引数に渡して利用します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2627,10 +2609,10 @@ Stringの<code>replaceAll</code>メソッドでは、正規表現ではなく文
 </code></pre>
 <p>ECMAScriptの範囲ではありませんが、URLやファイルパスといった典型的なものに対してはすでに専用のものがあります。
 URLを扱うものとしてウェブ標準APIである<a href="https://developer.mozilla.org/ja/docs/Web/API/URL" title="URL - Web API インターフェイス | MDN" target="_blank">URL</a>オブジェクト、ファイルパスを扱うものとしてはNode.jsのコアモジュールである<a href="https://nodejs.org/api/path.html" title="Path | Node.js v7.9.0 Documentation" target="_blank">Path</a>モジュールなどがあります。専用の仕組みがある場合は、直接<code>+</code>演算子で結合するような文字列処理は避けるべきです。</p>
-<h3 id="tagged-template-function"><a name="tagged-template-function" class="plugin-anchor" href="#tagged-template-function"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] タグつきテンプレート関数 </h3>
+<h3 id="tagged-template-function"><a name="tagged-template-function" class="plugin-anchor" href="#tagged-template-function"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] タグつきテンプレート関数</h3>
 <p>JavaScriptでは、テンプレートとなる文字列に対して一部分だけを変更する処理を行う方法として、タグつきテンプレート関数があります。
-タグつきテンプレート関数とは、<code>関数`テンプレート` </code>という形式で記述する関数とテンプレートリテラルを合わせた表現です。
-関数の呼び出しに<code>関数(`テンプレート`)</code>ではなく、<code>関数`テンプレート` </code>という書式を使っていることに注意してください。</p>
+タグつきテンプレート関数とは、<code>関数`テンプレート`</code>という形式で記述する関数とテンプレートリテラルを合わせた表現です。
+関数の呼び出しに<code>関数(`テンプレート`)</code>ではなく、<code>関数`テンプレート`</code>という書式を使っていることに注意してください。</p>
 <p>通常の関数として呼び出した場合、関数の引数にはただの文字列が渡ってきます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">tag</span>(<span class="hljs-params">str</span>) {
@@ -2640,10 +2622,10 @@ URLを扱うものとしてウェブ標準APIである<a href="https://developer
 <span class="hljs-comment">// ()をつけて関数を呼び出す</span>
 <span class="hljs-title function_">tag</span>(<span class="hljs-string">`template <span class="hljs-subst">${<span class="hljs-number">0</span>}</span> literal <span class="hljs-subst">${<span class="hljs-number">1</span>}</span>`</span>);
 </code></pre>
-<p>しかし、<code>()</code>ではなく <code>関数`テンプレート` </code> と記述することで、<code>関数</code>が受け取る引数にはタグつきテンプレート向けの値が渡ってきます。
+<p>しかし、<code>()</code>ではなく <code>関数`テンプレート`</code> と記述することで、<code>関数</code>が受け取る引数にはタグつきテンプレート向けの値が渡ってきます。
 このとき、関数の第一引数にはテンプレートの中身が<code>${}</code>で区切られた文字列の配列、第二引数以降は<code>${}</code>の中に書いた式の評価結果が順番に渡されます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:disable --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-comment">// 呼び出し方によって受け取る引数の形式が変わる</span>
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">tag</span>(<span class="hljs-params">strings, ...values</span>) {
     <span class="hljs-comment">// stringsは文字列のパーツが${}で区切られた配列となる</span>
@@ -2654,7 +2636,7 @@ URLを扱うものとしてウェブ標準APIである<a href="https://developer
 <span class="hljs-comment">// ()をつけずにテンプレートを呼び出す</span>
 tag<span class="hljs-string">`template <span class="hljs-subst">${<span class="hljs-number">0</span>}</span> literal <span class="hljs-subst">${<span class="hljs-number">1</span>}</span>`</span>;
 </code></pre>
-<p>どちらも同じ関数ですが、<code>関数`テンプレート` </code>という書式で呼び出すと渡される引数が特殊な形になります。
+<p>どちらも同じ関数ですが、<code>関数`テンプレート`</code>という書式で呼び出すと渡される引数が特殊な形になります。
 そのため、タグつきテンプレートで利用する関数のことを<strong>タグ関数</strong>（Tag function）と呼び分けることにします。</p>
 <p>まずは引数をどう扱うかを見ていくために、タグつきテンプレートの内容をそのまま結合して返す<code>stringRaw</code>というタグ関数を実装してみます。
 Arrayの<code>reduce</code>メソッドを使うことで、テンプレートの文字列と変数を順番に結合できます（<a href="../array/#array-reduce"><code>reduce</code>メソッド</a>については「<a href="../array/">配列</a>」の章を参照）。</p>
@@ -2697,7 +2679,7 @@ Arrayの<code>reduce</code>メソッドを使うことで、テンプレート�
 </code></pre>
 <p>このようにタグつきテンプレートリテラルを使うことで、コンテキストに応じた処理をつけ加えることができます。
 この機能はJavaScript内にHTMLなどの別の言語やDSL（ドメイン固有言語）を埋め込む際に利用されることが多いです。</p>
-<h2 id="string-summary"><a name="string-summary" class="plugin-anchor" href="#string-summary"><i class="fa fa-link" aria-hidden="true"></i></a>終わりに </h2>
+<h2 id="string-summary"><a name="string-summary" class="plugin-anchor" href="#string-summary"><i class="fa fa-link" aria-hidden="true"></i></a>終わりに</h2>
 <p>この章では、JavaScriptにおける文字列(<code>String</code>オブジェクト)について紹介しました。
 文字列処理するStringメソッドにはさまざまなものがあり、正規表現と組み合わせて使うものも含まれます。</p>
 <p>正規表現は、正規表現のみで1冊の本が作れるようなJavaScript言語内にある別言語です。
@@ -2738,7 +2720,7 @@ Arrayの<code>reduce</code>メソッドを使うことで、テンプレート�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"文字列リテラルを使った文字列の作成から検索や置換など基本的な文字列操作について紹介します。また正規表現と組み合わせた文字列操作やタグ付きテンプレート関数を使ったテンプレート処理などについても紹介します。","sponsors":[],"title":"文字列","level":"1.3.15","depth":2,"next":{"title":"文字列とUnicode","level":"1.3.16","depth":2,"path":"basic/string-unicode/README.md","ref":"./basic/string-unicode/README.md","articles":[]},"previous":{"title":"配列","level":"1.3.14","depth":2,"path":"basic/array/README.md","ref":"./basic/array/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/string/README.md","mtime":"2026-11-22T12:00:03.746Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"文字列リテラルを使った文字列の作成から検索や置換など基本的な文字列操作について紹介します。また正規表現と組み合わせた文字列操作やタグ付きテンプレート関数を使ったテンプレート処理などについても紹介します。","sponsors":[],"title":"文字列","level":"1.3.15","depth":2,"next":{"title":"文字列とUnicode","level":"1.3.16","depth":2,"path":"basic/string-unicode/README.md","ref":"./basic/string-unicode/README.md","articles":[]},"previous":{"title":"配列","level":"1.3.14","depth":2,"path":"basic/array/README.md","ref":"./basic/array/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/string/README.md","mtime":"2026-11-29T12:23:09.356Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

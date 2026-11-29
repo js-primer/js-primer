@@ -6,7 +6,7 @@
         <title>非同期処理:Promise/Async Function · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptにおける非同期処理についてを紹介します。同期処理と非同期処理の違いやなぜ非同期処理が重要になるかを紹介します。非同期処理を扱うPromise、Async Functionについて紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1607,13 +1607,13 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="async-handling"><a name="async-handling" class="plugin-anchor" href="#async-handling"><i class="fa fa-link" aria-hidden="true"></i></a>非同期処理:Promise/Async Function </h1>
+                                <html><head></head><body><h1 id="async-handling"><a name="async-handling" class="plugin-anchor" href="#async-handling"><i class="fa fa-link" aria-hidden="true"></i></a>非同期処理:Promise/Async Function</h1>
 <p>この章ではJavaScriptの非同期処理について学んでいきます。
 非同期処理はJavaScriptにおけるとても重要な概念です。
 また、ブラウザやNode.jsなどのAPIには非同期処理でしか扱えないものもあるため、非同期処理を避けることはできません。
 JavaScriptには非同期処理を扱うためのPromiseというビルトインオブジェクト、さらにはAsync Functionと呼ばれる構文的なサポートがあります。</p>
 <p>この章では非同期処理とはどのようなものかという話から、非同期処理での例外処理、非同期処理の扱い方を見ていきます。</p>
-<h2 id="sync-processing"><a name="sync-processing" class="plugin-anchor" href="#sync-processing"><i class="fa fa-link" aria-hidden="true"></i></a>同期処理 </h2>
+<h2 id="sync-processing"><a name="sync-processing" class="plugin-anchor" href="#sync-processing"><i class="fa fa-link" aria-hidden="true"></i></a>同期処理</h2>
 <p>多くのプログラミング言語にはコードの評価の仕方として、<strong>同期処理</strong>（sync）と<strong>非同期処理</strong>（async）という大きな分類があります。</p>
 <p>今まで書いていたコードは<strong>同期処理</strong>と呼ばれているものです。
 同期処理ではコードを順番に処理していき、ひとつの処理が終わるまで次の処理は行いません。
@@ -1652,7 +1652,7 @@ JavaScriptには非同期処理を扱うためのPromiseというビルトイン
 そのため、メインスレッドがJavaScriptの処理で専有されると、表示が更新されなくなりフリーズしたようになります。</p>
 <p><img src="img/single-thread-tasks.png" alt="single-thread-tasks"></img></p>
 <p>先ほどの例では1秒間も処理をブロックしているため、1秒間スクロールなどの操作が効かないといった悪影響がでます。</p>
-<h2 id="async-processing"><a name="async-processing" class="plugin-anchor" href="#async-processing"><i class="fa fa-link" aria-hidden="true"></i></a>非同期処理 </h2>
+<h2 id="async-processing"><a name="async-processing" class="plugin-anchor" href="#async-processing"><i class="fa fa-link" aria-hidden="true"></i></a>非同期処理</h2>
 <p>非同期処理はコードを順番に処理していきますが、ひとつの非同期処理が終わるのを待たずに次の処理を評価します。
 つまり、非同期処理では同時に実行している処理が複数あります。</p>
 <p>JavaScriptにおいて非同期処理の代表的な関数として<code>setTimeout</code>関数があります。
@@ -1682,7 +1682,7 @@ JavaScriptには非同期処理を扱うためのPromiseというビルトイン
 </code></pre>
 <p>このように、非同期処理（<code>setTimeout</code>のコールバック関数）は、コードの見た目上の並びとは異なる順番で実行されることがわかります。</p>
 <p><img src="img/async-single-thread-tasks.png" alt="非同期処理とタイマー"></img></p>
-<h2 id="async-and-main-thread"><a name="async-and-main-thread" class="plugin-anchor" href="#async-and-main-thread"><i class="fa fa-link" aria-hidden="true"></i></a>非同期処理はメインスレッドで実行される </h2>
+<h2 id="async-and-main-thread"><a name="async-and-main-thread" class="plugin-anchor" href="#async-and-main-thread"><i class="fa fa-link" aria-hidden="true"></i></a>非同期処理はメインスレッドで実行される</h2>
 <p>メインスレッドはUIスレッドとも呼ばれ、重たいJavaScriptの同期処理はメインスレッドで実行する他の処理（画面の更新など）をブロックする問題について紹介しました。
 これは非同期処理においても同様の問題があります。なぜならJavaScriptにおける非同期処理の大部分はメインスレッドで実行されるためです。</p>
 <p>非同期処理は名前から考えるとメインスレッド以外で実行されるように見えますが、
@@ -1742,13 +1742,12 @@ JavaScriptには非同期処理を扱うためのPromiseというビルトイン
 そのため、重たい処理をWorkerに移動できるというメリットはありますが、メインスレッドとWorkerスレッドのデータのやり取りに制限があるというトレードオフの関係になります。</p>
 <p>このように、非同期処理のすべてをひとくくりにはできませんが、基本的な非同期処理（タイマーなど）はメインスレッドで実行されているという性質を知ることは大切です。JavaScriptの大部分の<strong>非同期処理</strong>は<strong>非同期的なタイミングで実行される処理</strong>であると理解しておく必要があります。
 この書籍で紹介する非同期処理のほとんどは、メインスレッドで処理を切り替えながら実行する<strong>並行処理（Concurrent）</strong>となっています。</p>
-<h2 id="async-processing-and-error-handling"><a name="async-processing-and-error-handling" class="plugin-anchor" href="#async-processing-and-error-handling"><i class="fa fa-link" aria-hidden="true"></i></a>非同期処理と例外処理 </h2>
+<h2 id="async-processing-and-error-handling"><a name="async-processing-and-error-handling" class="plugin-anchor" href="#async-processing-and-error-handling"><i class="fa fa-link" aria-hidden="true"></i></a>非同期処理と例外処理</h2>
 <p>非同期処理は処理の流れが同期処理とは異なることについて紹介しました。
 これは非同期処理における<strong>例外処理</strong>においても大きな影響を与えます。</p>
 <!-- textlint-disable -->
-<p>同期処理では、<code>try...catch</code>構文を使うことで同期的に発生した例外がキャッチできます（詳細は「<a href="../error-try-catch/">例外処理</a>」の章を参照）。
-<!-- textlint-enable --></p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<p>同期処理では、<code>try...catch</code>構文を使うことで同期的に発生した例外がキャッチできます（詳細は「<a href="../error-try-catch/">例外処理</a>」の章を参照）。</p>
+<!-- textlint-enable --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">try</span> {
     <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">"同期的なエラー"</span>);
 } <span class="hljs-keyword">catch</span> (error) {
@@ -1759,8 +1758,8 @@ JavaScriptには非同期処理を扱うためのPromiseというビルトイン
 <p>非同期処理では、<code>try...catch</code>構文を使っても非同期的に発生した例外をキャッチできません。
 次のコードでは、10ミリ秒後に非同期的なエラーを発生させています。
 しかし、<code>try...catch</code>構文では次のような非同期エラーをキャッチできません。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:disable --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">try</span> {
     <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> {
         <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">"非同期的なエラー"</span>);
@@ -1774,8 +1773,8 @@ JavaScriptには非同期処理を扱うためのPromiseというビルトイン
 しかし、<code>setTimeout</code>関数で登録されたコールバック関数が実際に実行されて例外を投げるのは、すべての同期処理が終わった後となります。
 つまり、<code>try</code>ブロックで例外が発生しうるとマークした<strong>範囲外</strong>で例外が発生します。</p>
 <p>そのため、<code>setTimeout</code>関数のコールバック関数における例外は、次のようにコールバック関数内で同期的なエラーとしてキャッチする必要があります。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:disable --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-comment">// 非同期処理の外</span>
 <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> {
     <span class="hljs-comment">// 非同期処理の中</span>
@@ -1796,7 +1795,7 @@ JavaScriptには非同期処理を扱うためのPromiseというビルトイン
 この章では主要な非同期処理と例外の扱い方として、主にPromise、Async Functionの2つを見ていきます。</p>
 <p>Async FunctionはPromiseの上に成り立っている構文です。
 そのため、どちらか片方ではなく両方とも理解することが重要です。</p>
-<h2 id="promise"><a name="promise" class="plugin-anchor" href="#promise"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] Promise </h2>
+<h2 id="promise"><a name="promise" class="plugin-anchor" href="#promise"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] Promise</h2>
 <p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank">Promise</a>はES2015で導入された非同期処理の状態や結果を表現するビルトインオブジェクトです。
 非同期処理はPromiseのインスタンスを返し、そのPromiseインスタンスには状態変化をした際に呼び出されるコールバック関数を登録できます。</p>
 <p>次のコードは、Promiseを扱う非同期処理を行う例です。
@@ -1827,7 +1826,7 @@ JavaScriptには非同期処理を扱うためのPromiseというビルトイン
 同期的な関数では関数を実行するとすぐ結果がわかりますが、非同期な関数では関数を実行してもすぐには結果がわかりません。
 そのため、非同期な関数はPromiseという非同期処理の状態をラップしたオブジェクトを返し、その結果が決まったら登録しておいたコールバック関数へ結果を渡すという仕組みになっています。</p>
 <p>実際に<code>Promise</code>の使い方をみていきます。</p>
-<h3 id="promise-instance"><a name="promise-instance" class="plugin-anchor" href="#promise-instance"><i class="fa fa-link" aria-hidden="true"></i></a><code>Promise</code>インスタンスの作成 </h3>
+<h3 id="promise-instance"><a name="promise-instance" class="plugin-anchor" href="#promise-instance"><i class="fa fa-link" aria-hidden="true"></i></a><code>Promise</code>インスタンスの作成</h3>
 <p>Promiseは<code>new</code>演算子で<code>Promise</code>のインスタンスを作成して利用します。
 このときのコンストラクタには<code>resolve</code>と<code>reject</code>の2つの引数を取る<code>executor</code>と呼ばれる関数を渡します。
 <code>executor</code>関数の中で非同期処理を行い、非同期処理が成功した場合は<code>resolve</code>関数を呼び、失敗した場合は<code>reject</code>関数を呼び出します。</p>
@@ -1866,7 +1865,7 @@ promise.<span class="hljs-title function_">then</span>(onFulfilled, onRejected);
 </ul>
 </li>
 </ul>
-<h3 id="promise-then-and-catch"><a name="promise-then-and-catch" class="plugin-anchor" href="#promise-then-and-catch"><i class="fa fa-link" aria-hidden="true"></i></a><code>Promise.prototype.then</code>と<code>Promise.prototype.catch</code> </h3>
+<h3 id="promise-then-and-catch"><a name="promise-then-and-catch" class="plugin-anchor" href="#promise-then-and-catch"><i class="fa fa-link" aria-hidden="true"></i></a><code>Promise.prototype.then</code>と<code>Promise.prototype.catch</code></h3>
 <p><code>Promise</code>のようにコンストラクタに関数を渡すパターンは今までなかったので、<code>then</code>メソッドの使い方について具体的な例を紹介します。
 また、<code>then</code>メソッドのエイリアスでもある<code>catch</code>メソッドについても見ていきます。</p>
 <p>次のコードの<code>dummyFetch</code>関数は<code>Promise</code>のインスタンスを作成して返します。
@@ -1940,7 +1939,7 @@ promise.<span class="hljs-title function_">then</span>(onFulfilled, onRejected);
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(error.<span class="hljs-property">message</span>); <span class="hljs-comment">// =&gt; "catchでエラーハンドリング"</span>
 });
 </code></pre>
-<h3 id="promise-exception"><a name="promise-exception" class="plugin-anchor" href="#promise-exception"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseと例外 </h3>
+<h3 id="promise-exception"><a name="promise-exception" class="plugin-anchor" href="#promise-exception"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseと例外</h3>
 <p>Promiseではコンストラクタの処理で例外が発生した場合に自動的に例外がキャッチされます。
 例外が発生した<code>Promise</code>インスタンスは<code>reject</code>関数を呼び出したのと同じように失敗したものとして扱われます。
 そのため、Promise内で例外が発生すると<code>then</code>メソッドの第二引数や<code>catch</code>メソッドで登録したエラー時のコールバック関数が呼び出されます。</p>
@@ -1958,7 +1957,7 @@ promise.<span class="hljs-title function_">then</span>(onFulfilled, onRejected);
 });
 </code></pre>
 <p>このようにPromiseにおける処理では<code>try...catch</code>構文を使わなくても、自動的に例外がキャッチされます。</p>
-<h3 id="promise-status"><a name="promise-status" class="plugin-anchor" href="#promise-status"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseの状態 </h3>
+<h3 id="promise-status"><a name="promise-status" class="plugin-anchor" href="#promise-status"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseの状態</h3>
 <p>Promiseの<code>then</code>メソッドや<code>catch</code>メソッドによる処理がわかったところで、<code>Promise</code>インスタンスの状態について整理していきます。</p>
 <p><code>Promise</code>インスタンスには、内部的に次の3つの状態が存在します。</p>
 <ul>
@@ -1979,11 +1978,9 @@ promise.<span class="hljs-title function_">then</span>(onFulfilled, onRejected);
 <p>これらの状態はECMAScriptの仕様として決められている内部的な状態です。
 しかし、この状態をPromiseのインスタンスから取り出す方法はありません。
 そのためAPIとしてこの状態を直接扱うことはできませんが、Promiseについて理解するのに役立ちます。</p>
-<!-- textlint-disable preset-ja-technical-writing/no-doubled-conjunction -->
-<p><code>Promise</code>インスタンスの状態は作成時に<strong>Pending</strong>となり、一度でも<strong>Fulfilled</strong>または<strong>Rejected</strong>へ変化すると、それ以降状態は変化しなくなります。
+<!-- textlint-disable preset-ja-technical-writing/no-doubled-conjunction --><p><code>Promise</code>インスタンスの状態は作成時に<strong>Pending</strong>となり、一度でも<strong>Fulfilled</strong>または<strong>Rejected</strong>へ変化すると、それ以降状態は変化しなくなります。
 そのため、<strong>Fulfilled</strong>または<strong>Rejected</strong>の状態であることを<strong>Settled</strong>（不変）と呼びます。</p>
-<!-- textlint-enable preset-ja-technical-writing/no-doubled-conjunction -->
-<p>一度でも<strong>Settled</strong>（<strong>Fulfilled</strong>または<strong>Rejected</strong>）となった<code>Promise</code>インスタンスは、それ以降別の状態には変化しません。
+<!-- textlint-enable preset-ja-technical-writing/no-doubled-conjunction --><p>一度でも<strong>Settled</strong>（<strong>Fulfilled</strong>または<strong>Rejected</strong>）となった<code>Promise</code>インスタンスは、それ以降別の状態には変化しません。
 そのため、<code>resolve</code>を呼び出した後に<code>reject</code>を呼び出しても、その<code>Promise</code>インスタンスは最初に呼び出した<code>resolve</code>によって<strong>Fulfilled</strong>のままとなります。</p>
 <p>次のコードでは、<code>reject</code>を呼び出しても状態が変化しないため、<code>then</code>で登録したonRejectedのコールバック関数は呼び出されません。
 <code>then</code>メソッドで登録したコールバック関数は、状態が変化した場合に一度だけ呼び出されます。</p>
@@ -2021,7 +2018,7 @@ promise.<span class="hljs-title function_">then</span>(<span class="hljs-functio
 <p>また<code>then</code>や<code>catch</code>メソッドはすでにSettledへと状態が変化済みの<code>Promise</code>インスタンスに対してもコールバック関数を後から登録できます。
 状態が変化済みの<code>Promise</code>インスタンスに<code>then</code>や<code>catch</code>メソッドで登録したコールバック関数も同じように非同期処理として呼び出されます。</p>
 <p>具体的にどうなるかを、状態が変化済みの<code>Promise</code>インスタンスを作成できる<code>Promise.resolve</code>と<code>Promise.reject</code>静的メソッドと一緒に見ていきます。</p>
-<h3 id="promise-resolve"><a name="promise-resolve" class="plugin-anchor" href="#promise-resolve"><i class="fa fa-link" aria-hidden="true"></i></a><code>Promise.resolve</code> </h3>
+<h3 id="promise-resolve"><a name="promise-resolve" class="plugin-anchor" href="#promise-resolve"><i class="fa fa-link" aria-hidden="true"></i></a><code>Promise.resolve</code></h3>
 <p><code>Promise.resolve</code>静的メソッドは<strong>Fulfilled</strong>の状態となった<code>Promise</code>インスタンスを作成します。</p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> fulfilledPromise = <span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">resolve</span>();
 </code></pre>
@@ -2064,16 +2061,16 @@ promise.<span class="hljs-title function_">then</span>(<span class="hljs-functio
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"2. 同期的な処理が実行されました"</span>);
 </code></pre>
 <p>このコードを実行すると、まず<code>Promise</code>のコンストラクタ関数が実行され、続いて同期的な処理が実行されます。最後に<code>then</code>メソッドで登録していたコールバック関数が非同期的に呼ばれることがわかります。</p>
-<h3 id="promise-reject"><a name="promise-reject" class="plugin-anchor" href="#promise-reject"><i class="fa fa-link" aria-hidden="true"></i></a><code>Promise.reject</code> </h3>
+<h3 id="promise-reject"><a name="promise-reject" class="plugin-anchor" href="#promise-reject"><i class="fa fa-link" aria-hidden="true"></i></a><code>Promise.reject</code></h3>
 <p><code>Promise.reject</code>静的メソッドは <strong>Rejected</strong>の状態となった<code>Promise</code>インスタンスを作成します。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:disable --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> rejectedPromise = <span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">reject</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">"エラー"</span>));
 </code></pre>
 <p><code>Promise.reject</code>静的メソッドは<code>new Promise</code>の糖衣構文（シンタックスシュガー）です。
 そのため、<code>Promise.reject</code>静的メソッドは次のコードと同じ意味になります。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:disable --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> rejectedPromise = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function">(<span class="hljs-params">resolve, reject</span>) =&gt;</span> {
     <span class="hljs-title function_">reject</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">"エラー"</span>));
 });
@@ -2088,7 +2085,7 @@ promise.<span class="hljs-title function_">then</span>(<span class="hljs-functio
 </code></pre>
 <p><code>Promise.resolve</code>や<code>Promise.reject</code>は短く書けるため、テストコードなどで利用されることがあります。
 また、<code>Promise.reject</code>は次に解説するPromiseチェーンにおいて、Promiseの状態を操作するのに利用できます。</p>
-<h3 id="promise-chain"><a name="promise-chain" class="plugin-anchor" href="#promise-chain"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseチェーン </h3>
+<h3 id="promise-chain"><a name="promise-chain" class="plugin-anchor" href="#promise-chain"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseチェーン</h3>
 <p>Promiseは非同期処理における統一的なインターフェースを提供するビルトインオブジェクトです。
 Promiseによる統一的な処理方法は複数の非同期処理を扱う場合に特に効力を発揮します。
 これまでは、1つの<code>Promise</code>インスタンスに対して<code>then</code>や<code>catch</code>メソッドで1組のコールバック処理を登録するだけでした。</p>
@@ -2129,8 +2126,8 @@ Promiseチェーンでは、Promiseが失敗（<strong>Rejected</strong>な状�
 <p>次のコードの<code>asyncTask</code>関数はランダムでFulfilledまたはRejected状態の<code>Promise</code>インスタンスを返します。
 この関数が返す<code>Promise</code>インスタンスに対して、<code>then</code>メソッドで成功時の処理を書いています。
 <code>then</code>メソッドの返り値は新しい<code>Promise</code>インスタンスであるため、続けて<code>catch</code>メソッドで失敗時の処理を書けます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:options:{ "runMode": "any" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:options:{ "runMode": "any" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// ランダムでFulfilledまたはRejectedの`Promise`インスタンスを返す関数</span>
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">asyncTask</span>(<span class="hljs-params"></span>) {
     <span class="hljs-keyword">return</span> <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">random</span>() &gt; <span class="hljs-number">0.5</span>
@@ -2192,7 +2189,7 @@ rejectedPromise.<span class="hljs-title function_">then</span>(<span class="hljs
 });
 </code></pre>
 <p>このようにPromiseの<code>then</code>メソッドや<code>catch</code>メソッドをつないで、成功時や失敗時の処理を書いていくことをPromiseチェーンと呼びます。</p>
-<h4 id="promise-chain-value"><a name="promise-chain-value" class="plugin-anchor" href="#promise-chain-value"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseチェーンで値を返す </h4>
+<h4 id="promise-chain-value"><a name="promise-chain-value" class="plugin-anchor" href="#promise-chain-value"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseチェーンで値を返す</h4>
 <p>Promiseチェーンではコールバックで返した値を次のコールバックへ引数として渡せます。</p>
 <p><code>then</code>や<code>catch</code>メソッドのコールバック関数は数値、文字列、オブジェクトなどの任意の値を返せます。
 このコールバック関数が返した値は、次の<code>then</code>のコールバック関数へ引数として渡されます。</p>
@@ -2224,7 +2221,7 @@ Promiseチェーンで一度キャッチすると、次に呼ばれるのは成�
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(value); <span class="hljs-comment">// =&gt; 2</span>
 });
 </code></pre>
-<h4 id="promise-then-return-promise"><a name="promise-then-return-promise" class="plugin-anchor" href="#promise-then-return-promise"><i class="fa fa-link" aria-hidden="true"></i></a>コールバック関数で<code>Promise</code>インスタンスを返す </h4>
+<h4 id="promise-then-return-promise"><a name="promise-then-return-promise" class="plugin-anchor" href="#promise-then-return-promise"><i class="fa fa-link" aria-hidden="true"></i></a>コールバック関数で<code>Promise</code>インスタンスを返す</h4>
 <p>Promiseチェーンで一度キャッチすると、次に呼ばれるのは成功時の処理（<code>then</code>メソッド）でした。
 これは、コールバック関数で任意の値を返すと、その値で<code>resolve</code>された<strong>Fulfilled</strong>状態の<code>Promise</code>インスタンスを作成するためです。
 しかし、コールバック関数で<code>Promise</code>インスタンスを返した場合は例外的に異なります。</p>
@@ -2265,11 +2262,11 @@ Promiseチェーンで一度キャッチすると、次に呼ばれるのは成�
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"メインの処理が失敗した"</span>);
 });
 </code></pre>
-<h4 id="promise-finally"><a name="promise-finally" class="plugin-anchor" href="#promise-finally"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2018] Promiseチェーンの最後に処理を書く </h4>
+<h4 id="promise-finally"><a name="promise-finally" class="plugin-anchor" href="#promise-finally"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2018] Promiseチェーンの最後に処理を書く</h4>
 <p>Promiseの<code>finally</code>メソッドは成功時、失敗時どちらの場合でも呼び出されるコールバック関数を登録できます。
 <code>try...catch...finally</code>構文の<code>finally</code>節と同様の役割を持つメソッドです。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2018" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2018" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// `promise`にはResolvedまたはRejectedなPromiseインスタンスがランダムで入る</span>
 <span class="hljs-keyword">const</span> promise = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">random</span>() &lt; <span class="hljs-number">0.5</span> ? <span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">resolve</span>() : <span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">reject</span>();
 promise.<span class="hljs-title function_">then</span>(<span class="hljs-function">() =&gt;</span> {
@@ -2285,8 +2282,8 @@ promise.<span class="hljs-title function_">then</span>(<span class="hljs-functio
 また、リソースを取得中かどうかを判定するためのフラグを<code>isLoading</code>という変数で管理しています。
 成功失敗どちらにもかかわらず、取得が終わったら<code>isLoading</code>は<code>false</code>にします。
 <code>then</code>と<code>catch</code>の両方で<code>isLoading</code>へ<code>false</code>を代入できますが、<code>finally</code>メソッドを使うことで代入を一箇所にまとめられます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2018" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2018" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">dummyFetch</span>(<span class="hljs-params">path</span>) {
     <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function">(<span class="hljs-params">resolve, reject</span>) =&gt;</span> {
         <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> {
@@ -2309,7 +2306,7 @@ promise.<span class="hljs-title function_">then</span>(<span class="hljs-functio
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"Promiseのfinallyメソッド"</span>);
 });
 </code></pre>
-<h3 id="promise-sequential"><a name="promise-sequential" class="plugin-anchor" href="#promise-sequential"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseチェーンで逐次処理 </h3>
+<h3 id="promise-sequential"><a name="promise-sequential" class="plugin-anchor" href="#promise-sequential"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseチェーンで逐次処理</h3>
 <p>Promiseチェーンで非同期処理の流れを書く大きなメリットは、非同期処理のさまざまなパターンに対応できることです。</p>
 <p>ここでは、典型的な例として複数の非同期処理を順番に処理していく逐次処理を考えていきましょう。
 Promiseで逐次的な処理といっても難しいことはなく、単純に<code>then</code>で非同期処理をつないでいくだけです。</p>
@@ -2340,7 +2337,7 @@ Promiseで逐次的な処理といっても難しいことはなく、単純に<
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(results); <span class="hljs-comment">// =&gt; ["Response body of /resource/A", "Response body of /resource/B"]</span>
 });
 </code></pre>
-<h3 id="promise-all"><a name="promise-all" class="plugin-anchor" href="#promise-all"><i class="fa fa-link" aria-hidden="true"></i></a><code>Promise.all</code>で複数のPromiseをまとめる </h3>
+<h3 id="promise-all"><a name="promise-all" class="plugin-anchor" href="#promise-all"><i class="fa fa-link" aria-hidden="true"></i></a><code>Promise.all</code>で複数のPromiseをまとめる</h3>
 <p><code>Promise.all</code>を使うことで複数のPromiseを使った非同期処理をひとつのPromiseとして扱えます。</p>
 <p><code>Promise.all</code>静的メソッドは <code>Promise</code>インスタンスの配列を受け取り、新しい<code>Promise</code>インスタンスを返します。
 その配列のすべての<code>Promise</code>インスタンスが<strong>Fulfilled</strong>となった場合は、返り値の<code>Promise</code>インスタンスも<strong>Fulfilled</strong>となります。
@@ -2416,14 +2413,13 @@ fetchedPromise.<span class="hljs-title function_">then</span>(<span class="hljs-
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(error); <span class="hljs-comment">// Error: NOT FOUND</span>
 });
 </code></pre>
-<h3 id="promise-race"><a name="promise-race" class="plugin-anchor" href="#promise-race"><i class="fa fa-link" aria-hidden="true"></i></a><code>Promise.race</code> </h3>
+<h3 id="promise-race"><a name="promise-race" class="plugin-anchor" href="#promise-race"><i class="fa fa-link" aria-hidden="true"></i></a><code>Promise.race</code></h3>
 <p><code>Promise.all</code>静的メソッドは複数のPromiseがすべて完了するまで待つ処理でした。
 <code>Promise.race</code>静的メソッドでは複数のPromiseを受け取りますが、Promiseが1つでも完了した（Settled状態となった）時点で次の処理を実行します。</p>
-<p><code>Promise.race</code>静的メソッドは<code>Promise</code>インスタンスの配列を受け取り、新しい<code>Promise</code>インスタンスを返します。
+<p><code>Promise.race</code>静的メソッドは<code>Promise</code>インスタンスの配列を受け取り、新しい<code>Promise</code>インスタンスを返します。</p>
 <!-- textlint-disable -->
-この新しい<code>Promise</code>インスタンスは、配列の中で一番最初に<strong>Settled</strong>状態となった<code>Promise</code>インスタンスと同じ状態になります。
-<!-- textlint-enable --></p>
-<ul>
+<p>この新しい<code>Promise</code>インスタンスは、配列の中で一番最初に<strong>Settled</strong>状態となった<code>Promise</code>インスタンスと同じ状態になります。</p>
+<!-- textlint-enable --><ul>
 <li>配列の中で一番最初に<strong>Settled</strong>となったPromiseが<strong>Fulfilled</strong>の場合は、新しい<code>Promise</code>インスタンスも<strong>Fulfilled</strong>になる</li>
 <li>配列の中で一番最初に<strong>Settled</strong>となったPromiseが<strong>Rejected</strong>の場合は、新しい<code>Promise</code>インスタンスも <strong>Rejected</strong>になる</li>
 </ul>
@@ -2463,8 +2459,8 @@ racePromise.<span class="hljs-title function_">then</span>(<span class="hljs-fun
 <code>dummyFetch</code>関数ではランダムな時間をかけてリソースを取得し<code>resolve</code>する<code>Promise</code>インスタンスを返します。
 <code>timeout</code>関数は指定ミリ秒経過すると<code>reject</code>する<code>Promise</code>インスタンスを返します。</p>
 <p>この2つの<code>Promise</code>インスタンスを競争させて、<code>dummyFetch</code>が先に完了すれば処理は成功、<code>timeout</code>が先に完了すれば処理は失敗というタイムアウト処理が実現できます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:options:{ "runMode": "any" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:options:{ "runMode": "any" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// `timeoutMs`ミリ秒後にrejectする</span>
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">timeout</span>(<span class="hljs-params">timeoutMs</span>) {
     <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function">(<span class="hljs-params">resolve, reject</span>) =&gt;</span> {
@@ -2500,7 +2496,7 @@ racePromise.<span class="hljs-title function_">then</span>(<span class="hljs-fun
 また、エラーハンドリングについてもPromiseの<code>catch</code>メソッドや<code>finally</code>メソッドなど<code>try...catch</code>構文とよく似た名前を使います。
 しかし、Promiseは構文ではなくただのオブジェクトであるため、それらをメソッドチェーンとして実現しないといけないといった制限があります。</p>
 <p>ES2017では、このPromiseチェーンの不格好な見た目を解決するためにAsync Functionと呼ばれる構文が導入されました。</p>
-<h2 id="async-function"><a name="async-function" class="plugin-anchor" href="#async-function"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2017] Async Function </h2>
+<h2 id="async-function"><a name="async-function" class="plugin-anchor" href="#async-function"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2017] Async Function</h2>
 <p>ES2017では、Async Functionという非同期処理を行う関数を定義する構文が導入されました。
 Async Functionは通常の関数とは異なり、必ず<code>Promise</code>インスタンスを返す関数を定義する構文です。</p>
 <p>Async Functionは次のように関数の前に<code>async</code>をつけることで定義できます。
@@ -2530,7 +2526,7 @@ Async Functionでは<code>return</code>した値の代わりに、<code>Promise.
 <p>またAsync Function内では<code>await</code>式というPromiseの非同期処理が完了するまで待つ構文が利用できます。
 <code>await</code>式を使うことで非同期処理を同期処理のように扱えるため、Promiseチェーンで実現していた処理の流れを読みやすく書けます。</p>
 <p>このセクションではAsync Functionと<code>await</code>式について見ていきます。</p>
-<h2 id="declare-async-function"><a name="declare-async-function" class="plugin-anchor" href="#declare-async-function"><i class="fa fa-link" aria-hidden="true"></i></a>Async Functionの定義 </h2>
+<h2 id="declare-async-function"><a name="declare-async-function" class="plugin-anchor" href="#declare-async-function"><i class="fa fa-link" aria-hidden="true"></i></a>Async Functionの定義</h2>
 <p>Async Functionは関数の定義に<code>async</code>キーワードをつけることで定義できます。
 JavaScriptの関数定義には関数宣言や関数式、Arrow Function、メソッドの短縮記法などがあります。
 どの定義方法でも<code>async</code>キーワードを前につけるだけでAsync Functionとして定義できます。</p>
@@ -2549,7 +2545,7 @@ JavaScriptの関数定義には関数宣言や関数式、Arrow Function、メ�
 <li>Async Functionは必ず<code>Promise</code>インスタンスを返す</li>
 <li>Async Function内では<code>await</code>式が利用できる</li>
 </ul>
-<h2 id="async-function-return-promise"><a name="async-function-return-promise" class="plugin-anchor" href="#async-function-return-promise"><i class="fa fa-link" aria-hidden="true"></i></a>Async FunctionはPromiseを返す </h2>
+<h2 id="async-function-return-promise"><a name="async-function-return-promise" class="plugin-anchor" href="#async-function-return-promise"><i class="fa fa-link" aria-hidden="true"></i></a>Async FunctionはPromiseを返す</h2>
 <p>Async Functionとして定義した関数は必ず<code>Promise</code>インスタンスを返します。
 具体的にはAsync Functionが返す値は次の3つのケースが考えられます。</p>
 <ol>
@@ -2565,8 +2561,7 @@ JavaScriptの関数定義には関数宣言や関数式、Arrow Function、メ�
 Promiseを返した場合は、その返したPromiseの状態とAsync Functionの返すPromiseとなります。
 最後にAsync Function内で例外が発生した場合は、その場で関数の処理は終了し**Rejected**なPromiseを返します。
 
--->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+--><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// 1. resolveFnは値を返している</span>
 <span class="hljs-comment">// 何もreturnしていない場合はundefinedを返したのと同じ扱いとなる</span>
 <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">resolveFn</span>(<span class="hljs-params"></span>) {
@@ -2599,7 +2594,7 @@ Promiseを返した場合は、その返したPromiseの状態とAsync Function�
 </code></pre>
 <p>どの場合でもAsync Functionは必ずPromiseを返すことがわかります。
 このようにAsync Functionを呼び出す側から見れば、Async FunctionはPromiseを返すただの関数と何も変わりません。</p>
-<h2 id="await-expression"><a name="await-expression" class="plugin-anchor" href="#await-expression"><i class="fa fa-link" aria-hidden="true"></i></a><code>await</code>式 </h2>
+<h2 id="await-expression"><a name="await-expression" class="plugin-anchor" href="#await-expression"><i class="fa fa-link" aria-hidden="true"></i></a><code>await</code>式</h2>
 <p><code>await</code>式は次の箇所で利用できる式です。
 次の箇所以外では<code>await</code>式は構文エラーとなるため、利用できません。</p>
 <ul>
@@ -2692,9 +2687,8 @@ Promiseを返した場合は、その返したPromiseの状態とAsync Function�
 </code></pre>
 <p>このように<code>await</code>式を使うことで、<code>try...catch</code>構文のように非同期処理を同期処理と同じ構文を使って扱えます。
 またコードの見た目も同期処理と同じように、その行（その文）の処理が完了するまで次の行を評価しないという分かりやすい形になるのは大きな利点です。</p>
-<h3 id="promise-chain-to-async-function"><a name="promise-chain-to-async-function" class="plugin-anchor" href="#promise-chain-to-async-function"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseチェーンを<code>await</code>式で表現する </h3>
-<!-- Promiseと配列にしなかったのは、Promiseの逐次処理を抽象化するにはArrayのreduceメソッドがでてくるため -->
-<p>Async Functionと<code>await</code>式を使うことでPromiseチェーンとして表現していた非同期処理を同期処理のような見た目で書けます。
+<h3 id="promise-chain-to-async-function"><a name="promise-chain-to-async-function" class="plugin-anchor" href="#promise-chain-to-async-function"><i class="fa fa-link" aria-hidden="true"></i></a>Promiseチェーンを<code>await</code>式で表現する</h3>
+<!-- Promiseと配列にしなかったのは、Promiseの逐次処理を抽象化するにはArrayのreduceメソッドがでてくるため --><p>Async Functionと<code>await</code>式を使うことでPromiseチェーンとして表現していた非同期処理を同期処理のような見た目で書けます。
 まずは、Promiseチェーンで複数の非同期処理を逐次的に行うケースを見ていきます。
 その後に、同様の処理をAsync Functionと<code>await</code>式で書き直して比較してみます。</p>
 <p>次のコードの<code>fetchAB</code>関数はリソースAとリソースBを順番に取得する処理をPromiseチェーンで書いています。</p>
@@ -2754,13 +2748,12 @@ Promiseを返した場合は、その返したPromiseの状態とAsync Function�
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(results); <span class="hljs-comment">// =&gt; ["Response body of /resource/A", "Response body of /resource/B"]</span>
 });
 </code></pre>
-<p>Promiseチェーンで<code>fetchAB</code>関数を書いた場合は、コールバックの中で処理するためややこしい見た目になりがちです。
+<p>Promiseチェーンで<code>fetchAB</code>関数を書いた場合は、コールバックの中で処理するためややこしい見た目になりがちです。</p>
 <!-- textlint-disable -->
-一方、Async Functionと<code>await</code>式で書いた場合は、取得と追加を順番に行うだけとなり、ネストがなく、見た目はシンプルです。
-<!-- textlint-enable --></p>
-<h2 id="async-function-combination"><a name="async-function-combination" class="plugin-anchor" href="#async-function-combination"><i class="fa fa-link" aria-hidden="true"></i></a>Async Functionと組み合わせ </h2>
+<p>一方、Async Functionと<code>await</code>式で書いた場合は、取得と追加を順番に行うだけとなり、ネストがなく、見た目はシンプルです。</p>
+<!-- textlint-enable --><h2 id="async-function-combination"><a name="async-function-combination" class="plugin-anchor" href="#async-function-combination"><i class="fa fa-link" aria-hidden="true"></i></a>Async Functionと組み合わせ</h2>
 <p>これまでで基本的なAsync Functionの動きを見てきましたが、他の構文やPromise APIと組み合わせたAsync Functionの使い方を見ていきましょう。</p>
-<h3 id="async-function-array"><a name="async-function-array" class="plugin-anchor" href="#async-function-array"><i class="fa fa-link" aria-hidden="true"></i></a>Async Functionと反復処理 </h3>
+<h3 id="async-function-array"><a name="async-function-array" class="plugin-anchor" href="#async-function-array"><i class="fa fa-link" aria-hidden="true"></i></a>Async Functionと反復処理</h3>
 <p>複数の非同期処理を行う際に、Async Functionはforループなどの反復処理と組み合わせることが可能です。</p>
 <p>次のコードでは、指定したリソースのパスの配列を渡してそれらを順番に取得する<code>fetchResources</code>関数を実装しています。
 Async Function内でfor文を使った反復処理を行い、forループの中で<code>await</code>文を使ってリソースの取得を待ち、その結果を追加しています。</p>
@@ -2800,7 +2793,7 @@ Async Function内でfor文を使った反復処理を行い、forループの中
 </code></pre>
 <p>Async Functionでは、非同期処理であってもforループのような既存の構文と組み合わせて利用することが簡単です。
 Promiseのみの場合は、Promiseチェーンでコールバック関数を使った反復処理を実装する必要があります。</p>
-<h3 id="relationship-promise-async-function"><a name="relationship-promise-async-function" class="plugin-anchor" href="#relationship-promise-async-function"><i class="fa fa-link" aria-hidden="true"></i></a>Promise APIとAsync Functionを組み合わせる </h3>
+<h3 id="relationship-promise-async-function"><a name="relationship-promise-async-function" class="plugin-anchor" href="#relationship-promise-async-function"><i class="fa fa-link" aria-hidden="true"></i></a>Promise APIとAsync Functionを組み合わせる</h3>
 <p>Async Functionと<code>await</code>式を使うことで、非同期処理を同期処理のような見た目で書けます。
 一方で同期処理のような見た目となるため、複数の非同期処理を反復処理する場合に無駄な待ち時間を作ってしまうコードを書きやすくなります。</p>
 <p>先ほどの<code>fetchResources</code>関数ではリソースを順番に1つずつ取得していました。
@@ -2850,21 +2843,19 @@ Promiseのみの場合は、Promiseチェーンでコールバック関数を使
 </code></pre>
 <p>このようにAsync Functionや<code>await</code>式は既存のPromise APIと組み合わせて利用できます。
 Async Functionも内部的にPromiseの仕組みを利用しているため、両者は対立関係ではなく共存関係になります。</p>
-<h3 id="await-in-async-function"><a name="await-in-async-function" class="plugin-anchor" href="#await-in-async-function"><i class="fa fa-link" aria-hidden="true"></i></a><code>await</code>式はAsync Functionの直下でのみ利用可能 </h3>
+<h3 id="await-in-async-function"><a name="await-in-async-function" class="plugin-anchor" href="#await-in-async-function"><i class="fa fa-link" aria-hidden="true"></i></a><code>await</code>式はAsync Functionの直下でのみ利用可能</h3>
 <p>Async Functionで<code>await</code>式を利用する際には、<code>await</code>式が関数の直下でのみ利用可能な点に注意が必要です。</p>
 <p>次のコードのように、Async Functionではない通常の関数で<code>await</code>式を使うと構文エラー（<code>SyntaxError</code>）となります。
 これは、間違った<code>await</code>式の使い方を防止するための仕様です。</p>
-<!-- textlint-disable -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest: SyntaxError --></p>
+<!-- textlint-disable --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest: SyntaxError -->
 <pre><code class="lang-js"><span class="hljs-comment">// asyncではない関数では`await`式は利用できない</span>
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">main</span>(<span class="hljs-params"></span>){
     <span class="hljs-comment">// SyntaxError: await is only valid in async functions</span>
     <span class="hljs-keyword">await</span> <span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">resolve</span>();
 }
 </code></pre>
-<!-- textlint-enable eslint -->
-<p>Async Function内で<code>await</code>式を使って処理を待っている間も、関数の外側では通常どおり処理が進みます。
+<!-- textlint-enable eslint --><p>Async Function内で<code>await</code>式を使って処理を待っている間も、関数の外側では通常どおり処理が進みます。
 次のコードを実行してみると、Async Function内で<code>await</code>しても、Async Function外の処理は停止していないことがわかります。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">asyncMain</span>(<span class="hljs-params"></span>) {
@@ -2884,8 +2875,7 @@ Async Functionも内部的にPromiseの仕組みを利用しているため、�
 <p>このように<code>await</code>式でAsync Function内の非同期処理を一時停止しても、Async Function外の処理が停止するわけではありません。
 Async Function外の処理も停止できてしまうと、JavaScriptでは基本的にメインスレッドで多くの処理をするため、UIを含めた他の処理が止まってしまいます。
 これが<code>await</code>式がAsync Functionの外で利用できない理由の1つです。</p>
-<!-- 仕様的にはAsync Execution Contextという特殊なものだけで使えるという話になる -->
-<p>この仕様は、Async Functionをコールバック関数内で利用しようとしたときに混乱を生む場合があります。
+<!-- 仕様的にはAsync Execution Contextという特殊なものだけで使えるという話になる --><p>この仕様は、Async Functionをコールバック関数内で利用しようとしたときに混乱を生む場合があります。
 具体例として、先ほどの逐次的にリソースを取得する<code>fetchResources</code>関数を見てみます。</p>
 <p>先ほどの<code>fetchResources</code>関数ではforループと<code>await</code>式を利用していました。
 このときにforループの代わりにArrayの<code>forEach</code>メソッドは利用できません。</p>
@@ -2904,8 +2894,7 @@ Async Function外の処理も停止できてしまうと、JavaScriptでは基�
     <span class="hljs-keyword">return</span> results;
 }
 </code></pre>
-<!-- textlint-enable -->
-<p>そのため、Arrayの<code>forEach</code>メソッドのコールバック関数もAsync Functionとして定義しないと、コールバック関数では<code>await</code>式が利用できません。</p>
+<!-- textlint-enable --><p>そのため、Arrayの<code>forEach</code>メソッドのコールバック関数もAsync Functionとして定義しないと、コールバック関数では<code>await</code>式が利用できません。</p>
 <p>この構文エラーはArrayの<code>forEach</code>メソッドのコールバック関数をAsync Functionにすることで解決できます。
 しかし、コールバック関数をAsync Functionにしただけでは、<code>fetchResources</code>関数は常に空の配列で解決されるPromiseを返すという意図しない挙動となります。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2980,7 +2969,7 @@ Async Function外の処理も停止できてしまうと、JavaScriptでは基�
 <p>このように、Async Functionとコールバック関数を組み合わせた場合には気をつける必要があります。</p>
 <p>この問題を解決する方法として、最初の<code>fetchResources</code>関数のように、コールバック関数を使わずにすむforループと<code>await</code>式を組み合わせる方法があります。
 また、<code>fetchAllResources</code>関数のように、複数の非同期処理を1つのPromiseにまとめることでループ中に<code>await</code>式を使わないようにする方法があります。</p>
-<h3 id="top-level-await-in-module"><a name="top-level-await-in-module" class="plugin-anchor" href="#top-level-await-in-module"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2022] Module直下での<code>await</code>式 </h3>
+<h3 id="top-level-await-in-module"><a name="top-level-await-in-module" class="plugin-anchor" href="#top-level-await-in-module"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2022] Module直下での<code>await</code>式</h3>
 <p>ES2021までは、<code>await</code>式はAsync Functionの直下でのみ利用可能なことを紹介しました。
 ES2022では、これに加えてModuleの直下ではAsync Functionで囲まなくても<code>await</code>式が利用できます。</p>
 <p>最初に「<a href="../introduction/">JavaScriptとは</a>」の章において、JavaScriptには実行コンテキストとして"Script"と"Module"があるという話をしました。
@@ -3010,7 +2999,7 @@ ES2022では、これに加えてModuleの直下ではAsync Functionで囲まな
 })();
 </code></pre>
 <p>しかし、ES2022ではTop-Level <code>await</code>が利用できるようになったため、"Module"においてはこのような即時実行関数は不要となります。</p>
-<h2 id="error-first-callback"><a name="error-first-callback" class="plugin-anchor" href="#error-first-callback"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] エラーファーストコールバック </h2>
+<h2 id="error-first-callback"><a name="error-first-callback" class="plugin-anchor" href="#error-first-callback"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] エラーファーストコールバック</h2>
 <p>ECMAScript 2015（ES2015）でPromiseが仕様に入るまで、非同期処理中に発生した例外を扱う仕様はありませんでした。
 このため、ES2015より前までは、<strong>エラーファーストコールバック</strong>という非同期処理中に発生した例外を扱う方法をコミュニティで決めたルールが広く使われていました。</p>
 <p>エラーファーストコールバックとは、非同期処理におけるコールバック関数の呼び出し方を決めた次のようなルールです。</p>
@@ -3080,7 +3069,7 @@ ES2022では、これに加えてModuleの直下ではAsync Functionで囲まな
 <p>Promiseが標準化されて以降は、多くの非同期APIはPromiseベースのAPIとして提供されています。
 これはNode.jsのコアモジュールも同様で、現在（Node.js v22.18.0）ではPromiseベースのAPIが提供されています。
 そのため、エラーファーストコールバックを新しいコードで利用することはかなり限定的となっています。</p>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では、非同期処理に関するPromise、Async Functionについて学びました。</p>
 <ul>
 <li>非同期処理はその処理が終わるのを待つ前に次の処理を評価すること</li>
@@ -3121,7 +3110,7 @@ ES2022では、これに加えてModuleの直下ではAsync Functionで囲まな
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptにおける非同期処理についてを紹介します。同期処理と非同期処理の違いやなぜ非同期処理が重要になるかを紹介します。非同期処理を扱うPromise、Async Functionについて紹介します。","sponsors":[{"name":"株式会社 being-ish","url":"https://being-i.sh","logo":"/gitbook/sponsors/being-ish.png"}],"title":"非同期処理:Promise/Async Function","level":"1.3.22","depth":2,"next":{"title":"Map/Set","level":"1.3.23","depth":2,"path":"basic/map-and-set/README.md","ref":"./basic/map-and-set/README.md","articles":[]},"previous":{"title":"例外処理","level":"1.3.21","depth":2,"path":"basic/error-try-catch/README.md","ref":"./basic/error-try-catch/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/async/README.md","mtime":"2026-11-22T12:00:03.729Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptにおける非同期処理についてを紹介します。同期処理と非同期処理の違いやなぜ非同期処理が重要になるかを紹介します。非同期処理を扱うPromise、Async Functionについて紹介します。","sponsors":[{"name":"株式会社 being-ish","url":"https://being-i.sh","logo":"/gitbook/sponsors/being-ish.png"}],"title":"非同期処理:Promise/Async Function","level":"1.3.22","depth":2,"next":{"title":"Map/Set","level":"1.3.23","depth":2,"path":"basic/map-and-set/README.md","ref":"./basic/map-and-set/README.md","articles":[]},"previous":{"title":"例外処理","level":"1.3.21","depth":2,"path":"basic/error-try-catch/README.md","ref":"./basic/error-try-catch/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/async/README.md","mtime":"2026-11-29T12:23:09.344Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

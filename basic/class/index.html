@@ -6,7 +6,7 @@
         <title>クラス · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptにおけるクラスの定義方法や継承方法を紹介します。プロトタイプベースの言語であるJavaScriptがどのように継承などを実現しているのかを紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,7 +1596,7 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="class"><a name="class" class="plugin-anchor" href="#class"><i class="fa fa-link" aria-hidden="true"></i></a>クラス </h1>
+                                <html><head></head><body><h1 id="class"><a name="class" class="plugin-anchor" href="#class"><i class="fa fa-link" aria-hidden="true"></i></a>クラス</h1>
 <p>「クラス」と一言にいってもさまざまであるため、ここでは<strong>構造</strong>、<strong>動作</strong>、<strong>状態</strong>を定義できるものを指すことにします。
 また、この章では概念を示す場合は<strong>クラス</strong>と呼び、クラスに関する構文（記述するコード）のことを<code>class</code>構文と呼びます。</p>
 <p><strong>クラス</strong>とは<strong>動作</strong>や<strong>状態</strong>を定義した<strong>構造</strong>です。
@@ -1608,7 +1608,7 @@ JavaScriptではES2015より前までは<code>class</code>構文はなく、関�
 そのため、<code>class</code>構文はクラスを作るための関数定義や継承をパターン化した書き方と言えます。</p>
 <p>また、関数の定義方法として関数宣言文と関数式があるように、クラスにもクラス宣言文とクラス式があります。 このように関数とクラスは似ている部分が多いです。</p>
 <p>この章では、<code>class</code>構文でのクラスの定義や継承、クラスの性質について学んでいきます。</p>
-<h2 id="class-declaration"><a name="class-declaration" class="plugin-anchor" href="#class-declaration"><i class="fa fa-link" aria-hidden="true"></i></a>クラスの定義 </h2>
+<h2 id="class-declaration"><a name="class-declaration" class="plugin-anchor" href="#class-declaration"><i class="fa fa-link" aria-hidden="true"></i></a>クラスの定義</h2>
 <p>クラスを定義するには<code>class</code>構文を使います。 クラスの定義方法にはクラス宣言文とクラス式があります。</p>
 <p>まずは、クラス宣言文によるクラスの定義方法を見ていきます。</p>
 <p>クラス宣言文では<code>class</code>キーワードを使い、<code>class クラス名{ }</code>のようにクラスの<strong>構造</strong>を定義できます。</p>
@@ -1644,7 +1644,7 @@ JavaScriptではES2015より前までは<code>class</code>構文はなく、関�
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">MyClassB</span> {
 }
 </code></pre>
-<h2 id="class-instance"><a name="class-instance" class="plugin-anchor" href="#class-instance"><i class="fa fa-link" aria-hidden="true"></i></a>クラスのインスタンス化 </h2>
+<h2 id="class-instance"><a name="class-instance" class="plugin-anchor" href="#class-instance"><i class="fa fa-link" aria-hidden="true"></i></a>クラスのインスタンス化</h2>
 <p>クラスは<code>new</code>演算子でインスタンスであるオブジェクトを作成できます。
 <code>class</code>構文で定義したクラスからインスタンスを作成することを<strong>インスタンス化</strong>と呼びます。
 あるインスタンスが指定したクラスから作成されたものかを判定するには<code>instanceof</code>演算子が利用できます。</p>
@@ -1725,14 +1725,14 @@ JavaScriptではES2015より前までは<code>class</code>構文はなく、関�
 <span class="hljs-comment">// Pointクラスのインスタンスではない</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(point <span class="hljs-keyword">instanceof</span> <span class="hljs-title class_">Point</span>); <span class="hljs-comment">// =&gt; false</span>
 </code></pre>
-<h3 id="class-name-start-upper-case"><a name="class-name-start-upper-case" class="plugin-anchor" href="#class-name-start-upper-case"><i class="fa fa-link" aria-hidden="true"></i></a>[Note] クラス名は大文字ではじめる </h3>
+<h3 id="class-name-start-upper-case"><a name="class-name-start-upper-case" class="plugin-anchor" href="#class-name-start-upper-case"><i class="fa fa-link" aria-hidden="true"></i></a>[Note] クラス名は大文字ではじめる</h3>
 <p>JavaScriptでは慣習としてクラス名には大文字ではじまる名前をつけます。
 これは、変数名にキャメルケースを使う慣習があるのと同じで、名前自体に特別なルールがあるわけではありません。
 クラス名を大文字にしておき、そのインスタンスは小文字で開始すれば名前が被らないという合理的な理由で好まれています。</p>
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Thing</span> {}
 <span class="hljs-keyword">const</span> thing = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Thing</span>();
 </code></pre>
-<h3 id="class-vs-function"><a name="class-vs-function" class="plugin-anchor" href="#class-vs-function"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] <code>class</code>構文と関数でのクラスの違い </h3>
+<h3 id="class-vs-function"><a name="class-vs-function" class="plugin-anchor" href="#class-vs-function"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] <code>class</code>構文と関数でのクラスの違い</h3>
 <p>ES2015より前はこれらのクラスを<code>class</code>構文ではなく、関数で表現していました。
 その表現方法は人によってさまざまで、これも<code>class</code>構文という統一した記法が導入された理由の1つです。</p>
 <p>次のコードは、関数でクラスを実装した1つの例です。 この関数でのクラス表現は、継承の仕組みなどは省かれていますが、<code>class</code>構文とよく似ています。</p>
@@ -1765,7 +1765,7 @@ JavaScriptではES2015より前までは<code>class</code>構文はなく、関�
 </code></pre>
 <p>このように、関数でクラスのようなものを実装した場合には、関数として呼び出せてしまう問題があります。
 このような問題を避けるためにもクラスは<code>class</code>構文を使って実装します。</p>
-<h2 id="class-prototype-method-definition"><a name="class-prototype-method-definition" class="plugin-anchor" href="#class-prototype-method-definition"><i class="fa fa-link" aria-hidden="true"></i></a>クラスのプロトタイプメソッドの定義 </h2>
+<h2 id="class-prototype-method-definition"><a name="class-prototype-method-definition" class="plugin-anchor" href="#class-prototype-method-definition"><i class="fa fa-link" aria-hidden="true"></i></a>クラスのプロトタイプメソッドの定義</h2>
 <p>クラスの<strong>動作</strong>はメソッドによって定義できます。
 <code>constructor</code>メソッドは初期化時に呼ばれる特殊なメソッドですが、<code>class</code>構文ではクラスに対して自由にメソッドを定義できます。
 このクラスに定義したメソッドは作成したインスタンスが持つ動作となります。</p>
@@ -1795,8 +1795,7 @@ JavaScriptではES2015より前までは<code>class</code>構文はなく、関�
    メソッド: <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>){}
 }
 </code></pre>
-<!-- textlint-enable -->
-<p>このメソッド定義の構文でクラスに対して定義したメソッドは、クラスの各インスタンスから<strong>共有されるメソッド</strong>となります。
+<!-- textlint-enable --><p>このメソッド定義の構文でクラスに対して定義したメソッドは、クラスの各インスタンスから<strong>共有されるメソッド</strong>となります。
 このインスタンス間で共有されるメソッドのことを<strong>プロトタイプメソッド</strong>と呼びます。</p>
 <p>次のコードでは、<code>Counter</code>クラスに<code>increment</code>メソッドを定義しています。
 このときの<code>Counter</code>クラスのインスタンスは、それぞれ別々の状態（<code>count</code>プロパティ）を持ちます。</p>
@@ -1845,18 +1844,15 @@ counterA.<span class="hljs-title function_">increment</span>();
     }
 }
 </code></pre>
-<h2 id="class-accessor-property"><a name="class-accessor-property" class="plugin-anchor" href="#class-accessor-property"><i class="fa fa-link" aria-hidden="true"></i></a>クラスのアクセッサプロパティの定義 </h2>
-<!-- textlint-disable no-js-function-paren -->
-<p>クラスに対してメソッドを定義できますが、メソッドは<code>インスタンス名.メソッド名()</code>のように呼び出す必要があります。
+<h2 id="class-accessor-property"><a name="class-accessor-property" class="plugin-anchor" href="#class-accessor-property"><i class="fa fa-link" aria-hidden="true"></i></a>クラスのアクセッサプロパティの定義</h2>
+<!-- textlint-disable no-js-function-paren --><p>クラスに対してメソッドを定義できますが、メソッドは<code>インスタンス名.メソッド名()</code>のように呼び出す必要があります。
 クラスでは、プロパティの参照（getter）、プロパティへの代入（setter）時に呼び出される特殊なメソッドを定義できます。
 このメソッドはプロパティのように振る舞うため<strong>アクセッサプロパティ</strong>と呼ばれます。</p>
-<!-- textlint-enable no-js-function-paren -->
-<p>次のコードでは、プロパティの参照（getter）、プロパティへの代入（setter）に対するアクセッサプロパティを定義しています。
+<!-- textlint-enable no-js-function-paren --><p>次のコードでは、プロパティの参照（getter）、プロパティへの代入（setter）に対するアクセッサプロパティを定義しています。
 アクセッサプロパティはメソッド名（プロパティ名）の前に<code>get</code>または<code>set</code>をつけるだけです。
 getter（<code>get</code>）には仮引数はありませんが、必ず値を返す必要があります。
 setter（<code>set</code>）の仮引数にはプロパティへ代入する値が入りますが、値を返す必要はありません。</p>
-<!-- doctest:disable -->
-<pre><code class="lang-js"><span class="hljs-keyword">class</span> クラス {
+<!-- doctest:disable --><pre><code class="lang-js"><span class="hljs-keyword">class</span> クラス {
     <span class="hljs-comment">// getter</span>
     get プロパティ名() {
         <span class="hljs-keyword">return</span> 値;
@@ -1901,15 +1897,14 @@ numberWrapper.<span class="hljs-property">value</span> = <span class="hljs-numbe
 <!-- Note: インスタンスオブジェクトのアクセッサプロパティ
 インスタンスオブジェクトへも定義できるが、メソッドとは異なり意味の違いがでることはないため省略。
 またフィールドとして定義することはできないため対比は意味がない。
--->
-<h3 id="underbar-private-property"><a name="underbar-private-property" class="plugin-anchor" href="#underbar-private-property"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] <code>_</code>（アンダーバー）から始まるプロパティ名 </h3>
+--><h3 id="underbar-private-property"><a name="underbar-private-property" class="plugin-anchor" href="#underbar-private-property"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] <code>_</code>（アンダーバー）から始まるプロパティ名</h3>
 <p>NumberWrapperの<code>value</code>のアクセッサプロパティで実際に読み書きしているのは、<code>_value</code>プロパティです。
 このように、外から直接読み書きしてほしくないプロパティを<code>_</code>（アンダーバー）から始まる名前にするのはただの習慣であるため、構文としての意味はありません。</p>
 <p>ECMAScript 2022から、外から直接読み書きしてほしくないプライベートなプロパティを定義するPrivateクラスフィールド構文が追加されました。
 Privateクラスフィールド構文では<code>#</code>（ハッシュ）記号をプロパティ名の前につけます。
 そのため、外から直接読み書きしてほしくないプロパティを<code>_</code>からはじめるという慣習は、Privateクラスフィールド構文の利用が進むにつれて使われなくなっていくと考えています。</p>
 <p>Privateクラスフィールド構文については、この後に解説します。</p>
-<h3 id="array-like-length"><a name="array-like-length" class="plugin-anchor" href="#array-like-length"><i class="fa fa-link" aria-hidden="true"></i></a><code>Array.prototype.length</code>をアクセッサプロパティで再現する </h3>
+<h3 id="array-like-length"><a name="array-like-length" class="plugin-anchor" href="#array-like-length"><i class="fa fa-link" aria-hidden="true"></i></a><code>Array.prototype.length</code>をアクセッサプロパティで再現する</h3>
 <p>getterやsetterを利用しないと実現が難しいものとして、<code>Array.prototype.length</code>プロパティがあります。
 Arrayの<code>length</code>プロパティへ値を代入すると、そのインデックス以降の要素は自動的に削除される仕様になっています。</p>
 <p>次のコードでは、配列の要素数（<code>length</code>プロパティ）を小さくすると配列の要素が削除されています。</p>
@@ -1933,8 +1928,7 @@ Arrayの<code>length</code>プロパティは、<code>length</code>プロパテ�
 - 仕様的にもIf newLen ≥ oldLenでは`length`だけを変更している
 - <https://tc39.es/ecma262/#sec-arraysetlength>
 
--->
-<p>ArrayLikeの<code>length</code>プロパティのsetterで要素の追加や削除を実装することで、配列のような<code>length</code>プロパティを実装できます。</p>
+--><p>ArrayLikeの<code>length</code>プロパティのsetterで要素の追加や削除を実装することで、配列のような<code>length</code>プロパティを実装できます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">/**
  * 配列のようなlengthを持つクラス
@@ -1973,7 +1967,7 @@ arrayLike.<span class="hljs-property">length</span> = <span class="hljs-number">
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arrayLike.<span class="hljs-property">items</span>.<span class="hljs-title function_">join</span>(<span class="hljs-string">", "</span>)); <span class="hljs-comment">// =&gt; "1, 2, , , "</span>
 </code></pre>
 <p>このようにアクセッサプロパティでは、プロパティのようでありながら実際にアクセスした際には他のプロパティと連動する動作を実現できます。</p>
-<h2 id="public-class-fields"><a name="public-class-fields" class="plugin-anchor" href="#public-class-fields"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2022] Publicクラスフィールド </h2>
+<h2 id="public-class-fields"><a name="public-class-fields" class="plugin-anchor" href="#public-class-fields"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2022] Publicクラスフィールド</h2>
 <p>クラスでは、<code>constructor</code>メソッドの中でクラスの状態であるインスタンスのプロパティを初期化することを紹介しました。
 先ほども紹介した<code>Counter</code>クラスでは、<code>constructor</code>メソッドの中で<code>count</code>プロパティの初期値を<code>0</code>として定義しています。</p>
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Counter</span> {
@@ -1995,8 +1989,8 @@ arrayLike.<span class="hljs-property">length</span> = <span class="hljs-number">
 </code></pre>
 <p>クラスフィールドを使って先ほどの<code>Counter</code>クラスを書き直してみると次のようになります。
 <code>count</code>プロパティをクラスフィールドとして定義して、その初期値は<code>0</code>としています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Counter</span> {
     count = <span class="hljs-number">0</span>;
     <span class="hljs-title function_">increment</span>(<span class="hljs-params"></span>) {
@@ -2012,8 +2006,8 @@ counter.<span class="hljs-title function_">increment</span>();
 クラスフィールドで定義したプロパティは、クラス内から他のプロパティと同じように<code>this.プロパティ名</code>で参照できます。</p>
 <p>クラスフィールドは<code>constructor</code>メソッドでの初期化と併用が可能です。
 次のコードでは、クラスフィールドと<code>constructor</code>メソッドでそれぞれインスタンスのプロパティを定義しています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// 別々のプロパティ名がそれぞれ定義される</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">MyClass</span> {
     publicField = <span class="hljs-number">1</span>;
@@ -2027,8 +2021,8 @@ counter.<span class="hljs-title function_">increment</span>();
 </code></pre>
 <p>また、クラスフィールドでの初期化処理が行われ、そのあと<code>constructor</code>でのプロパティの定義という処理順となります。
 そのため、同じプロパティ名への定義がある場合は、<code>constructor</code>メソッド内での定義でプロパティは上書きされます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-comment">// 同じプロパティ名の場合は、constructorでの代入が後となる</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">OwnClass</span> {
     publicField = <span class="hljs-number">1</span>;
@@ -2040,7 +2034,7 @@ counter.<span class="hljs-title function_">increment</span>();
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(ownClass.<span class="hljs-property">publicField</span>); <span class="hljs-comment">// =&gt; 2</span>
 </code></pre>
 <p>この<code>publicField</code>プロパティのように、クラスの外からアクセスできるプロパティを定義するクラスフィールドを<strong>Publicクラスフィールド</strong>と呼びます。</p>
-<h3 id="declare-class-fields"><a name="declare-class-fields" class="plugin-anchor" href="#declare-class-fields"><i class="fa fa-link" aria-hidden="true"></i></a>クラスフィールドを使ってプロパティの存在を宣言する </h3>
+<h3 id="declare-class-fields"><a name="declare-class-fields" class="plugin-anchor" href="#declare-class-fields"><i class="fa fa-link" aria-hidden="true"></i></a>クラスフィールドを使ってプロパティの存在を宣言する</h3>
 <p>クラスフィールドでは、プロパティの初期値は省略可能となっています。
 そのため、次のように初期値を省略したPublicクラスフィールドも定義できます。</p>
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">MyClass</span> {
@@ -2052,8 +2046,8 @@ counter.<span class="hljs-title function_">increment</span>();
 この初期値を省略したクラスフィールドの定義は、クラスのインスタンスが持つプロパティを明示するために利用できます。</p>
 <p>次の<code>Loader</code>クラスは、<code>load</code>メソッドを呼び出すまでは、<code>loadedContent</code>プロパティの値は<code>undefined</code>です。
 クラスフィールドを使えば、<code>Loader</code>クラスのインスタンスは、<code>loadedContent</code>というプロパティを持っていることを宣言的に表現できます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Loader</span> {
     loadedContent;
     <span class="hljs-title function_">load</span>(<span class="hljs-params"></span>) {
@@ -2073,13 +2067,13 @@ counter.<span class="hljs-title function_">increment</span>();
 <p>しかし、このように実装してしまうと<code>Loader</code>クラスを利用する側は、<code>loadedContent</code>プロパティの存在を<code>load</code>メソッドの中まで読まないとわからないという問題があります。
 これに対して、クラスフィールドを使って「<code>Loader</code>クラスは<code>loadedContent</code>というプロパティを持っている」ということを宣言的に表現できます。
 宣言的にプロパティを定義することで、エディターでのコード補完が可能になったり、コードを読む人に優しいというメリットがあります。</p>
-<h3 id="this-in-class-fields"><a name="this-in-class-fields" class="plugin-anchor" href="#this-in-class-fields"><i class="fa fa-link" aria-hidden="true"></i></a>クラスフィールドでの<code>this</code>はクラスのインスタンスを示す </h3>
+<h3 id="this-in-class-fields"><a name="this-in-class-fields" class="plugin-anchor" href="#this-in-class-fields"><i class="fa fa-link" aria-hidden="true"></i></a>クラスフィールドでの<code>this</code>はクラスのインスタンスを示す</h3>
 <p>クラスフィールドの初期値には任意の式が書け、<code>this</code>も利用できます。
 クラスフィールドでの<code>this</code>は、そのクラスのインスタンスを参照します。</p>
 <p>次のコードでは、<code>up</code>フィールドの初期値に<code>increment</code>メソッドを指定しています。
 JavaScriptでは関数も値として扱えるため、<code>up</code>メソッドを呼び出すと<code>increment</code>メソッドが呼び出されます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Counter</span> {
     count = <span class="hljs-number">0</span>;
     <span class="hljs-comment">// upはincrementメソッドを参照している</span>
@@ -2096,8 +2090,8 @@ counter.<span class="hljs-title function_">up</span>(); <span class="hljs-commen
 <p>次のコードでは、<code>up</code>メソッドをArrow Functionとして定義し、関数内では<code>this.increment</code>メソッドを呼び出しています。
 Arrow Functionで定義した関数における<code>this</code>は、どのような呼び出し方をしても変化しません（「<a href="../function-this/#arrow-function-callback">Arrow Functionでコールバック関数を扱う</a>」を参照）。
 そのため、<code>up</code>メソッドはどのような呼び方をした場合でも<code>this</code>がクラスのインスタンスとなるため、確実に<code>increment</code>メソッドを呼び出せます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Counter</span> {
     count = <span class="hljs-number">0</span>;
     <span class="hljs-comment">// クラスフィールドでの`this`はクラスのインスタンスとなる</span>
@@ -2118,11 +2112,11 @@ Arrow Functionで定義した関数における<code>this</code>は、どのよ�
 <span class="hljs-keyword">const</span> increment = counter.<span class="hljs-property">increment</span>;
 <span class="hljs-title function_">increment</span>(); <span class="hljs-comment">// Error: Uncaught TypeError: this is undefined</span>
 </code></pre>
-<h3 id="difference-between-class-fields-and-instance-property"><a name="difference-between-class-fields-and-instance-property" class="plugin-anchor" href="#difference-between-class-fields-and-instance-property"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] クラスフィールドとインスタンスのプロパティの違い </h3>
+<h3 id="difference-between-class-fields-and-instance-property"><a name="difference-between-class-fields-and-instance-property" class="plugin-anchor" href="#difference-between-class-fields-and-instance-property"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] クラスフィールドとインスタンスのプロパティの違い</h3>
 <p>クラスフィールドで定義したプロパティやメソッドは、クラスのインスタンスにプロパティとして定義されます。
 そのため、クラスフィールドは、<code>constructor</code>の中で<code>this</code>に対してプロパティを追加するのと意味的にはほぼ同じで、見た目がわかりやすくなった構文と捉えることができます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">ExampleClass</span> {
     fieldMethod = <span class="hljs-function">() =&gt;</span> {
         <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"クラスフィールドで定義されたメソッド"</span>);
@@ -2136,8 +2130,8 @@ Arrow Functionで定義した関数における<code>this</code>は、どのよ�
 </code></pre>
 <p>しかし、厳密にはこのふたつのプロパティ定義には異なる点はあります。
 次のように、クラスフィールドと<code>constructor</code>の中で<code>this</code>に追加するプロパティ名に対するsetterを定義してみるとこの違いがわかります。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">ExampleClass</span> {
     field = <span class="hljs-string">"フィールド"</span>;
     <span class="hljs-title function_">constructor</span>(<span class="hljs-params"></span>) {
@@ -2160,11 +2154,10 @@ Arrow Functionで定義した関数における<code>this</code>は、どのよ�
 これは、クラスフィールドは<code>=</code>を使った代入で定義されるのではなく、<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty" target="_blank">Object.defineProperty</a>メソッドを使ってプロパティが定義されるという違いがあります。
 <code>Object.defineProperty</code>を使ったプロパティの定義では、setterは無視してプロパティが定義されます。
 setterは<code>=</code>での代入に反応します。そのため、<code>constructor</code>の中での<code>this.property</code>への代入に対してはsetterが呼び出されます。</p>
-<!-- Note: https://tc39.es/ecma262/#sec-createdataproperty PublicはdefinePropertyを使う -->
-<p>同じプロパティの定義であっても、プロパティの定義の仕組みが微妙に異なる点から、このような挙動の違いが存在しています。
+<!-- Note: https://tc39.es/ecma262/#sec-createdataproperty PublicはdefinePropertyを使う --><p>同じプロパティの定義であっても、プロパティの定義の仕組みが微妙に異なる点から、このような挙動の違いが存在しています。
 しかし、この違いを意識するようなコードを書くことは避けたほうが安全です。
 実際に見た目からこの違いを意識するのは難しく、それを意識させるようなコードは複雑性が高いためです。</p>
-<h2 id="private-class-fields"><a name="private-class-fields" class="plugin-anchor" href="#private-class-fields"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2022] Privateクラスフィールド </h2>
+<h2 id="private-class-fields"><a name="private-class-fields" class="plugin-anchor" href="#private-class-fields"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2022] Privateクラスフィールド</h2>
 <p>クラスフィールド構文で次のように書くと、定義したプロパティはクラスをインスタンス化した後に外からも参照できます。
 そのため、Publicクラスフィールドと呼ばれます。</p>
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> クラス {
@@ -2180,10 +2173,9 @@ setterは<code>=</code>での代入に反応します。そのため、<code>con
 }
 </code></pre>
 <!-- Note: Publicはプロパティ名 https://tc39.es/ecma262/#prod-LiteralPropertyName
-PrivateはただのIdentifier。実体的にはプロパティじゃないのでフィールド名としている -->
-<p>定義したPrivateクラスフィールドは、<code>this.#フィールド名</code>で参照できます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+PrivateはただのIdentifier。実体的にはプロパティじゃないのでフィールド名としている --><p>定義したPrivateクラスフィールドは、<code>this.#フィールド名</code>で参照できます。</p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">PrivateExampleClass</span> {
     #privateField = <span class="hljs-number">42</span>;
     <span class="hljs-title function_">dump</span>(<span class="hljs-params"></span>) {
@@ -2221,9 +2213,8 @@ privateExample.<span class="hljs-title function_">dump</span>();
 <p>Privateクラスフィールドでは、外からアクセスされたくないプロパティを<code>#</code>をつけてクラスフィールドとして定義します。
 次のコードでは、<code>#value</code>はプライベートプロパティとなっているため、構文エラーが発生し外からアクセスできなくなることが確認できます。
 Privateクラスフィールドを使うことで、クラスを利用する際はgetterとsetterを経由しないと<code>#value</code>を参照できなくなりました。</p>
-<!-- textlint-disable eslint -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest: SyntaxError --></p>
+<!-- textlint-disable eslint --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest: SyntaxError -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">NumberWrapper</span> {
     <span class="hljs-comment">// valueはPrivateクラスフィールドとして定義</span>
     #value;
@@ -2244,15 +2235,14 @@ Privateクラスフィールドを使うことで、クラスを利用する際�
 <span class="hljs-comment">// クラスの外からPrivateクラスフィールドには直接はアクセスできない</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(numberWrapper.#value); <span class="hljs-comment">// =&gt; SyntaxError: reference to undeclared private field or method #value</span>
 </code></pre>
-<!-- textlint-enable eslint -->
-<p>Privateクラスフィールドを使うことで、クラスの外からアクセスさせたくないプロパティを宣言できます。
+<!-- textlint-enable eslint --><p>Privateクラスフィールドを使うことで、クラスの外からアクセスさせたくないプロパティを宣言できます。
 これは、実装したクラスの意図しない使われ方を防いだり、クラスの外からプロパティの状態を直接書き換えるといった行為を防げます。</p>
 <p>また、Privateクラスフィールドでは、途中から値が入る場合でもフィールドの宣言が必須となっています。
 次のコードでは、<code>#loadedContent</code>に実際に値が入るのは<code>load</code>メソッドが呼び出されたときです。
 Publicクラスフィールドではフィールドの定義は省略可能でしたが、Privateクラスフィールドでは<code>#loadedContent</code>フィールドの定義が必須となっています。
 言い換えると、Privateクラスフィールドでは、クラスを定義した段階でクラスに存在するすべてのPrivateクラスフィールドを明示する必要があります。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">PrivateLoader</span> {
     <span class="hljs-comment">// 途中で値が入る場合でも最初に`undefined`で初期化されるフィールドの定義が必須</span>
     #loadedContent;
@@ -2261,7 +2251,7 @@ Publicクラスフィールドではフィールドの定義は省略可能で�
     }
 }
 </code></pre>
-<h2 id="static-method"><a name="static-method" class="plugin-anchor" href="#static-method"><i class="fa fa-link" aria-hidden="true"></i></a>静的メソッド </h2>
+<h2 id="static-method"><a name="static-method" class="plugin-anchor" href="#static-method"><i class="fa fa-link" aria-hidden="true"></i></a>静的メソッド</h2>
 <p>インスタンスメソッドは、クラスをインスタンス化して利用します。
 一方、クラスをインスタンス化せずに利用できる静的メソッド（クラスメソッド）もあります。</p>
 <p>静的メソッドの定義方法はメソッド名の前に、<code>static</code>をつけるだけです。</p>
@@ -2324,13 +2314,13 @@ Publicクラスフィールドではフィールドの定義は省略可能で�
 </code></pre>
 <p>このように静的メソッドでの<code>this</code>はクラス自身を参照するため、クラスのインスタンスは参照できません。
 そのため静的メソッドは、クラスのインスタンスを作成する処理やクラスに関係する処理を書くために利用されます。</p>
-<h3 id="static-class-fields"><a name="static-class-fields" class="plugin-anchor" href="#static-class-fields"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2022] 静的クラスフィールド </h3>
+<h3 id="static-class-fields"><a name="static-class-fields" class="plugin-anchor" href="#static-class-fields"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2022] 静的クラスフィールド</h3>
 <p>ES2022で追加されたクラスフィールドでは、インスタンスではなくクラス自体に定義する静的クラスフィールドも利用できます。</p>
 <p>静的クラスフィールドは、フィールドの前に<code>static</code>をつけるだけです。
 静的クラスフィールドで定義したプロパティは、クラス自体のプロパティとして定義されます。
 次のコードでは、Public静的クラスフィールドを使って<code>Colors</code>クラス自体にプロパティを定義しています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Colors</span> {
     <span class="hljs-keyword">static</span> <span class="hljs-variable constant_">GREEN</span> = <span class="hljs-string">"緑"</span>;
     <span class="hljs-keyword">static</span> <span class="hljs-variable constant_">RED</span> = <span class="hljs-string">"赤"</span>;
@@ -2342,8 +2332,8 @@ Publicクラスフィールドではフィールドの定義は省略可能で�
 <p>また、Privateクラスフィールドも静的に利用できます。
 Private静的クラスフィールドは、クラス自体にプロパティを定義したいが、そのプロパティを外から参照されたくない場合に利用します。
 Private静的クラスフィールドはフィールドの前に、<code>static</code>をつけるだけです。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">MyClass</span> {
     <span class="hljs-keyword">static</span> #privateClassProp = <span class="hljs-string">"This is private"</span>;
     <span class="hljs-keyword">static</span> <span class="hljs-title function_">outputPrivate</span>(<span class="hljs-params"></span>) {
@@ -2353,15 +2343,13 @@ Private静的クラスフィールドはフィールドの前に、<code>static<
 }
 <span class="hljs-title class_">MyClass</span>.<span class="hljs-title function_">outputPrivate</span>();
 </code></pre>
-<!-- Note: static class blocksはユースケースが難しいため省かれている -->
-<h2 id="two-instance-method-definition"><a name="two-instance-method-definition" class="plugin-anchor" href="#two-instance-method-definition"><i class="fa fa-link" aria-hidden="true"></i></a>プロトタイプに定義したメソッドとインスタンスに定義したメソッドの違い </h2>
-<!-- 目的: プロトタイプの評価が違うことを知る -->
-<p>ここまでで、プロトタイプメソッドの定義とクラスフィールドを使ったインスタンスに対するメソッドの定義の2種類を見てきました。
+<!-- Note: static class blocksはユースケースが難しいため省かれている --><h2 id="two-instance-method-definition"><a name="two-instance-method-definition" class="plugin-anchor" href="#two-instance-method-definition"><i class="fa fa-link" aria-hidden="true"></i></a>プロトタイプに定義したメソッドとインスタンスに定義したメソッドの違い</h2>
+<!-- 目的: プロトタイプの評価が違うことを知る --><p>ここまでで、プロトタイプメソッドの定義とクラスフィールドを使ったインスタンスに対するメソッドの定義の2種類を見てきました。
 プロトタイプメソッドの定義方法は、メソッドをプロトタイプオブジェクトという特殊なオブジェクトに定義します。
 一方で、クラスフィールドで定義したメソッドは、クラスのインスタンスに対してメソッドを定義します。</p>
 <p>どちらのメソッド定義方法でも、<code>new</code>演算子でインスタンス化したオブジェクトからメソッドを呼び出すことができる点は同じです。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">ExampleClass</span> {
     <span class="hljs-comment">// クラスフィールドを使い、インスタンスにメソッドを定義</span>
     instanceMethod = <span class="hljs-function">() =&gt;</span> {
@@ -2425,7 +2413,7 @@ conflict.<span class="hljs-title function_">method</span>(); <span class="hljs-c
 <p>この挙動は<strong>プロトタイプオブジェクト</strong>と呼ばれる特殊なオブジェクトと<strong>プロトタイプチェーン</strong>と呼ばれる仕組みで成り立っています。
 どちらも<strong>プロトタイプ</strong>とついていることからわかるように、2つで1組のような仕組みです。</p>
 <p>次のセクションでは、<strong>プロトタイプオブジェクト</strong>と<strong>プロトタイプチェーン</strong>とはどのような仕組みなのかを見ていきます。</p>
-<h2 id="prototype"><a name="prototype" class="plugin-anchor" href="#prototype"><i class="fa fa-link" aria-hidden="true"></i></a>プロトタイプオブジェクト </h2>
+<h2 id="prototype"><a name="prototype" class="plugin-anchor" href="#prototype"><i class="fa fa-link" aria-hidden="true"></i></a>プロトタイプオブジェクト</h2>
 <p><strong>プロトタイプメソッド</strong>と<strong>インスタンスオブジェクトのメソッド</strong>を同時に定義しても、互いのメソッドは上書きされるわけでありません。
 なぜなら、プロトタイプメソッドは<strong>プロトタイプオブジェクト</strong>へ、インスタンスオブジェクトのメソッドは<strong>インスタンスオブジェクト</strong>へそれぞれ定義されるためです。</p>
 <p>プロトタイプオブジェクトについては「<a href="../prototype-object/">プロトタイプオブジェクト</a>」の章で簡単に紹介していましたが、改めて解説していきます。</p>
@@ -2457,7 +2445,7 @@ conflict.<span class="hljs-title function_">method</span>(); <span class="hljs-c
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">MyClass</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>.<span class="hljs-property">constructor</span> === <span class="hljs-title class_">MyClass</span>); <span class="hljs-comment">// =&gt; true</span>
 </code></pre>
 <p>このように、プロトタイプメソッドはプロトタイプオブジェクトに定義され、インスタンスオブジェクトのメソッドとは異なるオブジェクトに定義されています。そのため、それぞれの方法でメソッドを定義しても、上書きされることはありません。</p>
-<h2 id="prototype-chain"><a name="prototype-chain" class="plugin-anchor" href="#prototype-chain"><i class="fa fa-link" aria-hidden="true"></i></a>プロトタイプチェーン </h2>
+<h2 id="prototype-chain"><a name="prototype-chain" class="plugin-anchor" href="#prototype-chain"><i class="fa fa-link" aria-hidden="true"></i></a>プロトタイプチェーン</h2>
 <p><code>class</code>構文で定義したプロトタイプメソッドはプロトタイプオブジェクトに定義されます。
 しかし、インスタンス（オブジェクト）にはメソッドが定義されていないのに、インスタンスからクラスのプロトタイプメソッドを呼び出せます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2475,15 +2463,13 @@ instance.<span class="hljs-title function_">method</span>(); <span class="hljs-c
 <li>インスタンス作成時に、インスタンスの<code>[[Prototype]]</code>内部プロパティへプロトタイプオブジェクトの参照を保存する処理</li>
 <li>インスタンスからプロパティ（またはメソッド）を参照するときに、<code>[[Prototype]]</code>内部プロパティまで探索する処理</li>
 </ul>
-<h3 id="write-prototype-chain"><a name="write-prototype-chain" class="plugin-anchor" href="#write-prototype-chain"><i class="fa fa-link" aria-hidden="true"></i></a>インスタンス作成とプロトタイプチェーン </h3>
+<h3 id="write-prototype-chain"><a name="write-prototype-chain" class="plugin-anchor" href="#write-prototype-chain"><i class="fa fa-link" aria-hidden="true"></i></a>インスタンス作成とプロトタイプチェーン</h3>
 <p>クラスから<code>new</code>演算子によってインスタンスを作成する際に、インスタンスにはクラスのプロトタイプオブジェクトへの参照が保存されます。
 このとき、インスタンスからクラスのプロトタイプオブジェクトへの参照は、インスタンスオブジェクトの<code>[[Prototype]]</code>という内部プロパティに保存されます。</p>
 <p><code>[[Prototype]]</code>内部プロパティはECMAScriptの仕様で定められた内部的な表現であるため、通常のプロパティのようにはアクセスできません。
 ここでは説明のために、<code>[[プロパティ名]]</code>という書式でECMAScriptの仕様上に存在する内部プロパティを表現しています。</p>
-<!-- textlint-disable ja-technical-writing/sentence-length -->
-<p><code>[[Prototype]]</code>内部プロパティへプロパティのようにはアクセスできませんが、<code>Object.getPrototypeOf</code>静的メソッドで<code>[[Prototype]]</code>内部プロパティを参照できます。</p>
-<!-- textlint-enable ja-technical-writing/sentence-length -->
-<p>次のコードでは、<code>instance</code>オブジェクトの<code>[[Prototype]]</code>内部プロパティを取得しています。
+<!-- textlint-disable ja-technical-writing/sentence-length --><p><code>[[Prototype]]</code>内部プロパティへプロパティのようにはアクセスできませんが、<code>Object.getPrototypeOf</code>静的メソッドで<code>[[Prototype]]</code>内部プロパティを参照できます。</p>
+<!-- textlint-enable ja-technical-writing/sentence-length --><p>次のコードでは、<code>instance</code>オブジェクトの<code>[[Prototype]]</code>内部プロパティを取得しています。
 その取得した結果がクラスのプロトタイプオブジェクトを参照していることを確認できます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">MyClass</span> {
@@ -2497,13 +2483,13 @@ instance.<span class="hljs-title function_">method</span>(); <span class="hljs-c
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">MyClassPrototype</span> === <span class="hljs-title class_">MyClass</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>); <span class="hljs-comment">// =&gt; true</span>
 </code></pre>
 <p>ここで重要なのは、インスタンスはどのクラスから作られたかやそのクラスのプロトタイプオブジェクトを知っているということです。</p>
-<h4 id="inner-property"><a name="inner-property" class="plugin-anchor" href="#inner-property"><i class="fa fa-link" aria-hidden="true"></i></a>[Note] <code>[[Prototype]]</code>内部プロパティを読み書きする </h4>
+<h4 id="inner-property"><a name="inner-property" class="plugin-anchor" href="#inner-property"><i class="fa fa-link" aria-hidden="true"></i></a>[Note] <code>[[Prototype]]</code>内部プロパティを読み書きする</h4>
 <p><code>Object.getPrototypeOf(オブジェクト)</code>で<code>オブジェクト</code>の<code>[[Prototype]]</code>を読み取ることができます。
 一方、<code>Object.setPrototypeOf(オブジェクト, プロトタイプオブジェクト)</code>で<code>オブジェクト</code>の<code>[[Prototype]]</code>に<code>プロトタイプオブジェクト</code>を設定できます。
 また、<code>[[Prototype]]</code>内部プロパティを通常のプロパティのように扱える<code>__proto__</code>という特殊なアクセッサプロパティが存在します。</p>
 <p>しかし、これらの<code>[[Prototype]]</code>内部プロパティを直接読み書きすることは通常の用途では行いません。
 また、既存のビルトインオブジェクトの動作なども変更できるため、不用意に扱うべきではないでしょう。</p>
-<h3 id="read-prototype-chain"><a name="read-prototype-chain" class="plugin-anchor" href="#read-prototype-chain"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティの参照とプロトタイプチェーン </h3>
+<h3 id="read-prototype-chain"><a name="read-prototype-chain" class="plugin-anchor" href="#read-prototype-chain"><i class="fa fa-link" aria-hidden="true"></i></a>プロパティの参照とプロトタイプチェーン</h3>
 <p>プロトタイプオブジェクトのプロパティがどのようにインスタンスから参照されるかを見ていきます。</p>
 <p>オブジェクトのプロパティを参照するときに、オブジェクト自身がプロパティを持っていない場合でも、そこで探索が終わるわけではありません。
 オブジェクトの<code>[[Prototype]]</code>内部プロパティ（仕様上の内部的なプロパティ）の参照先であるプロトタイプオブジェクトに対しても探索を続けます。
@@ -2533,9 +2519,8 @@ instance.<span class="hljs-title function_">method</span>(); <span class="hljs-c
 <p>このように、インスタンスオブジェクトに<code>method</code>が定義されていなくても、クラスのプロトタイプオブジェクトの<code>method</code>を呼び出すことができます。
 このプロパティを参照する際に、オブジェクト自身から<code>[[Prototype]]</code>内部プロパティへと順番に探す仕組みのことを<strong>プロトタイプチェーン</strong>と呼びます。</p>
 <p>プロトタイプチェーンの仕組みを疑似的なコードとして表現すると次のような動きをしています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
-<pre><code class="lang-js"><span class="hljs-comment">// プロトタイプチェーンの動作の疑似的なコード</span>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } --><pre><code class="lang-js"><span class="hljs-comment">// プロトタイプチェーンの動作の疑似的なコード</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">MyClass</span> {
     <span class="hljs-title function_">method</span>(<span class="hljs-params"></span>) {
         <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"プロトタイプのメソッド"</span>);
@@ -2570,15 +2555,13 @@ instance.<span class="hljs-title function_">method</span>(); <span class="hljs-c
 - これは`[[Prototype]]`という内部プロパティに保存されますが、`__proto__`というアクセッサプロパティで参照できます
 - しかし、`class`構文を利用する場合にはこれを意識して触ることはありません
 
--->
-<h2 id="extends"><a name="extends" class="plugin-anchor" href="#extends"><i class="fa fa-link" aria-hidden="true"></i></a>継承 </h2>
+--><h2 id="extends"><a name="extends" class="plugin-anchor" href="#extends"><i class="fa fa-link" aria-hidden="true"></i></a>継承</h2>
 <p><code>extends</code>キーワードを使うことで既存のクラスを継承できます。 継承とは、クラスの<strong>構造</strong>や<strong>機能</strong>を引き継いだ新しいクラスを定義することです。</p>
-<h3 id="class-extends"><a name="class-extends" class="plugin-anchor" href="#class-extends"><i class="fa fa-link" aria-hidden="true"></i></a>継承したクラスの定義 </h3>
+<h3 id="class-extends"><a name="class-extends" class="plugin-anchor" href="#class-extends"><i class="fa fa-link" aria-hidden="true"></i></a>継承したクラスの定義</h3>
 <p><code>extends</code>キーワードを使って既存のクラスを継承した新しいクラスを定義してみます。
 <code>class</code>構文の右辺に<code>extends</code>キーワードで継承元となる<strong>親クラス</strong>（基底クラス）を指定することで、
 親クラスを継承した<strong>子クラス</strong>（派生クラス）を定義できます。</p>
-<!-- doctest:disable -->
-<pre><code class="lang-js"><span class="hljs-keyword">class</span> 子クラス <span class="hljs-keyword">extends</span> 親クラス {
+<!-- doctest:disable --><pre><code class="lang-js"><span class="hljs-keyword">class</span> 子クラス <span class="hljs-keyword">extends</span> 親クラス {
 }
 </code></pre>
 <p>次のコードでは、<code>Parent</code>クラスを継承した<code>Child</code>クラスを定義しています。
@@ -2590,12 +2573,11 @@ instance.<span class="hljs-title function_">method</span>(); <span class="hljs-c
 }
 <span class="hljs-keyword">const</span> instance = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Child</span>();
 </code></pre>
-<h3 id="class-super"><a name="class-super" class="plugin-anchor" href="#class-super"><i class="fa fa-link" aria-hidden="true"></i></a><code>super</code> </h3>
+<h3 id="class-super"><a name="class-super" class="plugin-anchor" href="#class-super"><i class="fa fa-link" aria-hidden="true"></i></a><code>super</code></h3>
 <p><code>extends</code>を使って定義した子クラスから親クラスを参照するには<code>super</code>というキーワードを利用します。
 もっともシンプルな<code>super</code>を使う例としてコンストラクタの処理を見ていきます。</p>
 <p><code>class</code>構文でも紹介しましたが、クラスは必ず<code>constructor</code>メソッド（コンストラクタ）を持ちます。 これは、継承した子クラスでも同じです。</p>
-<!-- textlint-disable no-js-function-paren -->
-<p>次のコードでは、<code>Parent</code>クラスを継承した<code>Child</code>クラスのコンストラクタで、<code>super()</code>を呼び出しています。
+<!-- textlint-disable no-js-function-paren --><p>次のコードでは、<code>Parent</code>クラスを継承した<code>Child</code>クラスのコンストラクタで、<code>super()</code>を呼び出しています。
 <code>super()</code>は子クラスから親クラスの<code>constructor</code>メソッドを呼び出します。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// 親クラス</span>
@@ -2634,15 +2616,14 @@ instance.<span class="hljs-title function_">method</span>(); <span class="hljs-c
     }
 }
 </code></pre>
-<h3 id="constructor-order"><a name="constructor-order" class="plugin-anchor" href="#constructor-order"><i class="fa fa-link" aria-hidden="true"></i></a>コンストラクタの処理順は親クラスから子クラスへ </h3>
+<h3 id="constructor-order"><a name="constructor-order" class="plugin-anchor" href="#constructor-order"><i class="fa fa-link" aria-hidden="true"></i></a>コンストラクタの処理順は親クラスから子クラスへ</h3>
 <p>コンストラクタの処理順は、親クラスから子クラスへと順番が決まっています。</p>
 <p><code>class</code>構文では必ず親クラスのコンストラクタ処理（<code>super()</code>の呼び出し）を先に行い、その次に子クラスのコンストラクタ処理を行います。
 子クラスのコンストラクタでは、<code>this</code>を触る前に<code>super()</code>で親クラスのコンストラクタ処理を呼び出さないと<code>ReferenceError</code>となるためです。</p>
 <p>次のコードでは、<code>Parent</code>と<code>Child</code>でそれぞれインスタンス（<code>this</code>）の<code>name</code>プロパティに値を書き込んでいます。
 子クラスでは先に<code>super()</code>を呼び出してからでないと<code>this</code>を参照できません。
 そのため、コンストラクタの処理順は<code>Parent</code>から<code>Child</code>という順番に限定されます。</p>
-<!-- textlint-enable no-js-function-paren -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-enable no-js-function-paren --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Parent</span> {
     <span class="hljs-title function_">constructor</span>(<span class="hljs-params"></span>) {
         <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span> = <span class="hljs-string">"Parent"</span>;
@@ -2662,12 +2643,12 @@ instance.<span class="hljs-title function_">method</span>(); <span class="hljs-c
 <span class="hljs-keyword">const</span> child = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Child</span>();
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(child.<span class="hljs-property">name</span>); <span class="hljs-comment">// =&gt; "Child"</span>
 </code></pre>
-<h3 id="class-fields-inheritance"><a name="class-fields-inheritance" class="plugin-anchor" href="#class-fields-inheritance"><i class="fa fa-link" aria-hidden="true"></i></a>クラスフィールドの継承 </h3>
+<h3 id="class-fields-inheritance"><a name="class-fields-inheritance" class="plugin-anchor" href="#class-fields-inheritance"><i class="fa fa-link" aria-hidden="true"></i></a>クラスフィールドの継承</h3>
 <p>Publicクラスフィールドもコンストラクタの処理順と同じく親クラスのフィールドが初期化された後に子クラスのフィールドが初期化されます。
 Publicクラスフィールドは、インスタンスオブジェクトに対してプロパティを定義する構文でした。
 そのため、親クラスで定義されていたフィールドも、実際にインスタンス化したオブジェクトのプロパティとして定義されます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Parent</span> {
     parentField = <span class="hljs-string">"親クラスで定義したフィールド"</span>;
 }
@@ -2680,8 +2661,8 @@ Publicクラスフィールドは、インスタンスオブジェクトに対�
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(instance.<span class="hljs-property">childField</span>); <span class="hljs-comment">// =&gt; "子クラスで定義したフィールド"</span>
 </code></pre>
 <p>同じ名前のフィールドが定義されている場合は、子クラスのフィールド定義で上書きされます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Parent</span> {
     field = <span class="hljs-string">"親クラスで定義したフィールド"</span>;
 }
@@ -2696,9 +2677,8 @@ Publicクラスフィールドは、インスタンスオブジェクトに対�
 一方で、Privateクラスフィールドは、このように親クラスで定義したフィールドは子クラスに定義されません。</p>
 <p>次のコードでは、親クラスで定義したPrivateクラスフィールドを子クラスから参照しようとしています。
 しかし、<code>#parentField</code>は参照できずに構文エラーとなることがわかります。</p>
-<!-- textlint-disable eslint -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest: SyntaxError --></p>
+<!-- textlint-disable eslint --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest: SyntaxError -->
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Parent</span> {
     #parentField = <span class="hljs-string">"親クラスで定義したPrivateフィールド"</span>;
 }
@@ -2711,15 +2691,14 @@ Publicクラスフィールドは、インスタンスオブジェクトに対�
 <span class="hljs-keyword">const</span> instance = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Child</span>();
 instance.<span class="hljs-title function_">dump</span>();
 </code></pre>
-<!-- textlint-enable eslint -->
-<p>これは、PrivateクラスフィールドのPrivateとは各クラスごとのPrivateを守る目的であるためです。
+<!-- textlint-enable eslint --><p>これは、PrivateクラスフィールドのPrivateとは各クラスごとのPrivateを守る目的であるためです。
 継承したクラスからPrivateクラスフィールドが利用できてしまうと、Privateな情報が子クラスに漏れてしまうためです。
 JavaScriptでは、クラスの外に公開したくないが、子クラスからは利用できるようにしたいというような中間の制限を持ったプロパティを定義する構文はありません。</p>
 <p>このように子クラスも含むクラスの外からアクセスを厳密に拒否するPrivateをhard privateと呼びます。
 JavaScriptでのPrivateクラスフィールドはhard privateとなっています。</p>
 <p>一方で、子クラスからのアクセスは許可したり、クラス外からのアクセスが可能となるような特例を持つようなPrivateをsoft privateと呼びます。
 JavaScriptでのsoft privateは、WeakMapやWeakSetを使ってユーザー自身で実装する必要があります（「<a href="../map-and-set/">Map/Set</a>」の章を参照）。</p>
-<h3 id="prototype-inheritance"><a name="prototype-inheritance" class="plugin-anchor" href="#prototype-inheritance"><i class="fa fa-link" aria-hidden="true"></i></a>プロトタイプ継承 </h3>
+<h3 id="prototype-inheritance"><a name="prototype-inheritance" class="plugin-anchor" href="#prototype-inheritance"><i class="fa fa-link" aria-hidden="true"></i></a>プロトタイプ継承</h3>
 <p>次のコードでは<code>extends</code>キーワードを使って<code>Parent</code>クラスを継承した<code>Child</code>クラスを定義しています。
 <code>Parent</code>クラスでは<code>method</code>を定義しているため、これを継承している<code>Child</code>クラスのインスタンスからも呼び出せます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2748,7 +2727,7 @@ instance.<span class="hljs-title function_">method</span>(); <span class="hljs-c
 <p>このプロトタイプチェーンの仕組みにより、<code>method</code>プロパティは<code>Parent.prototype</code>オブジェクトに定義されたものを参照します。</p>
 <p>このようにJavaScriptでは<code>class</code>構文と<code>extends</code>キーワードを使うことでクラスの<strong>機能</strong>を継承できます。
 <code>class</code>構文ではプロトタイプオブジェクトを参照する仕組みによって継承が行われています。 そのため、この継承の仕組みを<strong>プロトタイプ継承</strong>と呼びます。</p>
-<h3 id="static-inheritance"><a name="static-inheritance" class="plugin-anchor" href="#static-inheritance"><i class="fa fa-link" aria-hidden="true"></i></a>静的メソッドの継承 </h3>
+<h3 id="static-inheritance"><a name="static-inheritance" class="plugin-anchor" href="#static-inheritance"><i class="fa fa-link" aria-hidden="true"></i></a>静的メソッドの継承</h3>
 <p>インスタンスとクラスのプロトタイプオブジェクトとの間にはプロトタイプチェーンがあります。
 クラス自身（クラスのコンストラクタ）も親クラス自身（親クラスのコンストラクタ）との間にプロトタイプチェーンがあります。</p>
 <p>簡単に言えば、静的メソッドも継承されるということです。</p>
@@ -2769,9 +2748,8 @@ instance.<span class="hljs-title function_">method</span>(); <span class="hljs-c
 <li><code>Parent</code>コンストラクタ（<code>Child</code>コンストラクタの<code>[[Prototype]]</code>の参照先）</li>
 </ol>
 <p>クラスのコンストラクタ同士にもプロトタイプチェーンの仕組みがあるため、子クラスは親クラスの静的メソッドを呼び出せます。</p>
-<h3 id="super-property"><a name="super-property" class="plugin-anchor" href="#super-property"><i class="fa fa-link" aria-hidden="true"></i></a><code>super</code>プロパティ </h3>
-<!-- textlint-disable no-js-function-paren -->
-<p>子クラスから親クラスのコンストラクタ処理を呼び出すには<code>super()</code>を使います。
+<h3 id="super-property"><a name="super-property" class="plugin-anchor" href="#super-property"><i class="fa fa-link" aria-hidden="true"></i></a><code>super</code>プロパティ</h3>
+<!-- textlint-disable no-js-function-paren --><p>子クラスから親クラスのコンストラクタ処理を呼び出すには<code>super()</code>を使います。
 同じように、子クラスのプロトタイプメソッドからは、<code>super.プロパティ名</code>で親クラスのプロトタイプメソッドを参照できます。</p>
 <p>次のコードでは、<code>Child.prototype.method</code>の中で<code>super.method()</code>と書くことで<code>Parent.prototype.method</code>を呼び出しています。
 このように、子クラスから継承元の親クラスのプロトタイプメソッドは<code>super.プロパティ名</code>で参照できます。</p>
@@ -2800,8 +2778,7 @@ child.<span class="hljs-title function_">method</span>();
 そして<code>Child.prototype.method</code>は<code>super.method</code>を呼び出しているため、<code>Parent.prototype.method</code>が呼び出されます。</p>
 <p>クラスの静的メソッド同士も同じように<code>super.method()</code>と書くことで呼び出せます。
 次のコードでは、<code>Parent</code>を継承した<code>Child</code>から親クラスの静的メソッドを呼び出しています。</p>
-<!-- textlint-enable no-js-function-paren -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-enable no-js-function-paren --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Parent</span> {
     <span class="hljs-keyword">static</span> <span class="hljs-title function_">method</span>(<span class="hljs-params"></span>) {
         <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"Parent.method"</span>);
@@ -2819,7 +2796,7 @@ child.<span class="hljs-title function_">method</span>();
 <span class="hljs-comment">// "Child.method"</span>
 <span class="hljs-comment">// "Parent.method"</span>
 </code></pre>
-<h3 id="instanceof"><a name="instanceof" class="plugin-anchor" href="#instanceof"><i class="fa fa-link" aria-hidden="true"></i></a>継承の判定 </h3>
+<h3 id="instanceof"><a name="instanceof" class="plugin-anchor" href="#instanceof"><i class="fa fa-link" aria-hidden="true"></i></a>継承の判定</h3>
 <p>あるクラスが指定したクラスをプロトタイプ継承しているかは<code>instanceof</code>演算子を使って判定できます。</p>
 <p>次のコードでは、<code>Child</code>のインスタンスは<code>Child</code>クラスと<code>Parent</code>クラスを継承したオブジェクトであることを確認しています。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
@@ -2842,18 +2819,16 @@ child.<span class="hljs-title function_">method</span>();
 - `Symbol.hasInstance`によって詳細は変わるため絶対とは言い切れない
 - <https://tc39.es/ecma262/#sec-symbol.hasinstance>
 
--->
-<p>より具体的な継承の使い方については「<a href="../../use-case/todoapp/">ユースケース:Todoアプリ</a>」の章で見ていきます。</p>
-<h2 id="extends-built-in"><a name="extends-built-in" class="plugin-anchor" href="#extends-built-in"><i class="fa fa-link" aria-hidden="true"></i></a>ビルトインオブジェクトの継承 </h2>
+--><p>より具体的な継承の使い方については「<a href="../../use-case/todoapp/">ユースケース:Todoアプリ</a>」の章で見ていきます。</p>
+<h2 id="extends-built-in"><a name="extends-built-in" class="plugin-anchor" href="#extends-built-in"><i class="fa fa-link" aria-hidden="true"></i></a>ビルトインオブジェクトの継承</h2>
 <p>ここまで自身が定義したクラスを継承してきましたが、ビルトインオブジェクトのコンストラクタも継承できます。
 ビルトインオブジェクトには<code>Array</code>、<code>String</code>、<code>Object</code>、<code>Number</code>、<code>Error</code>、<code>Date</code>などのコンストラクタがあります。
 <code>class</code>構文ではこれらのビルトインオブジェクトを継承できます。</p>
 <p>次のコードでは、ビルトインオブジェクトである<code>Array</code>を継承して独自のメソッドを加えた<code>MyArray</code>クラスを定義しています。
 継承した<code>MyArray</code>は<code>Array</code>の性質であるメソッドや状態管理についての仕組みを継承しています。
 継承した性質に加えて、MyArrayクラスへ<code>first</code>や<code>last</code>といったアクセッサプロパティを追加しています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
-<!-- doctest:meta:{ "ECMAScript": "2022" } --></p>
-<pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">MyArray</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Array</span> {
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- doctest:meta:{ "ECMAScript": "2022" } --><pre><code class="lang-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">MyArray</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Array</span> {
     <span class="hljs-keyword">get</span> <span class="hljs-title function_">first</span>() {
         <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">at</span>(<span class="hljs-number">0</span>);
     }
@@ -2871,7 +2846,7 @@ child.<span class="hljs-title function_">method</span>();
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(array.<span class="hljs-property">last</span>); <span class="hljs-comment">// =&gt; 5</span>
 </code></pre>
 <p><code>Array</code>を継承した<code>MyArray</code>は、<code>Array</code>が元々持つ<code>length</code>プロパティや<code>Array.from</code>静的メソッドなどを継承しているので利用できます。</p>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章ではクラスについて学びました。</p>
 <ul>
 <li>JavaScriptのクラスはプロトタイプベース</li>
@@ -2913,7 +2888,7 @@ child.<span class="hljs-title function_">method</span>();
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptにおけるクラスの定義方法や継承方法を紹介します。プロトタイプベースの言語であるJavaScriptがどのように継承などを実現しているのかを紹介します。","sponsors":[],"title":"クラス","level":"1.3.20","depth":2,"next":{"title":"例外処理","level":"1.3.21","depth":2,"path":"basic/error-try-catch/README.md","ref":"./basic/error-try-catch/README.md","articles":[]},"previous":{"title":"関数とthis","level":"1.3.19","depth":2,"path":"basic/function-this/README.md","ref":"./basic/function-this/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/class/README.md","mtime":"2026-11-22T12:00:03.733Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptにおけるクラスの定義方法や継承方法を紹介します。プロトタイプベースの言語であるJavaScriptがどのように継承などを実現しているのかを紹介します。","sponsors":[],"title":"クラス","level":"1.3.20","depth":2,"next":{"title":"例外処理","level":"1.3.21","depth":2,"path":"basic/error-try-catch/README.md","ref":"./basic/error-try-catch/README.md","articles":[]},"previous":{"title":"関数とthis","level":"1.3.19","depth":2,"path":"basic/function-this/README.md","ref":"./basic/function-this/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/class/README.md","mtime":"2026-11-29T12:23:09.347Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

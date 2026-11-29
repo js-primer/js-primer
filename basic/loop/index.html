@@ -6,7 +6,7 @@
         <title>ループと反復処理 · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="for文やwhile文を使った反復処理についてを紹介します。また、同等の反復処理がArrayのメソッドでも実現できることについても紹介します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,20 +1596,19 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="loop-and-iteration"><a name="loop-and-iteration" class="plugin-anchor" href="#loop-and-iteration"><i class="fa fa-link" aria-hidden="true"></i></a>ループと反復処理 </h1>
+                                <html><head></head><body><h1 id="loop-and-iteration"><a name="loop-and-iteration" class="plugin-anchor" href="#loop-and-iteration"><i class="fa fa-link" aria-hidden="true"></i></a>ループと反復処理</h1>
 <!-- Note: ループと反復処理
 
 - ループの方がより抽象的な概念
 - ループで反復は表現できるが、反復でループは表現できない
 - https://common-lisp.net/project/iterate/doc/Differences-Between-Iterate-and-Loop.html
 
- -->
-<p>この章では、while文やfor文などの基本的な反復処理と制御文について学んでいきます。</p>
+ --><p>この章では、while文やfor文などの基本的な反復処理と制御文について学んでいきます。</p>
 <p>プログラミングにおいて、同じ処理を繰り返すために同じコードを繰り返し書く必要はありません。
 ループやイテレータなどを使い、反復処理として同じ処理を繰り返し実行できます。</p>
 <p>また、for文などのような構文だけではなく、配列のメソッドを利用して反復処理を行う方法もあります。
 配列のメソッドを使った反復処理もよく利用されるため、合わせて見ていきます。</p>
-<h2 id="while-statement"><a name="while-statement" class="plugin-anchor" href="#while-statement"><i class="fa fa-link" aria-hidden="true"></i></a>while文 </h2>
+<h2 id="while-statement"><a name="while-statement" class="plugin-anchor" href="#while-statement"><i class="fa fa-link" aria-hidden="true"></i></a>while文</h2>
 <p>while文は<code>条件式</code>が<code>true</code>であるならば、反復処理を行います。</p>
 <!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">while</span> (条件式) {
@@ -1618,14 +1617,12 @@
 </code></pre>
 <p>while文の実行フローは次のようになります。
 最初から<code>条件式</code>が<code>false</code>である場合は、何も実行せずwhile文は終了します。</p>
-<!-- textlint-disable preset-ja-technical-writing/ja-no-redundant-expression -->
-<ol>
+<!-- textlint-disable preset-ja-technical-writing/ja-no-redundant-expression --><ol>
 <li><code>条件式</code> の評価結果が<code>true</code>なら次のステップへ、<code>false</code>なら終了</li>
 <li><code>実行する文</code>を実行</li>
 <li>ステップ1へ戻る</li>
 </ol>
-<!-- textlint-enable preset-ja-technical-writing/ja-no-redundant-expression -->
-<p>次のコードでは<code>x</code>の値が10未満であるなら、コンソールへ繰り返しログが出力されます。
+<!-- textlint-enable preset-ja-technical-writing/ja-no-redundant-expression --><p>次のコードでは<code>x</code>の値が10未満であるなら、コンソールへ繰り返しログが出力されます。
 また、<code>実行する文</code>にて、<code>x</code>の値を増やし<code>条件式</code>が<code>false</code>となるようにしています。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-javascript"><span class="hljs-keyword">let</span> x = <span class="hljs-number">0</span>;
@@ -1639,7 +1636,7 @@
 <p>つまり、<code>実行する文</code>の中で<code>条件式</code>が<code>false</code>となるような処理を書かないと無限ループします。
 JavaScriptにはより安全な反復処理の書き方があるため、while文は使う場面が限られています。</p>
 <p>安易にwhile文を使うよりも、ほかの書き方で解決できないかを考えてからでも遅くはないでしょう。</p>
-<h2 id="infinite-loop"><a name="infinite-loop" class="plugin-anchor" href="#infinite-loop"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] 無限ループ </h2>
+<h2 id="infinite-loop"><a name="infinite-loop" class="plugin-anchor" href="#infinite-loop"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] 無限ループ</h2>
 <p>反復処理を扱う際に、コードの書き間違いや条件式のミスなどから無限ループを引き起こしてしまう場合があります。
 たとえば、次のコードは条件式の評価結果が常に<code>true</code>となってしまうため、無限ループが発生してしまいます。</p>
 <!-- doctest:disable -->
@@ -1656,7 +1653,7 @@ JavaScriptにはより安全な反復処理の書き方があるため、while�
 Node.jsで実行している場合は<code>Ctrl + C</code>を入力し、終了シグナルを送ることで強制的に停止できます。</p>
 <p>無限ループが発生する原因のほとんどは条件式に関連する実装ミスです。
 まずは条件式の確認をしてみることで問題を解決できるはずです。</p>
-<h2 id="do-while-statement"><a name="do-while-statement" class="plugin-anchor" href="#do-while-statement"><i class="fa fa-link" aria-hidden="true"></i></a>do-while文 </h2>
+<h2 id="do-while-statement"><a name="do-while-statement" class="plugin-anchor" href="#do-while-statement"><i class="fa fa-link" aria-hidden="true"></i></a>do-while文</h2>
 <p>do-while文はwhile文とほとんど同じですが実行順序が異なります。</p>
 <!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">do</span> {
@@ -1680,7 +1677,7 @@ Node.jsで実行している場合は<code>Ctrl + C</code>を入力し、終了�
 </code></pre>
 <p>この仕組みをうまく利用し、ループの開始前とループ中の処理をまとめて書くことができます。
 しかし、while文と同じくほかの書き方で解決できないかを考えてからでも遅くはないでしょう。</p>
-<h2 id="for-statement"><a name="for-statement" class="plugin-anchor" href="#for-statement"><i class="fa fa-link" aria-hidden="true"></i></a>for文 </h2>
+<h2 id="for-statement"><a name="for-statement" class="plugin-anchor" href="#for-statement"><i class="fa fa-link" aria-hidden="true"></i></a>for文</h2>
 <p>for文は繰り返す範囲を指定した反復処理を書くことができます。</p>
 <!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">for</span> (初期化式; 条件式; 増分式) {
@@ -1724,7 +1721,7 @@ Node.jsで実行している場合は<code>Ctrl + C</code>を入力し、終了�
 </code></pre>
 <p>JavaScriptの配列である<code>Array</code>オブジェクトには、反復処理のためのメソッドが備わっています。
 そのため、配列のメソッドを使った反復処理も合わせて見ていきます。</p>
-<h2 id="array-foreach"><a name="array-foreach" class="plugin-anchor" href="#array-foreach"><i class="fa fa-link" aria-hidden="true"></i></a>配列の<code>forEach</code>メソッド </h2>
+<h2 id="array-foreach"><a name="array-foreach" class="plugin-anchor" href="#array-foreach"><i class="fa fa-link" aria-hidden="true"></i></a>配列の<code>forEach</code>メソッド</h2>
 <p>配列には<code>forEach</code>メソッドというfor文と同じように反復処理を行うメソッドがあります。</p>
 <p><code>forEach</code>メソッドでの反復処理は、次のように書けます。</p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> array = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
@@ -1766,7 +1763,7 @@ array.<span class="hljs-title function_">forEach</span>(<span class="hljs-functi
 </code></pre>
 <p><code>forEach</code>はfor文の<code>条件式</code>に相当するものはなく、必ず配列のすべての要素を反復処理します。
 変数<code>i</code>といった一時的な値を定義する必要がないため、シンプルに反復処理を書けます。</p>
-<h2 id="break-statement"><a name="break-statement" class="plugin-anchor" href="#break-statement"><i class="fa fa-link" aria-hidden="true"></i></a>break文 </h2>
+<h2 id="break-statement"><a name="break-statement" class="plugin-anchor" href="#break-statement"><i class="fa fa-link" aria-hidden="true"></i></a>break文</h2>
 <p>break文は処理中の文から抜けて次の文へ移行する制御文です。
 while、do-while、forの中で使い、処理中のループを抜けて次の文へ制御を移します。</p>
 <pre><code class="lang-js"><span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) {
@@ -1833,7 +1830,7 @@ while、do-while、forの中で使い、処理中のループを抜けて次の�
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">isEvenIncluded</span>(numbers)); <span class="hljs-comment">// =&gt; true</span>
 </code></pre>
 <p>偶数を見つけたらすぐにreturnすることで一時的な変数が不要となり、より簡潔に書けました。</p>
-<h3 id="array-some"><a name="array-some" class="plugin-anchor" href="#array-some"><i class="fa fa-link" aria-hidden="true"></i></a>配列の<code>some</code>メソッド </h3>
+<h3 id="array-some"><a name="array-some" class="plugin-anchor" href="#array-some"><i class="fa fa-link" aria-hidden="true"></i></a>配列の<code>some</code>メソッド</h3>
 <p>先ほどの<code>isEvenIncluded</code>関数は、偶数を見つけたら <code>true</code> を返す関数でした。
 配列では<code>some</code>メソッドで同様のことが行えます。</p>
 <p><code>some</code>メソッドは、配列の各要素をテストする処理をコールバック関数として受け取ります。
@@ -1852,7 +1849,7 @@ while、do-while、forの中で使い、処理中のループを抜けて次の�
 <span class="hljs-keyword">const</span> numbers = [<span class="hljs-number">1</span>, <span class="hljs-number">5</span>, <span class="hljs-number">10</span>, <span class="hljs-number">15</span>, <span class="hljs-number">20</span>];
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(numbers.<span class="hljs-title function_">some</span>(isEven)); <span class="hljs-comment">// =&gt; true</span>
 </code></pre>
-<h2 id="continue-statement"><a name="continue-statement" class="plugin-anchor" href="#continue-statement"><i class="fa fa-link" aria-hidden="true"></i></a>continue文 </h2>
+<h2 id="continue-statement"><a name="continue-statement" class="plugin-anchor" href="#continue-statement"><i class="fa fa-link" aria-hidden="true"></i></a>continue文</h2>
 <p>continue文は現在の反復処理を終了して、次の反復処理を行います。
 continue文は、while、do-while、forの中で使うことができます。</p>
 <p>たとえば、while文の処理中で<code>continue</code>文が実行されると、現在の反復処理はその時点で終了されます。
@@ -1897,7 +1894,7 @@ continue文は、while、do-while、forの中で使うことができます。</
 <p>この場合、条件が複雑になってきた場合にネストが深くなってコードが読みにくくなります。
 そのため、<a href="../condition/">ネストしたif文</a>のうるう年の例でも紹介したように、
 できるだけ早い段階でそれ以上処理を続けない宣言をすることで、複雑なコードになることを避けています。</p>
-<h3 id="array-filter"><a name="array-filter" class="plugin-anchor" href="#array-filter"><i class="fa fa-link" aria-hidden="true"></i></a>配列の<code>filter</code>メソッド </h3>
+<h3 id="array-filter"><a name="array-filter" class="plugin-anchor" href="#array-filter"><i class="fa fa-link" aria-hidden="true"></i></a>配列の<code>filter</code>メソッド</h3>
 <p>配列から特定の値だけを集めた新しい配列を作るには<code>filter</code>メソッドを利用できます。</p>
 <p><code>filter</code>メソッドには、配列の各要素をテストする処理をコールバック関数として渡します。
 コールバック関数が<code>true</code>を返した要素のみを集めた新しい配列を返します。</p>
@@ -1917,7 +1914,7 @@ continue文は、while、do-while、forの中で使うことができます。</
 <span class="hljs-keyword">const</span> array = [<span class="hljs-number">1</span>, <span class="hljs-number">5</span>, <span class="hljs-number">10</span>, <span class="hljs-number">15</span>, <span class="hljs-number">20</span>];
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(array.<span class="hljs-title function_">filter</span>(isEven)); <span class="hljs-comment">// =&gt; [10, 20]</span>
 </code></pre>
-<h2 id="for-in-statement"><a name="for-in-statement" class="plugin-anchor" href="#for-in-statement"><i class="fa fa-link" aria-hidden="true"></i></a>for...in文 </h2>
+<h2 id="for-in-statement"><a name="for-in-statement" class="plugin-anchor" href="#for-in-statement"><i class="fa fa-link" aria-hidden="true"></i></a>for...in文</h2>
 <p>for...in文はオブジェクトのプロパティに対して、反復処理を行います。<sup><a href="#fn_1" id="reffn_1">1</a></sup></p>
 <!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">for</span> (プロパティ <span class="hljs-keyword">in</span> オブジェクト) {
@@ -1980,7 +1977,7 @@ for...in文が列挙する配列オブジェクトのプロパティ名は、要
 <p>配列の内容に対して反復処理を行う場合は、for文や<code>forEach</code>メソッド、後述するfor...of文を使うべきでしょう。</p>
 <p>このようにfor...in文は正しく扱うのが難しいですが、代わりとなる手段が豊富にあります。
 そのため、for...in文の利用は避け、<code>Object.keys</code>静的メソッドなどを使って配列として反復処理するなど別の方法を考えたほうがよいでしょう。</p>
-<h2 id="for-of-statement"><a name="for-of-statement" class="plugin-anchor" href="#for-of-statement"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] for...of文 </h2>
+<h2 id="for-of-statement"><a name="for-of-statement" class="plugin-anchor" href="#for-of-statement"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] for...of文</h2>
 <p>最後にfor...of文についてです。</p>
 <p>JavaScriptでは、<code>Symbol.iterator</code>という特別な名前のメソッドを実装したオブジェクトを<strong>iterable</strong>と呼びます。
 iterableオブジェクトは、for...of文で反復処理できます。</p>
@@ -2016,7 +2013,7 @@ for...in文とは異なり、インデックス値ではなく配列の値を列
 </code></pre>
 <p>そのほかにも、<code>TypedArray</code>、<code>Map</code>、<code>Set</code>、DOM NodeListなど、<code>Symbol.iterator</code>が実装されているオブジェクトは多いです。
 for...of文は、それらのiterableオブジェクトで反復処理に利用できます。</p>
-<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="conclusion"><a name="conclusion" class="plugin-anchor" href="#conclusion"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では、for文などの構文での反復処理と配列のメソッドを使った反復処理について比較しながら見ていきました。
 for文などの構文ではcontinue文やbreak文が利用できますが、配列のメソッドではそれらは利用できません。
 一方で配列のメソッドは、一時的な変数を管理する必要がないことや、処理をコールバック関数として書くという違いがあります。</p>
@@ -2056,7 +2053,7 @@ for文などの構文ではcontinue文やbreak文が利用できますが、配�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"for文やwhile文を使った反復処理についてを紹介します。また、同等の反復処理がArrayのメソッドでも実現できることについても紹介します。","sponsors":[],"title":"ループと反復処理","level":"1.3.11","depth":2,"next":{"title":"オブジェクト","level":"1.3.12","depth":2,"path":"basic/object/README.md","ref":"./basic/object/README.md","articles":[]},"previous":{"title":"条件分岐","level":"1.3.10","depth":2,"path":"basic/condition/README.md","ref":"./basic/condition/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/loop/README.md","mtime":"2026-11-22T12:00:03.739Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"for文やwhile文を使った反復処理についてを紹介します。また、同等の反復処理がArrayのメソッドでも実現できることについても紹介します。","sponsors":[],"title":"ループと反復処理","level":"1.3.11","depth":2,"next":{"title":"オブジェクト","level":"1.3.12","depth":2,"path":"basic/object/README.md","ref":"./basic/object/README.md","articles":[]},"previous":{"title":"条件分岐","level":"1.3.10","depth":2,"path":"basic/condition/README.md","ref":"./basic/condition/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/loop/README.md","mtime":"2026-11-29T12:23:09.351Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

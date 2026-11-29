@@ -6,7 +6,7 @@
         <title>データ型とリテラル · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptの値の種類にあたるデータ型についてを紹介します。データ型には大きく分けてプリミティブ型とオブジェクトがあり、それぞれのデータ型を簡単なコード例とともに紹介していきます。一部のデータ型にはリテラルというデータ型を簡単に記述するための構文が用意されており、リテラルについても合わせて紹介していきます。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,8 +1596,8 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="data-type-and-literal"><a name="data-type-and-literal" class="plugin-anchor" href="#data-type-and-literal"><i class="fa fa-link" aria-hidden="true"></i></a>データ型とリテラル </h1>
-<h2 id="data-type"><a name="data-type" class="plugin-anchor" href="#data-type"><i class="fa fa-link" aria-hidden="true"></i></a>データ型 </h2>
+                                <html><head></head><body><h1 id="data-type-and-literal"><a name="data-type-and-literal" class="plugin-anchor" href="#data-type-and-literal"><i class="fa fa-link" aria-hidden="true"></i></a>データ型とリテラル</h1>
+<h2 id="data-type"><a name="data-type" class="plugin-anchor" href="#data-type"><i class="fa fa-link" aria-hidden="true"></i></a>データ型</h2>
 <p>JavaScriptは動的型付け言語に分類される言語であるため、静的型付け言語のような<strong>変数の型</strong>はありません。
 しかし、文字列、数値、真偽値といった<strong>値の型</strong>は存在します。
 これらの値の型のことを<strong>データ型</strong>と呼びます。</p>
@@ -1650,7 +1650,7 @@ JavaScriptでは、文字列も一度作成したら変更できないイミュ�
 <p>このことからもわかるように<code>typeof</code>演算子は、プリミティブ型またはオブジェクトかを判別するものです。
 <code>typeof</code>演算子では、オブジェクトの詳細な種類を判定できないことは、覚えておくとよいでしょう。
 各オブジェクトの判定方法については、それぞれのオブジェクトの章で見ていきます。</p>
-<h2 id="literal"><a name="literal" class="plugin-anchor" href="#literal"><i class="fa fa-link" aria-hidden="true"></i></a>リテラル </h2>
+<h2 id="literal"><a name="literal" class="plugin-anchor" href="#literal"><i class="fa fa-link" aria-hidden="true"></i></a>リテラル</h2>
 <p>プリミティブ型の値や一部のオブジェクトは、<strong>リテラル</strong>を使うことで簡単に定義できるようになっています。</p>
 <p>リテラルとはプログラム上で数値や文字列など、データ型の値を直接記述できるように構文として定義されたものです。
 たとえば、<code>"</code>と<code>"</code>で囲んだ範囲が文字列リテラルで、これは文字列型のデータを表現しています。</p>
@@ -1688,10 +1688,9 @@ JavaScriptでは、文字列も一度作成したら変更できないイミュ�
 倍精度浮動小数では64ビットで数値を表現します。
 64ビットのうち52ビットを数字の格納のために使い、11ビットを小数点の位置に使い、残りの1ビットはプラスとマイナスの符号です。
 そのため、正確に扱える数値の最大値は<code>2^53-1</code>（2の53乗から1引いた値）となります。</p>
-<h4 id="integer-literal"><a name="integer-literal" class="plugin-anchor" href="#integer-literal"><i class="fa fa-link" aria-hidden="true"></i></a>整数リテラル </h4>
+<h4 id="integer-literal"><a name="integer-literal" class="plugin-anchor" href="#integer-literal"><i class="fa fa-link" aria-hidden="true"></i></a>整数リテラル</h4>
 <p>整数リテラルには次の4種類があります。</p>
-<!-- textlint-disable preset-ja-technical-writing/no-doubled-joshi -->
-<ul>
+<!-- textlint-disable preset-ja-technical-writing/no-doubled-joshi --><ul>
 <li>10進数: 数字の組み合わせ<ul>
 <li>ただし、複数の数字を組み合わせた際に、先頭を<code>0</code>から開始すると8進数として扱われる場合があります</li>
 <li>例）<code>0</code>、<code>2</code>、<code>10</code></li>
@@ -1712,8 +1711,7 @@ JavaScriptでは、文字列も一度作成したら変更できないイミュ�
 </ul>
 </li>
 </ul>
-<!-- textlint-enable preset-ja-technical-writing/no-doubled-joshi -->
-<p>0から9の数字のみで書かれた数値は、10進数として扱われます。</p>
+<!-- textlint-enable preset-ja-technical-writing/no-doubled-joshi --><p>0から9の数字のみで書かれた数値は、10進数として扱われます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">1</span>); <span class="hljs-comment">// =&gt; 1</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">10</span>); <span class="hljs-comment">// =&gt; 10</span>
@@ -1721,15 +1719,13 @@ JavaScriptでは、文字列も一度作成したら変更できないイミュ�
 </code></pre>
 <p><code>0b</code>からはじまる2進数リテラルは、ビットを表現するのによく利用されています。
 <code>b</code>は2進数を表すbinaryを意味しています。</p>
-<!-- 具体的な言及はないけどSyntaxを参照: https://tc39.es/ecma262/#prod-BinaryIntegerLiteral -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- 具体的な言及はないけどSyntaxを参照: https://tc39.es/ecma262/#prod-BinaryIntegerLiteral --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">0b1111</span>); <span class="hljs-comment">// =&gt; 15</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">0b10000000000</span>); <span class="hljs-comment">// =&gt; 1024</span>
 </code></pre>
 <p><code>0o</code>からはじまる8進数リテラルは、ファイルのパーミッションを表現するのによく利用されています。
 <code>o</code>は8進数を表すoctalを意味しています。</p>
-<!-- https://tc39.es/ecma262/#prod-OctalIntegerLiteral -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- https://tc39.es/ecma262/#prod-OctalIntegerLiteral --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">0o644</span>);  <span class="hljs-comment">// =&gt; 420</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">0o777</span>);  <span class="hljs-comment">// =&gt; 511</span>
 </code></pre>
@@ -1744,8 +1740,7 @@ JavaScriptでは、文字列も一度作成したら変更できないイミュ�
 </code></pre>
 <p><code>0x</code>からはじまる16進数リテラルは、文字のコードポイントやRGB値の表現などに利用されています。
 <code>x</code>は16進数を表すhexを意味しています。</p>
-<!-- https://tc39.es/ecma262/#prod-HexIntegerLiteral -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- https://tc39.es/ecma262/#prod-HexIntegerLiteral --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">0xFF</span>); <span class="hljs-comment">// =&gt; 255</span>
 <span class="hljs-comment">// 小文字で書いても意味は同じ</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">0xff</span>); <span class="hljs-comment">// =&gt; 255</span>
@@ -1759,8 +1754,7 @@ JavaScriptでは、文字列も一度作成したら変更できないイミュ�
 <th>用途</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>10進数</td>
 <td>42</td>
 <td>数値</td>
@@ -1780,9 +1774,8 @@ JavaScriptでは、文字列も一度作成したら変更できないイミュ�
 <td>0xEEFF</td>
 <td>文字のコードポイント、RGB値など</td>
 </tr>
-</tbody>
-</table>
-<h4 id="floating-point-number-literal"><a name="floating-point-number-literal" class="plugin-anchor" href="#floating-point-number-literal"><i class="fa fa-link" aria-hidden="true"></i></a>浮動小数点数リテラル </h4>
+</tbody></table>
+<h4 id="floating-point-number-literal"><a name="floating-point-number-literal" class="plugin-anchor" href="#floating-point-number-literal"><i class="fa fa-link" aria-hidden="true"></i></a>浮動小数点数リテラル</h4>
 <p>浮動小数点数をリテラルとして書く場合には、次の2種類の表記が利用できます。</p>
 <ul>
 <li><code>3.14159</code> のような <code>.</code>（ドット）を含んだ数値</li>
@@ -1802,7 +1795,7 @@ JavaScriptでは、文字列も一度作成したら変更できないイミュ�
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-number">2e8</span>; <span class="hljs-comment">// =&gt; 200000000</span>
 </code></pre>
-<h3 id="bigint-literal"><a name="bigint-literal" class="plugin-anchor" href="#bigint-literal"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2020] BigInt </h3>
+<h3 id="bigint-literal"><a name="bigint-literal" class="plugin-anchor" href="#bigint-literal"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2020] BigInt</h3>
 <p>JavaScriptでは、<code>1</code>や<code>3.14159</code>などの数値リテラルは<a href="https://ja.wikipedia.org/wiki/IEEE_754" target="_blank">IEEE 754</a>で定義された倍精度浮動小数となります。
 倍精度浮動小数で正確に扱える数値の最大値は<code>2^53-1</code>（2の53乗から1引いた値である<code>9007199254740991</code>）です。
 この数値リテラルで安全に表せる最大の数値は<code>Number.MAX_SAFE_INTEGER</code>として定義されています。</p>
@@ -1823,8 +1816,7 @@ JavaScriptでは、文字列も一度作成したら変更できないイミュ�
 <!-- doctest:SyntaxError -->
 <pre><code class="lang-js"><span class="hljs-number">1.</span><span class="hljs-number">2n</span>; <span class="hljs-comment">// =&gt; SyntaxError</span>
 </code></pre>
-<!-- textlint-enable -->
-<h3 id="numeric-separators"><a name="numeric-separators" class="plugin-anchor" href="#numeric-separators"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2021] Numeric Separators </h3>
+<!-- textlint-enable --><h3 id="numeric-separators"><a name="numeric-separators" class="plugin-anchor" href="#numeric-separators"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2021] Numeric Separators</h3>
 <p>数値が大きくなるほど、桁数の見間違いなどが発生しやすくなります。
 次のコードは、1兆を数値リテラルで書いていますが、桁数を読み取りにくいです。</p>
 <pre><code class="lang-js"><span class="hljs-number">1000000000000</span>;
@@ -1844,28 +1836,23 @@ Numeric Separatorsは、数値リテラル内では区切り文字として<code
 0x52_; <span class="hljs-comment">// =&gt; SyntaxError</span>
 1234n_; <span class="hljs-comment">// =&gt; SyntaxError</span>
 </code></pre>
-<!-- textlint-enable -->
-<h3 id="string"><a name="string" class="plugin-anchor" href="#string"><i class="fa fa-link" aria-hidden="true"></i></a>文字列（String）</h3>
+<!-- textlint-enable --><h3 id="string"><a name="string" class="plugin-anchor" href="#string"><i class="fa fa-link" aria-hidden="true"></i></a>文字列（String）</h3>
 <p>文字列リテラル共通のルールとして、同じ記号で囲んだ内容を文字列として扱います。
 文字列リテラルとして次の3種類のリテラルがありますが、その評価結果はすべて同じ<code>"文字列"</code>になります。</p>
-<!-- textlint-disable eslint -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-disable eslint --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">"文字列"</span>); <span class="hljs-comment">// =&gt; "文字列"</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">'文字列'</span>); <span class="hljs-comment">// =&gt; "文字列"</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`文字列`</span>); <span class="hljs-comment">// =&gt; "文字列"</span>
 </code></pre>
-<!-- textlint-enable eslint -->
-<h4 id="double-quote-and-single-quote"><a name="double-quote-and-single-quote" class="plugin-anchor" href="#double-quote-and-single-quote"><i class="fa fa-link" aria-hidden="true"></i></a>ダブルクォートとシングルクォート </h4>
+<!-- textlint-enable eslint --><h4 id="double-quote-and-single-quote"><a name="double-quote-and-single-quote" class="plugin-anchor" href="#double-quote-and-single-quote"><i class="fa fa-link" aria-hidden="true"></i></a>ダブルクォートとシングルクォート</h4>
 <p><code>"</code>（ダブルクォート）と<code>'</code>（シングルクォート）はまったく同じ意味となります。
 PHPやRubyなどとは違い、どちらのリテラルでも評価結果は同じとなります。</p>
 <p>文字列リテラルは同じ記号で囲む必要があるため、次のように文字列の中に同じ記号が出現した場合は、
 <code>\'</code>のように<code>\</code>（バックスラッシュ）を使ってエスケープしなければなりません。</p>
-<!-- textlint-disable eslint -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-disable eslint --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-string">'8 o\'clock'</span>; <span class="hljs-comment">// =&gt; "8 o'clock"</span>
 </code></pre>
-<!-- textlint-enable eslint -->
-<p>また、文字列内部に出現しない別のクォート記号を使うことで、エスケープをせずに書くこともできます。</p>
+<!-- textlint-enable eslint --><p>また、文字列内部に出現しない別のクォート記号を使うことで、エスケープをせずに書くこともできます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-string">"8 o'clock"</span>; <span class="hljs-comment">// =&gt; "8 o'clock"</span>
 </code></pre>
@@ -1881,12 +1868,10 @@ PHPやRubyなどとは違い、どちらのリテラルでも評価結果は同�
 </code></pre>
 <p>シングルクォートとダブルクォートの文字列リテラルに改行を入れるには、エスケープシーケンスを使わないといけません。
 これに対してES2015から導入されたテンプレートリテラルでは、複数行の文字列を直感的に書くことができます。</p>
-<h4 id="template-literal"><a name="template-literal" class="plugin-anchor" href="#template-literal"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] テンプレートリテラル </h4>
-<!-- textlint-disable ja-technical-writing/sentence-length -->
-<p>テンプレートリテラルは、<code>`</code>（バッククォート）で囲んだ範囲を文字列とするリテラルです。
+<h4 id="template-literal"><a name="template-literal" class="plugin-anchor" href="#template-literal"><i class="fa fa-link" aria-hidden="true"></i></a>[ES2015] テンプレートリテラル</h4>
+<!-- textlint-disable ja-technical-writing/sentence-length --><p>テンプレートリテラルは、<code>`</code>（バッククォート）で囲んだ範囲を文字列とするリテラルです。
 テンプレートリテラルでは、複数行の文字列を改行記号のエスケープシーケンス（<code>\n</code>）を使わずにそのまま書くことができます。</p>
-<!-- textlint-enable ja-technical-writing/sentence-length -->
-<p>複数行の文字列も<code>`</code>で囲めば、そのまま書くことができます。</p>
+<!-- textlint-enable ja-technical-writing/sentence-length --><p>複数行の文字列も<code>`</code>で囲めば、そのまま書くことができます。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-string">`複数行の
 文字列を
@@ -1899,12 +1884,10 @@ PHPやRubyなどとは違い、どちらのリテラルでも評価結果は同�
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`これは<span class="hljs-subst">${str}</span>です`</span>); <span class="hljs-comment">// =&gt; "これは文字列です"</span>
 </code></pre>
 <p>テンプレートリテラルも他の文字列リテラルと同様に同じリテラル記号を内包したい場合は、<code>\</code>を使ってエスケープする必要があります。</p>
-<!-- textlint-disable eslint -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-disable eslint --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-string">`This is \`code\``</span>;<span class="hljs-comment">// =&gt; "This is `code`"</span>
 </code></pre>
-<!-- textlint-enable eslint -->
-<h3 id="null-literal"><a name="null-literal" class="plugin-anchor" href="#null-literal"><i class="fa fa-link" aria-hidden="true"></i></a>nullリテラル </h3>
+<!-- textlint-enable eslint --><h3 id="null-literal"><a name="null-literal" class="plugin-anchor" href="#null-literal"><i class="fa fa-link" aria-hidden="true"></i></a>nullリテラル</h3>
 <p>nullリテラルは<code>null</code>値を返すリテラルです。
 <code>null</code>は「値がない」ということを表現する値です。</p>
 <p>次のように、未定義の変数を参照した場合は、
@@ -1919,27 +1902,25 @@ PHPやRubyなどとは違い、どちらのリテラルでも評価結果は同�
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> foo = <span class="hljs-literal">null</span>;
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(foo); <span class="hljs-comment">// =&gt; null</span>
 </code></pre>
-<h2 id="undefined-is-not-literal"><a name="undefined-is-not-literal" class="plugin-anchor" href="#undefined-is-not-literal"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] undefinedはリテラルではない </h2>
+<h2 id="undefined-is-not-literal"><a name="undefined-is-not-literal" class="plugin-anchor" href="#undefined-is-not-literal"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] undefinedはリテラルではない</h2>
 <p>プリミティブ型として紹介した<code>undefined</code>はリテラルではありません。
 <code>undefined</code>はただのグローバル変数で、<code>undefined</code>という値を持っているだけです。</p>
 <p>次のように、<code>undefined</code>はただのグローバル変数であるため、同じ<code>undefined</code>という名前のローカル変数を宣言できます。</p>
-<!-- textlint-disable eslint -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-disable eslint --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">fn</span>(<span class="hljs-params"></span>){
     <span class="hljs-keyword">const</span> <span class="hljs-literal">undefined</span> = <span class="hljs-string">"独自の未定義値"</span>; <span class="hljs-comment">// undefinedという名前の変数をエラーなく定義できる</span>
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-literal">undefined</span>); <span class="hljs-comment">// =&gt; "独自の未定義値"</span>
 }
 <span class="hljs-title function_">fn</span>();
 </code></pre>
-<!-- textlint-enable eslint -->
-<p>これに対して<code>true</code>、<code>false</code>、<code>null</code>などはグローバル変数ではなくリテラルであるため、同じ名前の変数を定義することはできません。
+<!-- textlint-enable eslint --><p>これに対して<code>true</code>、<code>false</code>、<code>null</code>などはグローバル変数ではなくリテラルであるため、同じ名前の変数を定義することはできません。
 リテラルは変数名として利用できない予約語のようなものであるため、再定義しようとすると構文エラー（SyntaxError）となります。</p>
 <p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-javascript"><span class="hljs-keyword">let</span> <span class="hljs-literal">null</span>; <span class="hljs-comment">// =&gt; SyntaxError</span>
 </code></pre>
 <p>ここでは、説明のために<code>undefined</code>というローカル変数を宣言しましたが、<code>undefined</code>の再定義は非推奨です。
 無用な混乱を生むだけなので避けるべきです。</p>
-<h3 id="object"><a name="object" class="plugin-anchor" href="#object"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトリテラル </h3>
+<h3 id="object"><a name="object" class="plugin-anchor" href="#object"><i class="fa fa-link" aria-hidden="true"></i></a>オブジェクトリテラル</h3>
 <p>JavaScriptにおいて、オブジェクトはあらゆるものの基礎となります。
 そのオブジェクトを作成する方法として、オブジェクトリテラルがあります。
 オブジェクトリテラルは<code>{}</code>（中カッコ）を書くことで、新しいオブジェクトを作成できます。</p>
@@ -1981,18 +1962,16 @@ object<span class="hljs-number">.123</span>
 <p>オブジェクトはとても重要で、これから紹介する配列や正規表現もこのオブジェクトが元となっています。
 詳細は「<a href="../object/">オブジェクト</a>」の章で解説します。
 ここでは、オブジェクトリテラル（<code>{</code>と<code>}</code>）が出てきたら、新しいオブジェクトを作成しているんだなと思ってください。</p>
-<h3 id="array"><a name="array" class="plugin-anchor" href="#array"><i class="fa fa-link" aria-hidden="true"></i></a>配列リテラル </h3>
+<h3 id="array"><a name="array" class="plugin-anchor" href="#array"><i class="fa fa-link" aria-hidden="true"></i></a>配列リテラル</h3>
 <p>オブジェクトリテラルと並んで、よく使われるリテラルとして配列リテラルがあります。
 配列リテラルは<code>[</code>と<code>]</code>で値をカンマ区切りで囲み、その値を持つArrayオブジェクトを作成します。
 配列（Arrayオブジェクト）とは、複数の値に順序をつけて格納できるオブジェクトの一種です。</p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> emptyArray = []; <span class="hljs-comment">// 空の配列を作成</span>
 <span class="hljs-keyword">const</span> array = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>]; <span class="hljs-comment">// 値を持った配列を作成</span>
 </code></pre>
-<!-- textlint-disable prh -->
-<p>配列は<code>0</code>からはじまるインデックス（添字）に、対応した値を保持しています。
+<!-- textlint-disable prh --><p>配列は<code>0</code>からはじまるインデックス（添字）に、対応した値を保持しています。
 作成した配列の要素を取得するには、配列に対して<code>array[index]</code>という構文で指定したインデックスの値を参照できます。</p>
-<!-- textlint-enable prh -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-enable prh --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> array = [<span class="hljs-string">"index:0"</span>, <span class="hljs-string">"index:1"</span>, <span class="hljs-string">"index:2"</span>];
 <span class="hljs-comment">// 0番目の要素を参照</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(array[<span class="hljs-number">0</span>]); <span class="hljs-comment">// =&gt; "index:0"</span>
@@ -2000,7 +1979,7 @@ object<span class="hljs-number">.123</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(array[<span class="hljs-number">1</span>]); <span class="hljs-comment">// =&gt; "index:1"</span>
 </code></pre>
 <p>配列についての詳細は「<a href="../array/">配列</a>」の章で解説します。</p>
-<h3 id="regexp-literal"><a name="regexp-literal" class="plugin-anchor" href="#regexp-literal"><i class="fa fa-link" aria-hidden="true"></i></a>正規表現リテラル </h3>
+<h3 id="regexp-literal"><a name="regexp-literal" class="plugin-anchor" href="#regexp-literal"><i class="fa fa-link" aria-hidden="true"></i></a>正規表現リテラル</h3>
 <p>JavaScriptは正規表現をリテラルで書くことができます。
 正規表現リテラルは<code>/</code>（スラッシュ）と<code>/</code>（スラッシュ）で正規表現のパターン文字列を囲みます。
 正規表現のパターン内では、<code>+</code>などの特定の記号や<code>\</code>（バックスラッシュ）からはじまる特殊文字が特別な意味を持ちます。</p>
@@ -2013,17 +1992,15 @@ object<span class="hljs-number">.123</span>
 <p><code>RegExp</code>コンストラクタを使うことで、文字列から正規表現オブジェクトを作成できます。
 しかし、特殊文字の二重エスケープが必要になり直感的に書くことが難しくなります。</p>
 <p>正規表現オブジェクトについて詳しくは、「<a href="../string/">文字列</a>」の章で紹介します。</p>
-<h2 id="primitive-and-wrapper-object"><a name="primitive-and-wrapper-object" class="plugin-anchor" href="#primitive-and-wrapper-object"><i class="fa fa-link" aria-hidden="true"></i></a>プリミティブ型とオブジェクト </h2>
-<!--　textlint-disable preset-ja-technical-writing/max-ten -->
-<p>プリミティブ型は基本的にリテラルで表現しますが、真偽値（Boolean）、数値（Number）、文字列（String）はそれぞれオブジェクトとして表現する方法もあります。
+<h2 id="primitive-and-wrapper-object"><a name="primitive-and-wrapper-object" class="plugin-anchor" href="#primitive-and-wrapper-object"><i class="fa fa-link" aria-hidden="true"></i></a>プリミティブ型とオブジェクト</h2>
+<!--　textlint-disable preset-ja-technical-writing/max-ten --><p>プリミティブ型は基本的にリテラルで表現しますが、真偽値（Boolean）、数値（Number）、文字列（String）はそれぞれオブジェクトとして表現する方法もあります。
 これらはプリミティブ型の値をラップしたようなオブジェクトであるため<strong>ラッパーオブジェクト</strong>と呼ばれます。</p>
 <p>ラッパーオブジェクトは、<code>new</code>演算子と対応するコンストラクタ関数を利用して作成できます。
 たとえば、文字列のプリミティブ型に対応するコンストラクタ関数は<code>String</code>となります。</p>
 <p>次のコードでは、<code>String</code>のラッパーオブジェクトを作成しています。
 ラッパーオブジェクトは、名前のとおりオブジェクトの一種であるため<code>typeof</code>演算子の結果も<code>"object"</code>です。
 また、オブジェクトであるため<code>length</code>プロパティなどのオブジェクトが持つプロパティを参照できます。</p>
-<!-- textlint-enable -->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
+<!-- textlint-enable --><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <pre><code class="lang-js"><span class="hljs-comment">// 文字列をラップしたStringラッパーオブジェクト</span>
 <span class="hljs-keyword">const</span> str = <span class="hljs-keyword">new</span> <span class="hljs-title class_">String</span>(<span class="hljs-string">"文字列"</span>);
 <span class="hljs-comment">// ラッパーオブジェクトは"object"型のデータ</span>
@@ -2047,7 +2024,7 @@ object<span class="hljs-number">.123</span>
 このように、ラッパーオブジェクトを明示的に作成する必要はないため、常にリテラルでプリミティブ型のデータを表現することを推奨します。</p>
 <p>このラッパーオブジェクトへの暗黙的な型変換の仕組みについては「<a href="../wrapper-object/">ラッパーオブジェクト</a>」の章で解説します。
 現時点では、プリミティブ型のデータであってもオブジェクトのようにプロパティ（メソッドなども含む）を参照できるということだけを知っていれば問題ありません。</p>
-<h2 id="data-type-summary"><a name="data-type-summary" class="plugin-anchor" href="#data-type-summary"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ </h2>
+<h2 id="data-type-summary"><a name="data-type-summary" class="plugin-anchor" href="#data-type-summary"><i class="fa fa-link" aria-hidden="true"></i></a>まとめ</h2>
 <p>この章では、データ型とリテラルについて学びました。</p>
 <ul>
 <li>7種類のプリミティブ型とオブジェクトがある</li>
@@ -2065,8 +2042,7 @@ object<span class="hljs-number">.123</span>
 - [no-undefined - Rules - ESLint - Pluggable JavaScript linter](http://eslint.org/docs/rules/no-undefined "no-undefined - Rules - ESLint - Pluggable JavaScript linter")
     - `undefined`の宣言を禁止するESLintルール
 
--->
-<blockquote id="fn_1">
+--><blockquote id="fn_1">
 <sup>1</sup>. JavaScriptが最初にNetscapeで実装された際に<code>typeof null === "object"</code>となるバグがありました。このバグを修正するとすでにこの挙動に依存しているコードが壊れるため、修正が見送られ現在の挙動が仕様となりました。 詳しくは<a href="https://2ality.com/2013/10/typeof-null.html" target="_blank">https://2ality.com/2013/10/typeof-null.html</a>を参照。<a href="#reffn_1" title="Jump back to footnote [1] in the text."> ↩</a>
 </blockquote>
 </body></html>
@@ -2099,7 +2075,7 @@ object<span class="hljs-number">.123</span>
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptの値の種類にあたるデータ型についてを紹介します。データ型には大きく分けてプリミティブ型とオブジェクトがあり、それぞれのデータ型を簡単なコード例とともに紹介していきます。一部のデータ型にはリテラルというデータ型を簡単に記述するための構文が用意されており、リテラルについても合わせて紹介していきます。","sponsors":[],"title":"データ型とリテラル","level":"1.3.5","depth":2,"next":{"title":"演算子","level":"1.3.6","depth":2,"path":"basic/operator/README.md","ref":"./basic/operator/README.md","articles":[]},"previous":{"title":"値の評価と表示","level":"1.3.4","depth":2,"path":"basic/read-eval-print/README.md","ref":"./basic/read-eval-print/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/data-type/README.md","mtime":"2026-11-22T12:00:03.735Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptの値の種類にあたるデータ型についてを紹介します。データ型には大きく分けてプリミティブ型とオブジェクトがあり、それぞれのデータ型を簡単なコード例とともに紹介していきます。一部のデータ型にはリテラルというデータ型を簡単に記述するための構文が用意されており、リテラルについても合わせて紹介していきます。","sponsors":[],"title":"データ型とリテラル","level":"1.3.5","depth":2,"next":{"title":"演算子","level":"1.3.6","depth":2,"path":"basic/operator/README.md","ref":"./basic/operator/README.md","articles":[]},"previous":{"title":"値の評価と表示","level":"1.3.4","depth":2,"path":"basic/read-eval-print/README.md","ref":"./basic/read-eval-print/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/data-type/README.md","mtime":"2026-11-29T12:23:09.347Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

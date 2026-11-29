@@ -6,7 +6,7 @@
         <title>HTTP通信 · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="Fetch APIを使ってHTTP通信を行ない、GitHubのAPIを呼び出します。">
-        <meta name="generator" content="HonKit 7.0.0">
+        <meta name="generator" content="HonKit 8.0.0">
         
         
         
@@ -1596,11 +1596,11 @@
 
 </div>
 
-                                <html><head></head><body><h1 id="http-communication"><a name="http-communication" class="plugin-anchor" href="#http-communication"><i class="fa fa-link" aria-hidden="true"></i></a>HTTP通信 </h1>
+                                <html><head></head><body><h1 id="http-communication"><a name="http-communication" class="plugin-anchor" href="#http-communication"><i class="fa fa-link" aria-hidden="true"></i></a>HTTP通信</h1>
 <p>ローカルサーバーでアプリケーションが実行できるようになったので、次はGitHubのAPIを呼び出す処理を実装していきます。
 GitHubのAPIを呼び出すためにはHTTP通信をする必要があります。
 ウェブブラウザ上でJavaScriptからHTTP通信するために、<a href="https://developer.mozilla.org/ja/docs/Web/API/Fetch_API" target="_blank">Fetch API</a>という機能を使います。</p>
-<h2 id="fetch-api"><a name="fetch-api" class="plugin-anchor" href="#fetch-api"><i class="fa fa-link" aria-hidden="true"></i></a>Fetch API </h2>
+<h2 id="fetch-api"><a name="fetch-api" class="plugin-anchor" href="#fetch-api"><i class="fa fa-link" aria-hidden="true"></i></a>Fetch API</h2>
 <p><strong>Fetch API</strong>はHTTP通信を行ってリソースを取得するためのAPIです。
 Fetch APIを使うことで、ページ全体を再読み込みすることなく指定したURLからデータを取得できます。
 Fetch APIは同じくHTTP通信を扱う<a href="https://developer.mozilla.org/ja/docs/Web/API/XMLHttpRequest" target="_blank">XMLHttpRequest</a>と似たAPIですが、より強力で柔軟な操作が可能です。</p>
@@ -1614,7 +1614,7 @@ GitHubのユーザーIDには、英数字と<code>-</code>（ハイフン）以�
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> userId = <span class="hljs-string">"任意のGitHubユーザーID"</span>;
 <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`https://api.github.com/users/<span class="hljs-subst">${<span class="hljs-built_in">encodeURIComponent</span>(userId)}</span>`</span>);
 </code></pre>
-<h2 id="receive-response"><a name="receive-response" class="plugin-anchor" href="#receive-response"><i class="fa fa-link" aria-hidden="true"></i></a>レスポンスの受け取り </h2>
+<h2 id="receive-response"><a name="receive-response" class="plugin-anchor" href="#receive-response"><i class="fa fa-link" aria-hidden="true"></i></a>レスポンスの受け取り</h2>
 <p>GitHubのAPIに対してHTTPリクエストを送信しましたが、まだレスポンスを受け取る処理を書いていません。
 次はサーバーから返却されたレスポンスのログをコンソールに出力する処理を実装します。</p>
 <p><code>fetch</code>メソッドは<code>Promise</code>を返します。この<code>Promise</code>インスタンスはリクエストのレスポンスを表す<code>Response</code>オブジェクトでresolveされます。
@@ -1622,9 +1622,9 @@ GitHubのユーザーIDには、英数字と<code>-</code>（ハイフン）以�
 <p>次のように、<code>Response</code>オブジェクトの<code>status</code>プロパティからは、HTTPレスポンスのステータスコードが取得できます。
 また、<code>Response</code>オブジェクトの<code>json</code>メソッドも<code>Promise</code>を返します。これは、HTTPレスポンスボディをJSONとしてパースしたオブジェクトでresolveされます。
 ここでは、書籍用に用意した<code>js-primer-example</code>というGitHubアカウントのユーザー情報を取得しています。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <!-- fetchがないため -->
-<!-- doctest:disable --></p>
+<!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> userId = <span class="hljs-string">"js-primer-example"</span>;
 <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`https://api.github.com/users/<span class="hljs-subst">${<span class="hljs-built_in">encodeURIComponent</span>(userId)}</span>`</span>)
     .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> {
@@ -1635,14 +1635,14 @@ GitHubのユーザーIDには、英数字と<code>-</code>（ハイフン）以�
         });
     });
 </code></pre>
-<h2 id="error-handling"><a name="error-handling" class="plugin-anchor" href="#error-handling"><i class="fa fa-link" aria-hidden="true"></i></a>エラーハンドリング </h2>
+<h2 id="error-handling"><a name="error-handling" class="plugin-anchor" href="#error-handling"><i class="fa fa-link" aria-hidden="true"></i></a>エラーハンドリング</h2>
 <p>HTTP通信にはエラーがつきものです。
 そのためFetch APIを使った通信においても、エラーをハンドリングする必要があります。
 たとえば、サーバーとの通信に際してネットワークエラーが発生した場合は、ネットワークエラーを表す<code>NetworkError</code>オブジェクトでrejectされた<code>Promise</code>が返されます。
 すなわち、<code>then</code>メソッドの第二引数か<code>catch</code>メソッドのコールバック関数が呼び出されます。</p>
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
+<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <!-- fetchがないため -->
-<!-- doctest:disable --></p>
+<!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> userId = <span class="hljs-string">"js-primer-example"</span>;
 <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`https://api.github.com/users/<span class="hljs-subst">${<span class="hljs-built_in">encodeURIComponent</span>(userId)}</span>`</span>)
     .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> {
@@ -1664,10 +1664,9 @@ GitHubのユーザーIDには、英数字と<code>-</code>（ハイフン）以�
 fetch("https://httpbin.org/status/301");
 ```
 
--->
-<p><a class="gitbook-plugin-js-console" aria-hidden="true"></a>
+--><p><a class="gitbook-plugin-js-console" aria-hidden="true"></a></p>
 <!-- fetchがないため -->
-<!-- doctest:disable --></p>
+<!-- doctest:disable -->
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> userId = <span class="hljs-string">"js-primer-example"</span>;
 <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`https://api.github.com/users/<span class="hljs-subst">${<span class="hljs-built_in">encodeURIComponent</span>(userId)}</span>`</span>)
     .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> {
@@ -1727,7 +1726,7 @@ fetch("https://httpbin.org/status/301");
 <p><img src="img/fig-1.png" alt="Fetchで取得したデータの表示"></img></p>
 <p>また、開発者ツールのネットワークパネルを開くと、GitHubのサーバーに対してHTTP通信が行われていることを確認できます。</p>
 <p><img src="img/fig-2.png" alt="開発者ツールでHTTP通信の記録を確認する"></img></p>
-<h2 id="xhr"><a name="xhr" class="plugin-anchor" href="#xhr"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] XMLHttpRequest </h2>
+<h2 id="xhr"><a name="xhr" class="plugin-anchor" href="#xhr"><i class="fa fa-link" aria-hidden="true"></i></a>[コラム] XMLHttpRequest</h2>
 <p><a href="https://developer.mozilla.org/ja/docs/Web/API/XMLHttpRequest" target="_blank">XMLHttpRequest</a>（<strong>XHR</strong>）はFetch APIと同じくHTTP通信を行うためのAPIです。
 Fetch APIが標準化される以前は、ブラウザとサーバーの間で通信するにはXHRを使うのが一般的でした。
 このセクションで扱ったFetch APIによる<code>fetchUserInfo</code>関数は、XHRを使うと次のように書けます。</p>
@@ -1756,7 +1755,7 @@ Fetch APIが標準化される以前は、ブラウザとサーバーの間で�
 <p>Fetch APIはXHRを置き換えるために作られたもので、ほとんどのユースケースではXHRを使う必要はなくなりました。
 また、古いブラウザではFetch APIが実装されていなかったため、ブラウザの互換性を保つためにXHRが使われている場面もありました。
 XHRの詳しい使い方については、<a href="https://developer.mozilla.org/ja/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest" target="_blank">XHRの利用についてのドキュメント</a>を参照してください。</p>
-<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト </h2>
+<h2 id="section-checklist"><a name="section-checklist" class="plugin-anchor" href="#section-checklist"><i class="fa fa-link" aria-hidden="true"></i></a>このセクションのチェックリスト</h2>
 <ul>
 <li><a href="https://developer.mozilla.org/ja/docs/Web/API/Fetch_API" target="_blank">Fetch API</a>を使ってHTTPリクエストを送った</li>
 <li>GitHubのAPIから取得したユーザー情報のJSONオブジェクトをコンソールに出力した</li>
@@ -1767,9 +1766,7 @@ XHRの詳しい使い方については、<a href="https://developer.mozilla.org
 <ul>
 <li><a href="https://jsprimer.net/use-case/ajaxapp/http/example/" target="_blank">https://jsprimer.net/use-case/ajaxapp/http/example/</a></li>
 </ul>
-<!-- sandpackの問題でindex.jsがscriptタグとは異なる読み方がされ、globalに関数が追加されない。そのためappendCodeでglobalThisに関数を追加する -->
-<!-- sandpack:{"files":{"/index.js":{"code":"function fetchUserInfo(userId) {\n    fetch(`https://api.github.com/users/${encodeURIComponent(userId)}`)\n        .then(response => {\n            console.log(response.status);\n            // エラーレスポンスが返されたことを検知する\n            if (!response.ok) {\n                console.error(\"エラーレスポンス\", response);\n            } else {\n                return response.json().then(userInfo => {\n                    console.log(userInfo);\n                });\n            }\n        }).catch(error => {\n            console.error(error);\n        });\n}\n/* この行は本編とは無関係であるため無視してください。 */ window.fetchUserInfo = fetchUserInfo;"},"/index.html":{"active":true,"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <title>Ajax Example</title>\n  </head>\n  <body>\n    <h2>GitHub User Info</h2>\n\n    <button onclick=\"fetchUserInfo('js-primer-example');\">Get user info</button>\n    <script src=\"index.js\"></script>\n  </body>\n</html>\n"},"/example/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":true,"showConsoleButton":true},"honkitSettings":{"isOpen":true,"hideExitButton":true}} -->
-</body></html>
+<!-- sandpackの問題でindex.jsがscriptタグとは異なる読み方がされ、globalに関数が追加されない。そのためappendCodeでglobalThisに関数を追加する --><!-- sandpack:{"files":{"/index.js":{"code":"function fetchUserInfo(userId) {\n    fetch(`https://api.github.com/users/${encodeURIComponent(userId)}`)\n        .then(response => {\n            console.log(response.status);\n            // エラーレスポンスが返されたことを検知する\n            if (!response.ok) {\n                console.error(\"エラーレスポンス\", response);\n            } else {\n                return response.json().then(userInfo => {\n                    console.log(userInfo);\n                });\n            }\n        }).catch(error => {\n            console.error(error);\n        });\n}\n/* この行は本編とは無関係であるため無視してください。 */ window.fetchUserInfo = fetchUserInfo;"},"/index.html":{"active":true,"code":"<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <title>Ajax Example</title>\n  </head>\n  <body>\n    <h2>GitHub User Info</h2>\n\n    <button onclick=\"fetchUserInfo('js-primer-example');\">Get user info</button>\n    <script src=\"index.js\"></script>\n  </body>\n</html>\n"},"/example/index.js":{"code":"/* このファイルは本編とは無関係のファイルなので無視してください。 本編のindex.jsは一つ上のディレクトリにあります */","hidden":true}},"entry":"/index.js","main":"/index.js","environment":"static","template":"vanilla","options":{"showLineNumbers":true,"editorHeight":550,"showConsole":true,"showConsoleButton":true},"honkitSettings":{"isOpen":true,"hideExitButton":true}} --></body></html>
                                 
 
                                 </section>
@@ -1799,7 +1796,7 @@ XHRの詳しい使い方については、<a href="https://developer.mozilla.org
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"Fetch APIを使ってHTTP通信を行ない、GitHubのAPIを呼び出します。","sponsors":[],"title":"HTTP通信","level":"1.4.2.2","depth":3,"next":{"title":"データを表示する","level":"1.4.2.3","depth":3,"path":"use-case/ajaxapp/display/README.md","ref":"./use-case/ajaxapp/display/README.md","articles":[]},"previous":{"title":"エントリーポイント","level":"1.4.2.1","depth":3,"path":"use-case/ajaxapp/entrypoint/README.md","ref":"./use-case/ajaxapp/entrypoint/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/ajaxapp/http/README.md","mtime":"2026-11-22T12:00:03.751Z","type":"markdown"},"gitbook":{"version":"7.0.0","time":"2026-11-22T12:00:14.796Z"},"basePath":"../../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"laco","description":"Fetch APIを使ってHTTP通信を行ない、GitHubのAPIを呼び出します。","sponsors":[],"title":"HTTP通信","level":"1.4.2.2","depth":3,"next":{"title":"データを表示する","level":"1.4.2.3","depth":3,"path":"use-case/ajaxapp/display/README.md","ref":"./use-case/ajaxapp/display/README.md","articles":[]},"previous":{"title":"エントリーポイント","level":"1.4.2.1","depth":3,"path":"use-case/ajaxapp/entrypoint/README.md","ref":"./use-case/ajaxapp/entrypoint/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"use-case/ajaxapp/http/README.md","mtime":"2026-11-29T12:23:09.360Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T12:23:20.743Z"},"basePath":"../../..","book":{"language":""}}</script>
 </div>
 
         
