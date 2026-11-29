@@ -163,7 +163,6 @@ ECMAScriptの仕様がどのように策定されているかについては「[
 [^1]: Automatic Semicolon Insertionと呼ばれる仕組みです。
 
 [Ecma International]: https://www.ecma-international.org/  "Ecma International"
-[ECMAScript]: https://www.ecma-international.org/publications-and-standards/standards/ecma-262/  "Standard ECMA-262"
 [第一部: 基本文法]: ../README.md
 [第二部: 応用編（ユースケース）]: ../../use-case/README.md
 [変数と宣言]: ../variables/README.md
