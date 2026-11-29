@@ -603,7 +603,7 @@ console.log(languages?.[langKorean]?.[messageKey]); // => undefined
 
 オブジェクトの`toString`メソッドは、オブジェクト自身を文字列化するメソッドです。
 `String`コンストラクタ関数を使うことでも文字列化できます。
-この2つにはどのような違いがあるのでしょうか？（`String`コンストラクタ関数については「[暗黙的な型変換](../implicit-coercion/README.md#to-string)」を参照）
+この2つにはどのような違いがあるのでしょうか？（`String`コンストラクタ関数については「[暗黙的な型変換](../implicit-coercion/README.md#number-to-string)」を参照）
 
 実は`String`コンストラクタ関数は、引数に渡されたオブジェクトの`toString`メソッドを呼び出しています。
 そのため、`String`コンストラクタ関数と`toString`メソッドの結果はどちらも同じになります。
