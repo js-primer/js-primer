@@ -158,7 +158,7 @@ JavaScriptの実行コンテキストとして"Script"と"Module"があります
 一方で、ECMAScriptは後方互換性が慎重に考慮されているため、過去に書いたJavaScriptのコードが動かなくなる変更はほとんど入りません。
 そのため、この書籍で学んだことのすべてが無駄になることはありません。
 
-ECMAScriptの仕様がどのように策定されているかについては「[ECMAScript][]」の章で解説します。
+ECMAScriptの仕様がどのように策定されているかについては「[ECMAScript][ECMAScriptの章]」の章で解説します。
 
 [^1]: Automatic Semicolon Insertionと呼ばれる仕組みです。
 
@@ -168,6 +168,6 @@ ECMAScriptの仕様がどのように策定されているかについては「[
 [第二部: 応用編（ユースケース）]: ../../use-case/README.md
 [変数と宣言]: ../variables/README.md
 [文と式]: ../statement-expression/README.md
-[ECMAScript]: ../ecmascript/README.md
+[ECMAScriptの章]: ../ecmascript/README.md
 [ECMAScriptモジュール]: ../../basic/module/README.md
 [付録: 参考リンク集]: ../../appendix/links/README.md
