@@ -628,4 +628,4 @@ console.log(result); // => [4, 16, 36]
 [配列のfilter]: ../array/README.md#array-filter
 [配列のflatMap]: ../array/README.md#array-flatmap
 [配列のreduce]: ../array/README.md#array-reduce
-[配列のメソッド]: ../array/README.md#array-prototype-method
+[配列のメソッド]: ../array/README.md#array-iterate
