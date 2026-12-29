@@ -82,6 +82,10 @@ Pull Request下部に表示されるCI Statusからプレビュー用のサイ�
 
     npm test
 
+HonKitのビルドは別途確認できます。
+
+    npm run build
+
 `$ npm run textlint` の文章表現のエラーで疑問がある場合は、とりあえずそのままPull Requestを送ってください。
 IssueやPull Requestでやりとりしそのエラーを直すか無視するかを決定します。
 
@@ -90,12 +94,11 @@ IssueやPull Requestでやりとりしそのエラーを直すか無視するか
 このプロジェクトでは次のようなテストが `npm test` で実行されています。
 特定のSuffixを持つファイル名を対象にしているテストも存在しています。
 
-- HonKitのビルドテスト
 - [textlint](https://textlint.github.io/)による文章のLint
 - [ESLint](http://eslint.org/ "ESLint")によるコードのLint
 - [textlint](https://textlint.github.io/) + [ESLint](http://eslint.org/ "ESLint")によるMarkdown中のインラインコードブロックのLint
 - Markdown中のインラインコードブロックへのDoctest
-- [Mocha](http://mochajs.org/ "Mocha")による`*-test.js`ファイルのユニットテスト
+- [node:test](https://nodejs.org/api/test.html)による`*-test.js`ファイルのユニットテスト
 - `*-example.js`がJavaScriptとして実行できることのテスト
 - `*-invalid.js`がJavaScriptとして実行できないことのテスト
 
