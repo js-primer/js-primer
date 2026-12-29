@@ -72,7 +72,6 @@
     "front-matter": "^4.0.2",
     "gitbook-plugin-anchors": "^0.7.1",
     "gitbook-plugin-canonical-link": "^2.0.3",
-    "gitbook-plugin-custom-favicon": "0.0.4",
     "gitbook-plugin-github-issue-feedback": "^1.4.0",
     "gitbook-plugin-include-codeblock": "^3.2.3",
     "gitbook-plugin-js-console": "^3.2.0",
