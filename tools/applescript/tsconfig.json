@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     /* Basic Options */
-    "module": "ESNext",
+    "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "newLine": "LF",
     "outDir": "./lib/",
@@ -24,7 +24,8 @@
     "noImplicitReturns": true,
     /* Report error when not all code paths in function return a value. */
     "noFallthroughCasesInSwitch": true,
-    "skipDefaultLibCheck": true
+    "skipLibCheck": true,
+    "types": ["node"]
   },
   "include": [
     "../../node_modules/@jxa/global-type/src/index.d.ts",

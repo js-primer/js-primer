@@ -7,6 +7,6 @@
   "author": "azu",
   "license": "MIT",
   "dependencies": {
-    "textlint-rule-helper": "^2.1.1"
+    "textlint-rule-helper": "^2.6.0"
   }
 }
