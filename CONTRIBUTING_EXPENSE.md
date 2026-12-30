@@ -26,7 +26,7 @@ ECMAScriptの更新に対応するには、新しい機能を調べ、どこま�
 ## 対象
 
 主な対象は、ECMAScriptの新しいバージョンへの対応のように、事前にPointを設定したIssueの作業です。
-[Project Member](https://github.com/js-primer/js-primer?tab=readme-ov-file#project-member)が対応する内容を検討し、作業量の見積もりとしてIssueにPointを設定してから、Contributorを募集しています。
+[Project Member](https://github.com/js-primer/js-primer#project-member)が対応する内容を検討し、作業量の見積もりとしてIssueにPointを設定してから、Contributorを募集しています。
 
 - 例: [ES2026の対応 · Issue #1869 · js-primer/js-primer](https://github.com/js-primer/js-primer/issues/1869)
 - 例: [JavaScript PrimerのES2026対応を手伝ってくれるContributorとSponsorを募集しています | Web Scratch](https://efcl.info/2026/05/01/jsprimer-es2026-proposal/)
