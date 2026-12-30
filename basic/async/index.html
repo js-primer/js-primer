@@ -6,7 +6,7 @@
         <title>非同期処理:Promise/Async Function · JavaScript Primer #jsprimer</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="JavaScriptにおける非同期処理についてを紹介します。同期処理と非同期処理の違いやなぜ非同期処理が重要になるかを紹介します。非同期処理を扱うPromise、Async Functionについて紹介します。">
-        <meta name="generator" content="HonKit 8.0.0">
+        <meta name="generator" content="HonKit 8.1.0">
         
         
         
@@ -1650,7 +1650,7 @@ JavaScriptには非同期処理を扱うためのPromiseというビルトイン
 なぜなら、JavaScriptは基本的にブラウザのメインスレッド（UIスレッドとも呼ばれる）で実行されるためです。
 メインスレッドは表示の更新といったUIに関する処理も行っています。
 そのため、メインスレッドがJavaScriptの処理で専有されると、表示が更新されなくなりフリーズしたようになります。</p>
-<p><img src="img/single-thread-tasks.png" alt="single-thread-tasks"></img></p>
+<p><img src="img/single-thread-tasks.png" alt="single-thread-tasks"></p>
 <p>先ほどの例では1秒間も処理をブロックしているため、1秒間スクロールなどの操作が効かないといった悪影響がでます。</p>
 <h2 id="async-processing"><a name="async-processing" class="plugin-anchor" href="#async-processing"><i class="fa fa-link" aria-hidden="true"></i></a>非同期処理</h2>
 <p>非同期処理はコードを順番に処理していきますが、ひとつの非同期処理が終わるのを待たずに次の処理を評価します。
@@ -1681,7 +1681,7 @@ JavaScriptには非同期処理を扱うためのPromiseというビルトイン
 <span class="hljs-title function_">taskB</span>();
 </code></pre>
 <p>このように、非同期処理（<code>setTimeout</code>のコールバック関数）は、コードの見た目上の並びとは異なる順番で実行されることがわかります。</p>
-<p><img src="img/async-single-thread-tasks.png" alt="非同期処理とタイマー"></img></p>
+<p><img src="img/async-single-thread-tasks.png" alt="非同期処理とタイマー"></p>
 <h2 id="async-and-main-thread"><a name="async-and-main-thread" class="plugin-anchor" href="#async-and-main-thread"><i class="fa fa-link" aria-hidden="true"></i></a>非同期処理はメインスレッドで実行される</h2>
 <p>メインスレッドはUIスレッドとも呼ばれ、重たいJavaScriptの同期処理はメインスレッドで実行する他の処理（画面の更新など）をブロックする問題について紹介しました。
 これは非同期処理においても同様の問題があります。なぜならJavaScriptにおける非同期処理の大部分はメインスレッドで実行されるためです。</p>
@@ -1729,7 +1729,7 @@ JavaScriptには非同期処理を扱うためのPromiseというビルトイン
 <p>多くの環境では、このときの非同期処理のコールバック関数が呼ばれるまでは1秒以上かかります。
 これは、10ミリ秒後に非同期のコールバック関数を実行するようにタイマーへ登録自体はできていますが、同期的にブロックする処理によって非同期のタスクの実行も後ろにずれてしまうためです。
 このように<strong>非同期処理</strong>も<strong>同期処理</strong>の影響を受けることから、同じメインスレッドで実行されていることがわかります。</p>
-<p><img src="img/block--async-single-thread-tasks.png" alt="非同期処理とブロックする同期処理"></img></p>
+<p><img src="img/block--async-single-thread-tasks.png" alt="非同期処理とブロックする同期処理"></p>
 <p>JavaScriptでは一部の例外を除き非同期処理が<strong>並行処理（Concurrent）</strong>として扱われます。
 並行処理とは、処理を一定の単位ごとに分けて処理を切り替えながら実行することです。
 そのため非同期処理の実行前にとても重たい処理があると、非同期処理の実行が遅れるという現象を引き起こします。</p>
@@ -2149,7 +2149,7 @@ Promiseチェーンでは、Promiseが失敗（<strong>Rejected</strong>な状�
 <p><code>asyncTask</code>関数が成功（resolve）した場合は<code>then</code>メソッドで登録した成功時の処理だけが呼び出され、<code>catch</code>メソッドで登録した失敗時の処理は呼び出されません。
 一方、<code>asyncTask</code>関数が失敗（reject）した場合は<code>then</code>メソッドで登録した成功時の処理は呼び出されずに、<code>catch</code>メソッドで登録した失敗時の処理だけが呼び出されます。</p>
 <p>先ほどのコードにおけるPromiseの状態とコールバック関数は次のような処理の流れとなります。</p>
-<p><img src="img/promise-chain.png" alt="promise-chain"></img></p>
+<p><img src="img/promise-chain.png" alt="promise-chain"></p>
 <p>Promiseの状態が<strong>Rejected</strong>となった場合は、もっとも近い失敗時の処理（<code>catch</code>または<code>then</code>の第二引数）が呼び出されます。
 このとき間にある成功時の処理（<code>then</code>の第一引数）はスキップされます。</p>
 <p>次のコードでは、<strong>Rejected</strong>のPromiseに対して<code>then</code> → <code>then</code> → <code>catch</code>とPromiseチェーンで処理を記述しています。
@@ -2241,7 +2241,7 @@ Promiseチェーンで一度キャッチすると、次に呼ばれるのは成�
 });
 </code></pre>
 <p>このコードにおけるPromiseの状態とコールバック関数は次のような処理の流れとなります。</p>
-<p><img src="img/then-rejected-promise.png" alt="then-rejected-promise.png"></img></p>
+<p><img src="img/then-rejected-promise.png" alt="then-rejected-promise.png"></p>
 <p>通常は一度<code>catch</code>すると次に呼び出されるのは成功時の処理でした。
 この<code>Promise</code>インスタンスを返す仕組みを使うことで、<code>catch</code>してもそのまま<strong>Rejected</strong>な状態を継続できます。</p>
 <p>次のコードでは<code>catch</code>メソッドでログを出力しつつ<code>Promise.reject</code>静的メソッドを使って<strong>Rejected</strong>な<code>Promise</code>インスタンスを返しています。
@@ -3110,7 +3110,7 @@ ES2022では、これに加えてModuleの直下ではAsync Functionで囲まな
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptにおける非同期処理についてを紹介します。同期処理と非同期処理の違いやなぜ非同期処理が重要になるかを紹介します。非同期処理を扱うPromise、Async Functionについて紹介します。","sponsors":[{"name":"株式会社 being-ish","url":"https://being-i.sh","logo":"/gitbook/sponsors/being-ish.png"}],"title":"非同期処理:Promise/Async Function","level":"1.3.22","depth":2,"next":{"title":"Map/Set","level":"1.3.23","depth":2,"path":"basic/map-and-set/README.md","ref":"./basic/map-and-set/README.md","articles":[]},"previous":{"title":"例外処理","level":"1.3.21","depth":2,"path":"basic/error-try-catch/README.md","ref":"./basic/error-try-catch/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/async/README.md","mtime":"2026-11-29T13:23:06.045Z","type":"markdown"},"gitbook":{"version":"8.0.0","time":"2026-11-29T13:23:18.936Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"author":"azu","description":"JavaScriptにおける非同期処理についてを紹介します。同期処理と非同期処理の違いやなぜ非同期処理が重要になるかを紹介します。非同期処理を扱うPromise、Async Functionについて紹介します。","sponsors":[{"name":"株式会社 being-ish","url":"https://being-i.sh","logo":"/gitbook/sponsors/being-ish.png"}],"title":"非同期処理:Promise/Async Function","level":"1.3.22","depth":2,"next":{"title":"Map/Set","level":"1.3.23","depth":2,"path":"basic/map-and-set/README.md","ref":"./basic/map-and-set/README.md","articles":[]},"previous":{"title":"例外処理","level":"1.3.21","depth":2,"path":"basic/error-try-catch/README.md","ref":"./basic/error-try-catch/README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-search","-lunr","page-toc-button","include-codeblock","anchors","canonical-link","js-console","github-issue-feedback","sandpack"],"root":"./source/","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"docSearch":{"index":"83I8JIFICQ","apiKey":"9169ce4cd84fcf2376f29d9585c89254"},"github-issue-feedback":{"repo":"js-primer/js-primer","label":"問題を報告する"},"fontsettings":{"theme":"white","family":"sans","size":2},"js-console":{},"canonical-link":{"baseURL":"https://jsprimer.net"},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"./resources/gitbook-plugin-include-codeblock.hbs","theme":"chrome","unindent":false},"sandpack":{},"edit-link":{"base":"https://github.com/js-primer/js-primer/edit/master/source/","label":"Edit"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"IPAexMincho","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"index.md","glossary":"GLOSSARY.md","summary":"README.md"},"variables":{"esversion":"2025","nodeversion":"22.18.0","npmversion":"10.8.2","triplebackticks":"```","console":"\u003ca class=\"gitbook-plugin-js-console\" aria-hidden=\"true\">\u003c/a>"},"title":"JavaScript Primer #jsprimer","gitbook":">=3.0.0","description":"JavaScriptの基本的な書き方からアプリケーションの作成などのユースケースを学ぶための入門書です"},"file":{"path":"basic/async/README.md","mtime":"2026-12-30T03:54:24.457Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-30T03:54:41.423Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
