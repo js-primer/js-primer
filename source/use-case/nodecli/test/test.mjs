@@ -91,6 +91,9 @@ const testTargetFileList = [
         filePath: path.join(nodecliDir, "read-file/src/main-3.js"),
         args: ["sample.md"]
     },
+    {
+        filePath: path.join(nodecliDir, "read-file/src/callback.js"),
+    },
 ].concat(gfmItems);
 
 describe("use-case/nodecli", () => {

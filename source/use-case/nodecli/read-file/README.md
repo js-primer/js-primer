@@ -136,21 +136,7 @@ Node.jsが提供する`node:fs`モジュールは同期APIと非同期APIを提�
 `node:fs/promises`モジュールでは、`readFile`メソッドは、Promiseを返す非同期APIでした。
 一方で、`node:fs`モジュールにも`readFile`メソッドがあり、このAPIはエラーファーストコールバックを扱う非同期APIです。
 
-<!-- doctest:disable -->
-```js
-// fsモジュールにはエラーファーストコールバックを扱う非同期APIも含まれる
-import * as fs from "node:fs/promises";
-
-// エラーファーストコールバックの第1引数にはエラー、第2引数 には結果が入るというルール
-fs.readFile("sample.md", (err, file) => {
-    if (err) {
-        console.error(err.message);
-        process.exit(1);
-        return;
-    }
-    console.log(file);
-});
-```
+[import, title:"callback.js"](src/callback.js)
 
 
 [エラーファーストコールバック][]については、[非同期][]の章でも紹介しています。
