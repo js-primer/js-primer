@@ -19,6 +19,6 @@
   "author": "laco",
   "license": "MIT",
   "devDependencies": {
-    "node-static": "^0.7.7"
+    "node-static": "^0.7.11"
   }
 }

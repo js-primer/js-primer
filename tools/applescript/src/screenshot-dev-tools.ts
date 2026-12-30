@@ -18,6 +18,7 @@ const cli = meow(`
     Examples
       $ screenshot-dev-tools --url "http://127.0.0.1:8080/final/final/" --output ./output.png
 `, {
+    importMeta: import.meta,
     flags: {
         url: {
             type: "string",
@@ -25,7 +26,7 @@ const cli = meow(`
         },
         output: {
             type: "string",
-            alias: "o",
+            shortFlag: "o",
             isRequired: true
         }
     }

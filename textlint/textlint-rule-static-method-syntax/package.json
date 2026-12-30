@@ -12,6 +12,6 @@
     "update-data": "node ./update-static-method.js"
   },
   "dependencies": {
-    "@textlint/types": "^14.6.0"
+    "@textlint/types": "^16.2.5"
   }
 }
