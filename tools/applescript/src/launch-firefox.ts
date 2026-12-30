@@ -17,6 +17,7 @@ const cli = meow(`
     Examples
       $ launch-firefox --url "http://127.0.0.1:8080/final/final/"
 `, {
+    importMeta: import.meta,
     flags: {
         url: {
             type: "string",

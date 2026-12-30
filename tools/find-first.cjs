@@ -3,7 +3,7 @@ const path = require("path");
 const getFilePathListAsync = require("gitbook-summary-to-path").getFilePathListAsync;
 const sourceDir = path.join(__dirname, "../source");
 const OUTLINE = path.join(sourceDir, "README.md");
-const meow = require('meow');
+const meow = require("meow").default;
 const { matchPatterns } = require("@textlint/regexp-string-matcher");
 const cli = meow(`
     マッチしたフレーズが使われた章を表示するツール
@@ -19,6 +19,7 @@ const cli = meow(`
 `, {
         flags: {
         },
+        importMeta: { url: require("node:url").pathToFileURL(__filename).href },
         autoVersion: true,
         autoHelp: true
     });
