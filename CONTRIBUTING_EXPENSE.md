@@ -1,7 +1,7 @@
 # Contributing Expenses Policy
 
 JavaScript Primer（jsprimer）はOpen Collectiveを通じて資金を募っています。
-この資金は、主に毎年のECMAScriptの更新へ一緒に対応してくれるContributorに、費用を支払うために使われます。
+この資金は、主に毎年のECMAScriptの更新へ一緒に対応してくれるContributorの方へ、費用を支払うために使われます。
 
 - [JavaScript Primer - Open Collective](https://opencollective.com/jsprimer)
 - [JavaScript Primerスポンサー · JavaScript Primer #jsprimer](https://jsprimer.net/intro/sponsors/)
