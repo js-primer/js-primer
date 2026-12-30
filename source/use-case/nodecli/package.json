@@ -13,6 +13,6 @@
   "author": "azu",
   "license": "MIT",
   "devDependencies": {
-    "execa": "^9.6.0"
+    "execa": "^10.2.1"
   }
 }
