@@ -14,10 +14,11 @@ const cli = meow(`
     Examples
       $ screenshot --output ./output.png
 `, {
+    importMeta: import.meta,
     flags: {
         output: {
             type: "string",
-            alias: "o",
+            shortFlag: "o",
             isRequired: true
         },
         continue: {

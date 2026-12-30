@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { getChapterListAsync } = require("gitbook-summary-to-path");
-const meow = require("meow");
+const meow = require("meow").default;
 const parseFrontMatter = require("front-matter");
 const addTextToMarkdown = require("add-text-to-markdown");
 const sourceDir = path.join(__dirname, "../source");
@@ -29,6 +29,7 @@ const cli = meow(`
             type: "string"
         }
     },
+    importMeta: { url: require("node:url").pathToFileURL(__filename).href },
     autoVersion: true,
     autoHelp: true
 });
