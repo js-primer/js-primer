@@ -1,16 +1,54 @@
 # Contributing Expenses Policy
 
 JavaScript Primer（jsprimer）はOpen Collectiveを通じて資金を募っています。
-この資金は、jsprimerへContributeしてくれた方々に対して、費用を支払うために使われます。
+この資金は、主に毎年のECMAScriptの更新へ一緒に対応してくれるContributorの方へ、費用を支払うために使われます。
 
 - [JavaScript Primer - Open Collective](https://opencollective.com/jsprimer)
 - [JavaScript Primerスポンサー · JavaScript Primer #jsprimer](https://jsprimer.net/intro/sponsors/)
 
-このガイドでは、jsprimerへのContributeした場合の費用をOpen Collectiveで請求する方法について説明します。
+このガイドでは、この仕組みの目的と対象、費用の計算方法、Open Collectiveで請求する方法について説明します。
+
+## 目的
+
+この仕組みの目的は、jsprimerを毎年のECMAScriptの更新に合わせてアップデートし続けることです。
+
+jsprimerは、読んだ人が「変化に対応できる基礎を身につけること」を目的とした書籍です。
+JavaScriptの仕様であるECMAScriptは毎年更新されるため、jsprimer自体も変化に対応していく必要があります。
+
+ECMAScriptの更新に対応するには、新しい機能を調べ、どこまで説明するかを決めて、文章やサンプルコードを書く必要があります。
+この作業には毎年まとまった時間がかかるため、続けていくには一緒に取り組んでくれるContributorの存在が欠かせません。
+そこで、Sponsorから支援された資金を、この作業をしてくれたContributorへの対価にあてています。
+
+この仕組みを作った背景は、次の記事で紹介しています。
+
+- [JavaScript Primer 改訂2版をリリースしました！/JavaScript Primerはなぜ更新され続けるのか？ | Web Scratch](https://efcl.info/2023/06/09/jsprimer-v2/)
+
+## 対象
+
+主な対象は、ECMAScriptの新しいバージョンへの対応のように、事前にPointを設定したIssueの作業です。
+[Project Member](https://github.com/js-primer/js-primer#project-member)が対応する内容を検討し、作業量の見積もりとしてIssueにPointを設定してから、Contributorを募集しています。
+
+- 例: [ES2026の対応 · Issue #1869 · js-primer/js-primer](https://github.com/js-primer/js-primer/issues/1869)
+- 例: [JavaScript PrimerのES2026対応を手伝ってくれるContributorとSponsorを募集しています | Web Scratch](https://efcl.info/2026/05/01/jsprimer-es2026-proposal/)
+
+Pointは見積もりなので、実際の作業量に合わせて後から変更することもあります。
+
+一方で、誤字の修正やバグ修正といった日常的な変更には、基本的にPointを設定していません。
+小さな変更では、個別にPointを見積もって請求する手間のほうが、変更そのものより大きくなりやすいためです。
+難しい作業だった場合など、例外的に後からPointを設定することもありますが、最終的な判断はProject Memberが行います。
+
+Pointの有無にかかわらず、Pull Requestはいつでも歓迎しています。
+Pull Requestの送り方は[Contribution Guide](./CONTRIBUTING.md)を参照してください。
+
+### 仕組みの見直し
+
+対象やPointの基準は、この目的に合わせて見直すことがあります。
+たとえば、AIの活用によって、作業の難しさやかかる時間は変わってきています。
+現在の基準が実際の作業と合わなくなってきたら、調整していく予定です。
 
 ## 費用の計算方法
 
-jsprimerへのContributeしたタスクに対してPointを設定し、そのPointに基づいて金額を計算します。
+金額は、タスクのPointをもとに計算します。
 
 ### タスクに対するPoint
 
