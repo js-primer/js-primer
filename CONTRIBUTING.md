@@ -255,8 +255,8 @@ DoctestでPromiseやAsync Functionを使った非同期のテストも書けま�
             setTimeout(() => resolve(ms), ms)
         })
     }
-    wait(1000).then(() => {
-        console.log(value); // => 1000 
+    wait(1000).then((value) => {
+        console.log(value); // => 1000
     });
     ```
 
